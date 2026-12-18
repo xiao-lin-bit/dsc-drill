@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数据存储与容灾</title>
+<style>
+:root{
+  --brand:url("data:image/jpeg;base64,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");
+  /* 日间·纸感 */
+  --bg:#f7f2e7; --card:#fffdf9; --card2:#f6efe0; --line:rgba(78,64,44,.15);
+  --text:#2b261d; --muted:#6d6250; --dim:#9a8e7a;
+  --accent:#2c7a61; --accent2:#3c63a6;
+  --ok:#2e7d5b; --bad:#c24a3f; --warn:#a9761d;
+  --shadow:0 16px 40px -30px rgba(90,64,30,.5);
+}
+html[data-theme="dark"]{
+  /* 夜间·暖灯 */
+  --bg:#191713; --card:#221f1a; --card2:#2a2620; --line:rgba(240,230,210,.14);
+  --text:#f1eadc; --muted:#b3a794; --dim:#867b69;
+  --accent:#63c09f; --accent2:#93abea;
+  --ok:#63c09f; --bad:#e28d82; --warn:#ddb566;
+  --shadow:0 18px 50px -30px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:
+    radial-gradient(920px 480px at 10% -8%, rgba(198,146,72,.18), transparent 62%),
+    radial-gradient(860px 480px at 106% 6%, rgba(60,99,166,.10), transparent 58%),
+    var(--bg);
+  background-attachment:fixed;
+}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 120px}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(900px 480px at 10% -8%, rgba(99,192,159,.10), transparent 62%),
+    radial-gradient(860px 480px at 106% 6%, rgba(147,171,234,.08), transparent 58%),
+    var(--bg);
+}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:0;justify-content:center}
+.titles{min-width:0;text-align:center}
+.logo{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:var(--brand) center/cover no-repeat;color:transparent;font-weight:800;
+  font-size:0;letter-spacing:.5px;box-shadow:0 8px 22px -10px rgba(0,0,0,.6);
+  border:1px solid var(--line)}
+.titles h1{margin:0;font-size:19px;letter-spacing:.3px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+@media (max-width:860px){
+  .top{flex-direction:column;align-items:center;gap:12px}
+  .brand{flex:0 0 auto;width:100%}
+  .top-right{margin-left:0;justify-content:center;flex-wrap:wrap}
+}
+.pill{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:8px 14px;font-size:12.5px;color:var(--muted);box-shadow:var(--shadow)}
+.pill b{color:var(--text);font-variant-numeric:tabular-nums}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  color:var(--text);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:.18s}
+.icon-btn:hover{transform:translateY(-1px);border-color:rgba(44,122,97,.45)}
+.icon-btn.on{color:var(--warn);border-color:rgba(169,118,29,.5)}
+
+/* ---------- toolbar ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row + .row{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.lab{font-size:11.5px;color:var(--dim);letter-spacing:.6px;margin-right:2px;white-space:nowrap}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12.5px;
+  padding:6px 12px;border-radius:9px;cursor:pointer;transition:.16s;font-family:inherit}
+.chip:hover{color:var(--text);border-color:rgba(60,99,166,.5)}
+.chip.on{background:linear-gradient(135deg,rgba(60,99,166,.22),rgba(44,122,97,.18));
+  color:var(--text);border-color:rgba(44,122,97,.55);font-weight:600}
+.chip .n{opacity:.55;font-size:11px;margin-left:4px;font-variant-numeric:tabular-nums}
+.switch{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none}
+.switch input{display:none}
+.track{width:34px;height:19px;border-radius:99px;background:rgba(122,106,86,.25);position:relative;transition:.2s}
+.track::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;
+  background:#fff;transition:.2s}
+.switch input:checked + .track{background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.switch input:checked + .track::after{transform:translateX(15px)}
+
+/* ---------- question card ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;
+  box-shadow:var(--shadow);animation:in .28s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qhead{display:flex;align-items:flex-start;gap:8px;margin-bottom:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);color:var(--muted);letter-spacing:.4px}
+.tag.paper{color:var(--accent2);border-color:rgba(60,99,166,.35);background:rgba(60,99,166,.10)}
+.tag.sec{color:var(--accent);border-color:rgba(44,122,97,.32);background:rgba(44,122,97,.09)}
+.tag.flag{color:var(--warn);border-color:rgba(169,118,29,.35);background:rgba(169,118,29,.08)}
+.qhead .icon-btn{margin-left:auto;width:32px;height:32px;font-size:14px;flex:none}
+.stem{font-size:16.5px;line-height:1.78;letter-spacing:.2px;margin:2px 0 18px;font-weight:500;white-space:pre-wrap}
+.stem .blank{display:inline-block;min-width:84px;border-bottom:2px dotted var(--accent);margin:0 3px}
+
+/* options */
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;
+  background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:13px 15px;
+  color:var(--text);font-size:14.5px;line-height:1.65;font-family:inherit;transition:.16s;position:relative}
+.opt:hover:not(.locked){border-color:rgba(60,99,166,.55);transform:translateY(-1px)}
+.opt .key{flex:none;width:23px;height:23px;border-radius:7px;display:grid;place-items:center;
+  font-size:12px;font-weight:700;background:rgba(122,106,86,.16);color:var(--muted);margin-top:1px}
+.opt .txt{flex:1}
+.opt.sel{border-color:rgba(60,99,166,.75);background:rgba(60,99,166,.13)}
+.opt.sel .key{background:var(--accent2);color:#fff}
+.opt.right{border-color:rgba(46,125,91,.75);background:rgba(46,125,91,.12)}
+.opt.right .key{background:var(--ok);color:#fff}
+.opt.wrong{border-color:rgba(194,74,63,.75);background:rgba(194,74,63,.12)}
+.opt.wrong .key{background:var(--bad);color:#fff}
+.opt.locked{cursor:default}
+.opt.judge{justify-content:center;font-size:16px;padding:16px}
+
+/* fill */
+.fillbox{margin-top:4px}
+.fillbox input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:13px;
+  padding:14px 16px;color:var(--text);font-size:15px;font-family:inherit;outline:none;transition:.16s}
+.fillbox input:focus{border-color:rgba(44,122,97,.6);box-shadow:0 0 0 3px rgba(44,122,97,.12)}
+.fillbox input:disabled{opacity:.85}
+
+/* actions */
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:11px;
+  padding:11px 20px;font-size:14px;cursor:pointer;font-family:inherit;transition:.16s;font-weight:500}
+.btn:hover{transform:translateY(-1px);border-color:rgba(122,106,86,.4)}
+.btn.primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:none;font-weight:700}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.primary:disabled{filter:grayscale(.7);opacity:.4}
+
+/* feedback */
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;border:1px solid var(--line);
+  background:var(--card2);animation:in .25s ease both}
+.fb.ok{border-color:rgba(46,125,91,.42);background:rgba(46,125,91,.09)}
+.fb.bad{border-color:rgba(194,74,63,.42);background:rgba(194,74,63,.09)}
+.fb.neutral{border-color:rgba(60,99,166,.35);background:rgba(60,99,166,.07)}
+.fb-t{font-size:14px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.fb.ok .fb-t{color:var(--ok)}
+.fb.bad .fb-t{color:var(--bad)}
+.fb.neutral .fb-t{color:var(--accent2)}
+.fb-line{font-size:13.5px;line-height:1.8;color:var(--muted)}
+.fb-line b{color:var(--text);font-weight:600}
+.fb-exp{font-size:13.5px;line-height:1.9;color:var(--muted);margin-top:6px;white-space:pre-wrap}
+.fb-exp em{font-style:normal;color:var(--text)}
+.refbox{margin-top:8px;background:var(--card2);border:1px dashed var(--line);border-radius:11px;
+  padding:13px 15px;font-size:13.5px;line-height:1.95;color:var(--text);white-space:pre-wrap}
+
+/* footer nav */
+.navbar{position:fixed;left:0;right:0;bottom:0;backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--bg) 82%, transparent);border-top:1px solid var(--line);z-index:20}
+.navbar .inner{max-width:940px;margin:0 auto;padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:12px}
+.prog{flex:1;min-width:0}
+.prog .meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-bottom:6px}
+.prog .meta b{color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:5px;border-radius:99px;background:rgba(122,106,86,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .3s}
+.navbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--text);font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.16s;flex:none}
+.navbtn:hover:not(:disabled){border-color:rgba(44,122,97,.55);transform:translateY(-1px)}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+
+/* drawer */
+.mask{position:fixed;inset:0;background:rgba(38,26,10,.45);backdrop-filter:blur(3px);z-index:40;
+  opacity:0;pointer-events:none;transition:.22s}
+.mask.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,92vw);background:var(--card);
+  border-left:1px solid var(--line);z-index:41;transform:translateX(102%);transition:.26s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.dhead{padding:18px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.dhead h3{margin:0;font-size:15.5px}
+.dhead .icon-btn{margin-left:auto}
+.dbody{flex:1;overflow:auto;padding:14px 16px 30px}
+.witem{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:9px;
+  background:var(--card2);cursor:pointer;transition:.16s}
+.witem:hover{border-color:rgba(44,122,97,.5);transform:translateY(-1px)}
+.witem .wt{font-size:11px;color:var(--dim);margin-bottom:5px;display:flex;gap:8px}
+.witem .ws{font-size:13px;line-height:1.65;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:50px 10px;line-height:2}
+.kbd{font-size:11.5px;color:var(--dim);text-align:center;margin-top:16px;line-height:1.9}
+kbd{background:rgba(122,106,86,.16);border:1px solid var(--line);border-radius:5px;padding:1px 6px;
+  font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,12px);background:var(--card2);
+  border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:10px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.24s;z-index:60;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 登录门禁 ---------- */
+body.locked{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;
+  background:
+    radial-gradient(900px 480px at 20% 0%, rgba(198,146,72,.20), transparent 60%),
+    radial-gradient(700px 420px at 90% 100%, rgba(60,99,166,.12), transparent 60%),
+    var(--bg);
+  transition:opacity .3s ease, visibility .3s}
+.gate.hide{opacity:0;visibility:hidden;pointer-events:none}
+.gate-card{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:30px 26px 24px;box-shadow:0 30px 70px -40px rgba(90,62,24,.55);animation:gateIn .4s cubic-bezier(.34,1.3,.64,1) both}
+@keyframes gateIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.gate-logo{width:64px;height:64px;border-radius:18px;overflow:hidden;margin:0 auto 16px;flex:none;
+  background:var(--brand) center/cover no-repeat;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 12px 26px -12px rgba(44,122,97,.45)}
+.gate-card h2{margin:0 0 22px;font-size:19px;letter-spacing:.3px;text-align:center}
+.field{display:block;margin-bottom:13px;position:relative}
+.vstate{position:absolute;right:14px;bottom:14px;width:18px;height:18px;display:grid;place-items:center;
+  font-style:normal;font-size:12px;font-weight:800;color:#fff;opacity:0;transition:opacity .18s;pointer-events:none}
+.field.spin .vstate,.field.ok .vstate{opacity:1}
+.field.spin .vstate{border:2px solid rgba(44,122,97,.22);border-top-color:var(--accent);border-radius:50%;
+  animation:xfSpin .6s linear infinite}
+.field.ok .vstate{background:var(--ok);border-radius:50%;box-shadow:0 0 0 3px rgba(46,125,91,.14);
+  animation:xfTick .3s cubic-bezier(.34,1.5,.64,1) both}
+.field.ok input{border-color:rgba(44,122,97,.55);background:rgba(44,122,97,.06)}
+.field.spin input{border-color:rgba(44,122,97,.35)}
+.btn.busy{pointer-events:none;opacity:.92}
+.field span{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;letter-spacing:.6px}
+.field input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;
+  padding:13px 44px 13px 14px;color:var(--text);font-size:15px;font-family:inherit;outline:none;transition:.16s;letter-spacing:.3px}
+.field input:focus{border-color:rgba(44,122,97,.6);box-shadow:0 0 0 3px rgba(44,122,97,.12)}
+.field input::placeholder{color:var(--dim);letter-spacing:0}
+.drop{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line);border-radius:12px;
+  padding:12px 14px;cursor:pointer;background:var(--card2);transition:.18s}
+.drop:hover,.drop.hover{border-color:rgba(44,122,97,.7);background:rgba(44,122,97,.07)}
+.drop.ok{border-style:solid;border-color:rgba(44,122,97,.45);background:rgba(44,122,97,.06)}
+.drop.static{cursor:default}
+.drop.static:hover{border-color:var(--line);background:var(--card2)}
+.drop.static.ok:hover{border-color:rgba(44,122,97,.45);background:rgba(44,122,97,.06)}
+.drop input{display:none}
+.drop-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:rgba(122,106,86,.16);color:var(--muted);font-size:16px;line-height:1;font-weight:700}
+.drop.ok .drop-ico{background:rgba(44,122,97,.18);color:var(--accent)}
+.drop-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.drop-txt{font-size:13.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drop-sub{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.field-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.field-head span{margin-bottom:0}
+.linkbtn{border:none;background:none;color:var(--dim);font-size:11.5px;
+  text-decoration:underline;cursor:pointer;font-family:inherit;padding:0}
+.linkbtn:hover{color:var(--bad)}
+.gate-err{height:20px;line-height:20px;overflow:hidden;font-size:12.5px;color:var(--bad);margin:2px 0 6px;letter-spacing:.2px}
+.gate-card .btn.primary{width:100%;padding:13px;font-size:15px;border-radius:12px}
+.shake{animation:shake .38s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.gate-tip{margin:16px 0 0;font-size:11.5px;color:var(--dim);line-height:1.8;text-align:center}
+
+/* 用户标识 */
+.userchip{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);
+  color:var(--text);border-radius:11px;padding:8px 12px;font-size:12.5px;font-family:inherit;
+  transition:.16s;box-shadow:var(--shadow);user-select:none}
+.userchip .sep{color:var(--dim);font-size:11px;line-height:1}
+.userchip .sw{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--muted);
+  cursor:pointer;transition:.14s;letter-spacing:.2px}
+.userchip .sw:hover{color:var(--bad);text-decoration:underline}
+.userchip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(46,125,91,.8)}
+
+@media (max-width:640px){
+  .wrap{padding:14px 12px 118px}
+  .card{padding:17px 15px 15px;border-radius:17px}
+  .stem{font-size:15.6px;line-height:1.75}
+  .opt{font-size:14px;padding:12px 13px}
+  .opts.two{grid-template-columns:1fr}
+  .titles h1{font-size:16.5px}
+  .pill{display:none}
+  .top-right{margin-left:0;width:100%;justify-content:flex-end}
+  .kbd{display:none}
+}
+
+/* ===== 登录 → 答题 过渡动画（科技感） ===== */
+.gate-card{position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.gate-card.granted{border-color:rgba(44,122,97,.55);
+  box-shadow:0 0 0 1px rgba(44,122,97,.30),0 26px 60px -34px rgba(44,122,97,.7)}
+.gate-card.granted::after{content:"";position:absolute;left:0;right:0;top:-50%;height:50%;
+  background:linear-gradient(180deg,transparent,rgba(120,222,186,.28) 40%,rgba(255,255,255,.62) 50%,
+    rgba(120,222,186,.28) 60%,transparent);pointer-events:none;
+  animation:gateScan .45s ease-out both}
+@keyframes gateScan{from{top:-50%}to{top:104%}}
+.gate-card.granted .gate-logo{animation:logoPop .5s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes logoPop{0%{transform:scale(1)}40%{transform:scale(.94)}100%{transform:scale(1)}}
+
+#xfer{position:fixed;inset:0;z-index:96;display:grid;place-items:center;overflow:hidden;
+  visibility:hidden;opacity:0;pointer-events:none;
+  background:
+    radial-gradient(88% 66% at 50% 44%, rgba(44,122,97,.36), transparent 64%),
+    radial-gradient(70% 55% at 50% 112%, rgba(60,99,166,.22), transparent 62%),
+    #0c120f;}
+#xfer.on{visibility:visible;opacity:1;animation:xfCircle .52s cubic-bezier(.24,.72,.24,1) both}
+@keyframes xfCircle{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
+#xfer.out{animation:xfShutter .46s cubic-bezier(.55,0,.35,1) both}
+@keyframes xfShutter{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(49.6% 0 49.6% 0)}}
+#xfer.out::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:linear-gradient(90deg,transparent,#a6f2d2,transparent);
+  box-shadow:0 0 20px rgba(126,236,200,.95)}
+.xf-frame{position:absolute;inset:26px;pointer-events:none;opacity:.55;
+  background:
+    linear-gradient(#8ef0c8,#8ef0c8) left top/24px 1px no-repeat,
+    linear-gradient(#8ef0c8,#8ef0c8) left top/1px 24px no-repeat,
+    linear-gradient(#8ef0c8,#8ef0c8) right top/24px 1px no-repeat,
+    linear-gradient(#8ef0c8,#8ef0c8) right top/1px 24px no-repeat,
+    linear-gradient(#8ef0c8,#8ef0c8) left bottom/24px 1px no-repeat,
+    linear-gradient(#8ef0c8,#8ef0c8) left bottom/1px 24px no-repeat,
+    linear-gradient(#8ef0c8,#8ef0c8) right bottom/24px 1px no-repeat,
+    linear-gradient(#8ef0c8,#8ef0c8) right bottom/1px 24px no-repeat;
+  animation:xfFade .5s .1s ease-out both}
+.xf-meta{position:absolute;font:10px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  color:#79ab97;letter-spacing:1.6px;animation:xfFade .5s .16s ease-out both}
+.xf-meta.tl{left:38px;top:34px}
+.xf-meta.br{right:38px;bottom:34px;text-align:right}
+@keyframes xfFade{from{opacity:0}to{opacity:1}}
+.xf-grid{position:absolute;inset:-12%;opacity:.85;
+  background-image:
+    linear-gradient(rgba(150,214,190,.102) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(150,214,190,.102) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 26%,transparent 68%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 26%,transparent 68%);
+  animation:xfDrift 1.2s ease-out both}
+@keyframes xfDrift{from{transform:scale(1.10)}to{transform:scale(1)}}
+.xf-scan{position:absolute;left:0;right:0;height:120px;top:-120px;
+  background:linear-gradient(180deg,transparent,rgba(140,240,205,.13),transparent);
+  border-bottom:1px solid rgba(140,240,205,.45);
+  animation:xfScanLine 1s .1s linear both}
+@keyframes xfScanLine{from{top:-120px;opacity:0}12%{opacity:1}to{top:100%;opacity:.15}}
+.xf-hud{position:relative;text-align:center;color:#eef7f1;z-index:2}
+.xf-ring{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;position:relative;
+  display:grid;place-items:center;border:1px solid rgba(120,222,186,.32);
+  box-shadow:0 0 34px rgba(44,122,97,.5),inset 0 0 26px rgba(44,122,97,.28)}
+.xf-ring::before{content:"";position:absolute;inset:-5px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 62%,rgba(126,236,200,.95) 80%,transparent 92%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));
+  animation:xfSpin .85s linear infinite}
+@keyframes xfSpin{to{transform:rotate(360deg)}}
+.xf-ring b{font-size:25px;line-height:1;color:#8ef0c8;animation:xfTick .4s .12s cubic-bezier(.34,1.5,.64,1) both}
+@keyframes xfTick{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.xf-t1{font-size:15px;font-weight:700;letter-spacing:2px;transition:color .3s}
+.xf-hud.ok .xf-t1{color:#a8f4d4}
+.xf-hud.ok .xf-ring{animation:xfPulse .75s ease-out}
+@keyframes xfPulse{0%{box-shadow:0 0 34px rgba(44,122,97,.5),inset 0 0 26px rgba(44,122,97,.28)}
+  45%{box-shadow:0 0 58px rgba(126,236,200,.9),inset 0 0 40px rgba(126,236,200,.45)}
+  100%{box-shadow:0 0 34px rgba(44,122,97,.5),inset 0 0 26px rgba(44,122,97,.28)}}
+.xf-hud.ok .xf-bar i{box-shadow:0 0 20px rgba(126,236,200,1)}
+.xf-t3{transition:color .3s}
+.xf-hud.ok .xf-t3{color:#a8f4d4}
+.xf-t2{margin-top:7px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9ed4bd;letter-spacing:.6px}
+.xf-bar{width:236px;height:2px;margin:17px auto 9px;border-radius:2px;
+  background:rgba(158,212,189,.18);overflow:hidden}
+.xf-bar i{display:block;height:100%;width:0;
+  background:linear-gradient(90deg,#4dbf96,#a8cdf2);
+  box-shadow:0 0 12px rgba(126,236,200,.85);
+  animation:xfFill .95s .2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes xfFill{to{width:100%}}
+.xf-t3{font:10.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#7cab99;letter-spacing:1.4px}
+@media (prefers-reduced-motion: reduce){
+  #xfer,.gate-card.granted::after,.xf-grid,.xf-scan,.xf-ring::before,.xf-bar i{animation:none!important}
+}
+</style>
+</head>
+<body class="locked">
+<div class="gate" id="gate">
+  <form class="gate-card" id="gate-form" autocomplete="off">
+    <div class="gate-logo" aria-hidden="true"></div>
+    <h2>数据存储与容灾</h2>
+    <label class="field" id="f-name"><span>姓名</span>
+      <input id="in-name" type="text" placeholder="请输入本人姓名" maxlength="12" inputmode="text"><i class="vstate" aria-hidden="true"></i></label>
+    <label class="field" id="f-sid"><span>学号</span>
+      <input id="in-sid" type="text" placeholder="请输入本人学号" maxlength="16" inputmode="text"><i class="vstate" aria-hidden="true"></i></label>
+    <div class="gate-err" id="gate-err"></div>
+    <button class="btn primary" type="submit">进入刷题</button>
+    
+  </form>
+</div>
+
+<div id="xfer" aria-hidden="true">
+  <div class="xf-grid"></div>
+  <div class="xf-scan"></div>
+  <div class="xf-frame"></div>
+  <div class="xf-meta tl">DSC // ACCESS CONTROL</div>
+  <div class="xf-meta br">LOCAL · OFFLINE · 92 ITEMS</div>
+  <div class="xf-hud">
+    <div class="xf-ring"><b>✓</b></div>
+    <div class="xf-t1">身份核验通过</div>
+    <div class="xf-t2" id="xf-who">—</div>
+    <div class="xf-bar"><i></i></div>
+    <div class="xf-t3">LOADING QUESTION BANK</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">DSC</div>
+      <div class="titles">
+        <h1>数据存储与容灾</h1>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="pill">
+        <span>已答 <b id="s-done">0</b></span>
+        <span>正确率 <b id="s-acc">--</b></span>
+        <span>错题 <b id="s-wrong">0</b></span>
+      </div>
+      <div class="userchip"><span class="dot"></span><span id="user-name">—</span><span class="sep">|</span><button type="button" class="sw" id="btn-switch" title="切换账号">切换</button></div>
+      <button class="icon-btn" id="btn-wrong" title="错题本">✎</button>
+      <button class="icon-btn" id="btn-theme" title="切换主题">☀</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <span class="lab">试卷</span>
+      <div id="paper-chips" class="row" style="gap:8px"></div>
+    </div>
+    <div class="row">
+      <span class="lab">题型</span>
+      <div id="sec-chips" class="row" style="gap:8px"></div>
+      <button class="chip" id="btn-reshuffle" style="margin-left:auto">↻ 重新洗牌</button>
+    </div>
+  </div>
+
+  <div id="stage"></div>
+
+  
+</div>
+
+<div class="navbar">
+  <div class="inner">
+    <button class="navbtn" id="btn-prev" title="上一题">‹</button>
+    <div class="prog">
+      <div class="meta"><span>第 <b id="p-idx">1</b> / <b id="p-total">92</b> 题</span><span id="p-mode">随机顺序</span></div>
+      <div class="bar"><i id="p-bar"></i></div>
+    </div>
+    <button class="navbtn" id="btn-next" title="下一题">›</button>
+  </div>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="drawer" id="drawer">
+  <div class="dhead"><h3 id="d-title">错题本</h3><button class="icon-btn" id="d-close">✕</button></div>
+  <div class="dbody" id="d-body"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   题库：期中 A 卷（45 题）+ 期末 B 卷（47 题）
+   sec: single 单选 / multi 多选 / judge 判断 / fill 填空 / essay 简答·计算
+   opts: 选项原文（顺序与原卷一致）；ans: 正确选项在 opts 中的下标
+   ========================================================= */
+const QUESTIONS = [
+/* ---------------- 期中 A 卷 · 单项选择 ---------------- */
+{id:'A1',paper:'A',sec:'single',no:1,
+ stem:'在下列存储介质中，单位容量成本最低、适合数据长期离线归档，但只能顺序访问的是（　）。',
+ opts:['机械硬盘','光盘','磁带','U盘'],ans:[2],
+ exp:'磁带单位容量成本最低，适合冷数据长期离线归档；但磁带只能顺序访问，随机定位要反复走带，速度很慢。机械硬盘、光盘、U盘都支持随机访问。'},
+
+{id:'A2',paper:'A',sec:'single',no:2,
+ stem:'下列关于 NTFS 文件系统的说法中，不正确的是（　）。',
+ opts:['支持文件和文件夹级别的访问权限控制','采用日志机制，异常断电后可减少数据不一致','单个文件的最大容量为 4 GB','支持文件压缩和 EFS 加密'],ans:[2],
+ exp:'NTFS 单个文件的容量上限远大于 4 GB（随卷容量可达 16 TB 以上）；“单个文件最大 4 GB”是 FAT32 的典型限制。'},
+
+{id:'A3',paper:'A',sec:'single',no:3,
+ stem:'Linux 的 LVM 中，存储空间由小到大的组织顺序是（　）。',
+ opts:['物理卷 PV → 卷组 VG → 逻辑卷 LV','逻辑卷 LV → 卷组 VG → 物理卷 PV','卷组 VG → 物理卷 PV → 逻辑卷 LV','物理卷 PV → 逻辑卷 LV → 卷组 VG'],ans:[0],
+ exp:'PV 是经 pvcreate 初始化的物理磁盘或分区；多个 PV 汇聚成 VG（存储池）；再从 VG 中划分出 LV 供格式化挂载。'},
+
+{id:'A4',paper:'A',sec:'single',no:4,
+ stem:'Windows 动态卷中，将两块以上磁盘的未分配空间首尾相连组成一个卷，容量为各磁盘空间之和，但任一磁盘故障都会导致整个卷数据丢失的是（　）。',
+ opts:['简单卷','跨区卷','带区卷','镜像卷'],ans:[1],
+ exp:'跨区卷（Spanned）把多块磁盘的未分配空间首尾相连，容量相加但不做冗余，任一成员盘故障即整体失效；带区卷类似 RAID 0，镜像卷对应 RAID 1。'},
+
+{id:'A5',paper:'A',sec:'single',no:5,
+ stem:'关于 RAID 0，下列说法正确的是（　）。',
+ opts:['至少需要 3 块硬盘，容量利用率为 (n-1)/n','采用镜像方式保存两份数据，可靠性高','采用条带化方式并行读写，容量利用率为 100%，但无容错能力','允许任意一块硬盘故障而不丢失数据'],ans:[2],
+ exp:'RAID 0 把数据按条带分散到各盘并行读写，容量利用率 100%、性能最好，但没有任何冗余，任一盘故障数据全损。选项 A 描述的是 RAID 5，B 是 RAID 1。'},
+
+{id:'A6',paper:'A',sec:'single',no:6,
+ stem:'RAID 3 中，奇偶校验信息存放在（　）。',
+ opts:['各数据盘的首扇区','一块专用的校验盘','RAID 控制卡缓存','主机内存'],ans:[1],
+ exp:'RAID 3 采用字节级条带化，所有校验信息集中存放在一块专用校验盘上；校验在盘上而不是缓存或内存中。'},
+
+{id:'A7',paper:'A',sec:'single',no:7,
+ stem:'与软件 RAID 相比，硬件 RAID 的主要优势是（　）。',
+ opts:['不需要额外硬件，成本更低','由专用 RAID 控制卡完成运算，不占用主机 CPU，性能高且支持热插拔、电池保护','只能在 Linux 系统下使用','不需要安装任何驱动程序'],ans:[1],
+ exp:'硬件 RAID 由 RAID 控制卡（含专用处理器、缓存和电池保护）完成校验运算，不消耗主机 CPU，性能稳定，支持热插拔与掉电保护；成本更高、需要驱动，且与操作系统无关。'},
+
+{id:'A8',paper:'A',sec:'single',no:8,
+ stem:'NAS 与 SAN 最本质的区别在于（　）。',
+ opts:['NAS 提供文件级共享，SAN 为服务器提供块级存储访问','NAS 只能使用光纤连接','SAN 不能实现存储集中管理','NAS 不支持 RAID 技术'],ans:[0],
+ exp:'NAS 面向文件，客户端通过 NFS/SMB 访问共享目录；SAN 面向块，服务器通过 FC 或 iSCSI 看到的是 LUN 裸设备。两者都可以做集中管理和 RAID。'},
+
+{id:'A9',paper:'A',sec:'single',no:9,
+ stem:'下列协议中，不属于 NAS 常用文件共享协议的是（　）。',
+ opts:['NFS','CIFS/SMB','FTP','iSCSI'],ans:[3],
+ exp:'iSCSI 把 SCSI 命令封装在 TCP/IP 中传输，属于块级访问（IP-SAN）；NFS、CIFS/SMB、FTP 都是文件级共享协议。'},
+
+{id:'A10',paper:'A',sec:'single',no:10,
+ stem:'关于 DAS 的说法，正确的是（　）。',
+ opts:['存储设备通过 SAS、SCSI 等接口直接连接服务器，提供块级访问','多台服务器可同时通过以太网共享同一文件','必须通过光纤通道交换机接入','支持跨广域网的块级访问'],ans:[0],
+ exp:'DAS 是直连式存储，设备通过 SAS/SCSI/SATA 等接口直接挂在服务器上，提供块级访问，共享能力弱、扩展受服务器限制。'},
+
+{id:'A11',paper:'A',sec:'single',no:11,
+ stem:'FC-SAN 中，为服务器和存储设备提供端口连接与数据交换的核心设备是（　）。',
+ opts:['以太网集线器','光纤通道交换机','路由器','磁带库'],ans:[1],
+ exp:'交换式 FC-SAN 以光纤通道交换机（Fabric）为核心，为各节点提供端口与数据交换；集线器、路由器属于 IP 网络设备，磁带库是存储设备。'},
+
+{id:'A12',paper:'A',sec:'single',no:12,
+ stem:'iSCSI 默认使用的 TCP 端口号是（　）。',
+ opts:['2049','3260','445','161'],ans:[1],
+ exp:'iSCSI 默认端口 3260；2049 是 NFS，445 是 SMB，161 是 SNMP。'},
+
+{id:'A13',paper:'A',sec:'single',no:13,
+ stem:'系统可用性通常用（　）来度量。',
+ opts:['MTBF/(MTBF+MTTR)','MTTR/(MTBF+MTTR)','MTBF×MTTR','MTTR/MTBF'],ans:[0],
+ exp:'可用性 A = MTBF/(MTBF+MTTR)，即平均无故障时间在“正常+修复”总时间中的占比；提高 MTBF 或缩短 MTTR 都能提高可用性。'},
+
+{id:'A14',paper:'A',sec:'single',no:14,
+ stem:'双机热备中，两台服务器各自运行不同的应用、同时互为对方的备份，这种模式称为（　）。',
+ opts:['主备方式','互备方式','双工方式','冷备方式'],ans:[1],
+ exp:'互备方式（Active-Active）：两台各跑不同应用并互为备份，一台故障时其应用漂移到另一台；主备方式只有一台工作，双工方式两台运行同一应用共同对外服务。'},
+
+{id:'A15',paper:'A',sec:'single',no:15,
+ stem:'多台服务器组成一个整体对外提供服务，当某一节点故障时，其业务由其他节点自动接管，这种群集属于（　）。',
+ opts:['高性能计算群集','负载均衡群集','高可用性群集','存储群集'],ans:[2],
+ exp:'高可用性群集（HA）以故障切换、业务连续为目标；高性能计算群集解决算力，负载均衡群集解决吞吐分发。'},
+
+/* ---------------- 期中 A 卷 · 多项选择 ---------------- */
+{id:'AM1',paper:'A',sec:'multi',no:1,
+ stem:'下列属于硬盘常用接口的有（　）。',
+ opts:['SATA','SAS','FC','IDE'],ans:[0,1,2,3],
+ exp:'SATA、SAS 是当前主流串行接口；FC（光纤通道）硬盘用于 FC-SAN；IDE 是早期并行接口，虽已淘汰但同属硬盘接口标准。'},
+
+{id:'AM2',paper:'A',sec:'multi',no:2,
+ stem:'关于 RAID 3 的特点，正确的有（　）。',
+ opts:['采用字节级条带化，将数据分散存放在多块数据盘上','使用一块专用校验盘集中存放奇偶校验信息','适合视频编辑、监控录像等大块连续数据的读写','大量随机小写时性能优于 RAID 1'],ans:[0,1,2],
+ exp:'RAID 3 采用字节级条带 + 专用校验盘，大块连续数据读写性能好，适合视频编辑、监控录像；但每次写都要更新同一块校验盘，随机小写性能差，远不如 RAID 1。'},
+
+{id:'AM3',paper:'A',sec:'multi',no:3,
+ stem:'关于 NAS 的特点，正确的有（　）。',
+ opts:['为客户端提供文件级数据共享','基于标准以太网和 TCP/IP 网络传输','通过 NFS、CIFS/SMB 等协议实现跨平台文件共享','具有独立的操作系统和文件系统，可自行管理存储空间'],ans:[0,1,2,3],
+ exp:'NAS 本质是“带自己操作系统和文件系统的专用文件服务器”：文件级共享、跑在以太网/TCP-IP 上、用 NFS/SMB 跨平台共享、可独立管理容量。'},
+
+{id:'AM4',paper:'A',sec:'multi',no:4,
+ stem:'SAN 的组成通常包括（　）。',
+ opts:['安装 FC HBA 卡的服务器','光纤通道交换机','磁盘阵列等存储设备','光纤通道线缆及连接器件'],ans:[0,1,2,3],
+ exp:'SAN 由服务器（含 HBA 卡）、交换设备（FC 交换机）、存储设备（磁盘阵列/磁带库）以及光纤、SFP、连接件等共同组成。'},
+
+{id:'AM5',paper:'A',sec:'multi',no:5,
+ stem:'双机热备的常见工作模式有（　）。',
+ opts:['主备方式','互备方式','双工方式','脱机备份方式'],ans:[0,1,2],
+ exp:'双机热备的三种常见模式是主备、互备、双工；“脱机备份”是离线备份，不属于双机热备的工作模式。'},
+
+/* ---------------- 期中 A 卷 · 判断 ---------------- */
+{id:'AJ1',paper:'A',sec:'judge',no:1,
+ stem:'磁带属于随机访问存储介质，可以像硬盘一样任意定位并读写任意数据块。',
+ opts:['正确','错误'],ans:[1],
+ exp:'磁带是顺序访问介质，要定位到某段数据必须走带到相应位置，随机访问性能极差，因此只适合顺序归档。'},
+
+{id:'AJ2',paper:'A',sec:'judge',no:2,
+ stem:'FAT32 文件系统单个文件的最大容量为 4 GB。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。FAT32 单个文件最大 4 GB（减 1 字节），这是它被 NTFS/exFAT 取代的重要原因。'},
+
+{id:'AJ3',paper:'A',sec:'judge',no:3,
+ stem:'LVM 的逻辑卷可以在不重新分区的情况下动态扩展容量。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。VG 中还有空闲 PE 时可直接 lvextend 扩容，再配合文件系统在线扩容，无需重新分区或停机。'},
+
+{id:'AJ4',paper:'A',sec:'judge',no:4,
+ stem:'RAID 0 通过条带化提高了读写性能，同时具备数据冗余能力。',
+ opts:['正确','错误'],ans:[1],
+ exp:'错误。RAID 0 只做条带化，没有任何冗余，任一成员盘故障都会导致全部数据丢失。'},
+
+{id:'AJ5',paper:'A',sec:'judge',no:5,
+ stem:'RAID 1 的写性能高于 RAID 0，因为数据同时写入两块硬盘。',
+ opts:['正确','错误'],ans:[1],
+ exp:'错误。RAID 1 每次写要写两份，写性能低于 RAID 0（只是读性能较好，可从多份副本并行读）。'},
+
+{id:'AJ6',paper:'A',sec:'judge',no:6,
+ stem:'软件 RAID 由操作系统实现，运行时会占用主机 CPU 资源。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。软件 RAID 靠 OS 内核做校验运算，需要消耗主机 CPU 和内存带宽，性能与稳定性通常不及硬件 RAID。'},
+
+{id:'AJ7',paper:'A',sec:'judge',no:7,
+ stem:'NAS 客户端访问的是 NAS 服务器上的共享文件，而不是裸磁盘块。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。NAS 提供文件级访问（共享目录/文件），SAN 才向服务器提供裸块设备（LUN）。'},
+
+{id:'AJ8',paper:'A',sec:'judge',no:8,
+ stem:'iSCSI 技术将 SCSI 命令封装在 TCP/IP 协议中，通过 IP 网络传输。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。iSCSI 用 TCP/IP 承载 SCSI CDB，让服务器通过普通以太网访问远端块设备，成本低于 FC-SAN。'},
+
+{id:'AJ9',paper:'A',sec:'judge',no:9,
+ stem:'FC-SAN 的交换式结构不需要光纤通道交换机，设备之间直接互联即可。',
+ opts:['正确','错误'],ans:[1],
+ exp:'错误。交换式结构必须以光纤通道交换机（Fabric）为核心；不需要交换机的是点到点结构和仲裁环结构。'},
+
+{id:'AJ10',paper:'A',sec:'judge',no:10,
+ stem:'双机热备系统依靠心跳检测对方节点的运行状态，故障时把业务切换到另一节点。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。心跳线（专用网口/串口）周期性探测对端状态，判定故障后由备用节点接管虚拟 IP、共享存储和应用服务。'},
+
+/* ---------------- 期中 A 卷 · 填空 ---------------- */
+{id:'AF1',paper:'A',sec:'fill',no:1,
+ stem:'RAID 的中文名称是 ____。',
+ accept:['独立磁盘冗余阵列','廉价冗余磁盘阵列','磁盘阵列','独立冗余磁盘阵列'],
+ exp:'RAID：Redundant Array of Independent Disks，独立（廉价）磁盘冗余阵列。'},
+
+{id:'AF2',paper:'A',sec:'fill',no:2,
+ stem:'RAID 0 采用 ____ 技术，将数据分散到多块硬盘上并行读写。',
+ accept:['条带化','条带','分条','striping','条带化技术'],
+ exp:'条带化（Striping）：把连续数据切块后轮流写到各成员盘，实现并行读写。'},
+
+{id:'AF3',paper:'A',sec:'fill',no:3,
+ stem:'RAID 0 不具备 ____ 能力，任意一块硬盘故障都会导致数据全部丢失。',
+ accept:['冗余','容错','数据冗余','容错能力','冗余能力'],
+ exp:'RAID 0 无冗余、无容错，可靠性低于单盘。'},
+
+{id:'AF4',paper:'A',sec:'fill',no:4,
+ stem:'RAID 3 使用一块 ____ 盘集中存放奇偶校验信息。',
+ accept:['校验','奇偶校验','校验盘','专用校验','奇偶校验盘'],
+ exp:'RAID 3 的校验信息集中在专用校验盘上，这也是它写入瓶颈的来源。'},
+
+{id:'AF5',paper:'A',sec:'fill',no:5,
+ stem:'NAS 常用文件共享协议中，面向 Windows 客户端的是 ____。',
+ accept:['CIFS','SMB','CIFS/SMB','SMB/CIFS','CIFS或SMB'],
+ exp:'CIFS/SMB 面向 Windows；NFS 面向 Linux/UNIX。'},
+
+{id:'AF6',paper:'A',sec:'fill',no:6,
+ stem:'iSCSI 默认使用的端口号是 ____。',
+ accept:['3260','TCP3260','3260/tcp'],
+ exp:'iSCSI 默认 TCP 端口 3260。'},
+
+{id:'AF7',paper:'A',sec:'fill',no:7,
+ stem:'SAN 的三种典型拓扑结构是点到点结构、____ 和交换式结构。',
+ accept:['仲裁环','仲裁环结构','FC-AL','环路结构','环状结构','仲裁环(FC-AL)'],
+ exp:'三种拓扑：点到点（Point-to-Point）、仲裁环（FC-AL）、交换式（Fabric/Switched）。'},
+
+{id:'AF8',paper:'A',sec:'fill',no:8,
+ stem:'LVM 中，多个物理卷可以组成一个 ____，再从中划分逻辑卷。',
+ accept:['卷组','VG','卷组VG'],
+ exp:'多个 PV 组成 VG（卷组/存储池），再从 VG 中划分 LV。'},
+
+{id:'AF9',paper:'A',sec:'fill',no:9,
+ stem:'双机热备系统通过 ____ 机制实时监测对方节点的工作状态。',
+ accept:['心跳','心跳线','心跳机制','heartbeat','心跳检测'],
+ exp:'心跳（Heartbeat）是双机热备的故障判据，通常走专用网口或串口，避免与业务网络共用。'},
+
+{id:'AF10',paper:'A',sec:'fill',no:10,
+ stem:'系统可用性 A ＝ MTBF /（MTBF ＋ ____）。',
+ accept:['MTTR','mttr'],
+ exp:'A = MTBF/(MTBF+MTTR)，MTTR 是平均修复时间，缩短它可提高可用性。'},
+
+/* ---------------- 期中 A 卷 · 简答 ---------------- */
+{id:'AE2',paper:'A',sec:'essay',no:2,score:4,
+ stem:'从容量利用率、读写性能和数据可靠性三个方面，比较 RAID 0、RAID 1、RAID 3 的特点。',
+ ref:'① 容量利用率：RAID 0 为 100%（全部容量用于存数据）；RAID 1 约 50%（数据写两份）；RAID 3 为 (n-1)/n，如 4 数据盘 + 1 校验盘为 80%。\n② 读写性能：RAID 0 最高，条带化后多盘并行读写；RAID 1 读性能好（可并行读多份副本），但写性能较低（每次要写两份）；RAID 3 在大块连续读写时性能好（字节级并行 + 专用校验盘），但随机小写差，每次写都要更新同一块校验盘，形成瓶颈。\n③ 数据可靠性：RAID 0 无冗余，任一盘故障数据全损，可靠性低于单盘；RAID 1 每组镜像可坏一块盘，可靠性最高；RAID 3 允许一块盘（数据盘或校验盘）故障，可由其余盘重建，可靠性居中。\n结论：RAID 0 用于追求性能与容量、数据可重建的场合；RAID 1 用于小容量高可靠场合（系统盘、数据库日志）；RAID 3 用于大块顺序数据（视频编辑、监控录像、备份）。'},
+
+{id:'AE4',paper:'A',sec:'essay',no:4,score:4,
+ stem:'简述 SAN 的组成，并写出 SAN 的三点主要优势。',
+ ref:'组成：① 服务器（安装 FC HBA 卡或 iSCSI Initiator）；② 交换设备（光纤通道交换机，或 IP 网络中的以太网交换机）；③ 存储设备（磁盘阵列、磁带库，含控制器和 LUN）；④ 连接线缆与器件（光纤、SFP 模块、连接器）；⑤ SAN 管理软件与多路径软件。\n优势（写出三点即可）：① 高带宽、低延迟的块级访问，适合数据库等 I/O 密集型应用；② 存储集中管理、容量可在线扩展，多台服务器共享同一存储池，便于虚拟化与群集部署；③ 高可用，支持多路径冗余、双机热备与远程容灾复制；④ 存储网络与业务 LAN 分离，互不影响，安全性更好。'},
+
+{id:'AE5',paper:'A',sec:'essay',no:5,score:4,
+ stem:'简述双机热备的三种工作模式，并说明“心跳”和“切换”的作用。',
+ ref:'三种模式：① 主备方式（Active-Standby）：一台运行应用，另一台待机，故障时切换到备机；② 互备方式（Active-Active 互备）：两台各自运行不同应用并互为备份，一台故障其应用漂移到另一台；③ 双工方式：两台同时运行同一应用、共同对外提供服务（负载分担），一台故障由另一台接管全部业务。\n心跳：通过专用网口或串口线周期性收发心跳报文，实时监测对端节点是否存活、服务是否正常，是判断故障的依据。\n切换：一旦判定主节点故障，由备用节点接管虚拟 IP、共享存储挂载和应用服务，使业务在最短时间内恢复；同时配合仲裁/防脑裂机制，避免双机同时接管造成数据损坏。'},
+
+/* ---------------- 期中 A 卷 · 计算 ---------------- */
+{id:'AC1',paper:'A',sec:'essay',no:1,score:12,
+ stem:'某单位采购 8 块容量均为 2 TB 的硬盘，计划分别用 RAID 0、RAID 1、RAID 3 组建存储系统（容量按标称容量计算，不考虑格式化损耗）。\n（1）分别计算三种 RAID 的有效（可用）容量。\n（2）分别计算三种 RAID 用于校验（冗余）的开销占裸容量的比例。\n（3）分别说明三种 RAID 允许同时损坏的硬盘数量。\n（4）结合容量利用率和可靠性，说明三种 RAID 各自适用的场合。',
+ ref:'裸容量：8 × 2 TB = 16 TB。\n（1）有效容量\n· RAID 0：16 TB（全部容量可用）\n· RAID 1：8 TB（每两块一组镜像，共 4 组，每组 2 TB）\n· RAID 3：7 × 2 TB = 14 TB（1 块盘放校验）\n（2）冗余开销比例（占裸容量）\n· RAID 0：0/16 = 0%\n· RAID 1：8/16 = 50%\n· RAID 3：2/16 = 12.5%\n（3）允许同时损坏的硬盘数\n· RAID 0：0 块（任一盘坏即全损）\n· RAID 1：每组各坏 1 块，最多 4 块（但每镜像组最多 1 块）\n· RAID 3：1 块（数据盘或校验盘均可）\n（4）适用场合\n· RAID 0：临时视频处理、可重算的中间数据等追求高性能、大容量、数据可重建的场景；\n· RAID 1：核心业务数据库、系统盘等容量不大但要求高可靠的场景；\n· RAID 3：视频编辑、监控录像、备份等大块连续数据读写场景。'},
+
+{id:'AC2',paper:'A',sec:'essay',no:2,score:8,
+ stem:'某 RAID 3 阵列由 5 块容量为 1 TB 的硬盘组成，数据按字节交叉存放在其中 4 块盘上，另 1 块盘存放校验信息。阵列的有效容量是多少？允许同时损坏几块硬盘？',
+ ref:'有效容量 = (5 - 1) × 1 TB = 4 TB（利用率 80%，校验开销 20%）。\n允许同时损坏 1 块硬盘：4 块数据盘中的任意一块坏掉，可用其余 3 块数据盘和校验盘异或重建；校验盘本身坏掉也不影响数据读写，更换后重建校验即可。若同时坏 2 块（含校验盘）则无法恢复。'},
+
+/* ---------------- 期末 B 卷 · 单项选择 ---------------- */
+{id:'B1',paper:'B',sec:'single',no:1,
+ stem:'关于固态硬盘的叙述，正确的是（　）。',
+ opts:['内部依靠高速旋转的盘片保存数据','随机读写延迟通常低于机械硬盘','断电后数据只保存在易失性缓存中','实际可用容量固定为标称容量的 50%'],ans:[1],
+ exp:'SSD 用闪存颗粒存数据，无机械寻道，随机读写延迟在微秒级，远低于机械硬盘的毫秒级；数据是非易失的，容量也不固定为标称的 50%（受 OP 影响但远小于一半）。'},
+
+{id:'B2',paper:'B',sec:'single',no:2,
+ stem:'在 Windows Server 中，支持日志、访问控制列表、文件压缩和 EFS 加密的文件系统是（　）。',
+ opts:['FAT16','FAT32','NTFS','CDFS'],ans:[2],
+ exp:'NTFS 支持日志（$LogFile）、ACL 权限、压缩、EFS 加密、配额等；FAT16/FAT32 均不支持这些特性，CDFS 是光盘文件系统。'},
+
+{id:'B3',paper:'B',sec:'single',no:3,
+ stem:'Linux LVM 中，将多个物理卷汇聚成可分配存储池的是（　）。',
+ opts:['逻辑卷 LV','卷组 VG','主机总线适配器 HBA','逻辑单元号 LUN'],ans:[1],
+ exp:'VG（卷组）是 PV 汇聚成的存储池，LV 从 VG 中划分；HBA 是主机总线适配卡，LUN 是 SAN 中对外呈现的逻辑单元。'},
+
+{id:'B4',paper:'B',sec:'single',no:4,
+ stem:'Windows 动态卷中，将两块磁盘的数据完全复制、容量利用率约为 50% 的是（　）。',
+ opts:['简单卷','跨区卷','带区卷','镜像卷'],ans:[3],
+ exp:'镜像卷（Mirrored Volume）相当于 RAID 1，两块盘保存完全相同的数据，容量利用率 50%，可容忍一块盘故障。'},
+
+{id:'B5',paper:'B',sec:'single',no:5,
+ stem:'由两块容量均为 2 TB 的硬盘组成 RAID 1，若不考虑格式化损耗，有效容量为（　）。',
+ opts:['1 TB','2 TB','3 TB','4 TB'],ans:[1],
+ exp:'RAID 1 采用镜像，有效容量等于单块盘容量 2 TB，另 2 TB 是冗余副本。'},
+
+{id:'B6',paper:'B',sec:'single',no:6,
+ stem:'与 RAID 3 相比，RAID 5 在奇偶校验存放方式上的特点是（　）。',
+ opts:['使用一块专用校验盘','将校验信息分散存放在各成员盘上','不保存任何校验信息','通过镜像保存两份数据'],ans:[1],
+ exp:'RAID 5 把校验块按条带轮转分散到所有成员盘，避免了 RAID 3 专用校验盘的写入瓶颈，随机写性能明显更好。'},
+
+{id:'B7',paper:'B',sec:'single',no:7,
+ stem:'以文件或目录共享为主要访问方式，并通过以太网向客户端提供服务的网络存储形式是（　）。',
+ opts:['DAS','NAS','SAN','磁带库'],ans:[1],
+ exp:'NAS 以文件/目录共享为访问方式，跑在以太网上；SAN 提供块级访问，DAS 是直连块设备。'},
+
+{id:'B8',paper:'B',sec:'single',no:8,
+ stem:'iSCSI 技术的基本实现方式是（　）。',
+ opts:['将 SCSI 命令封装在 TCP/IP 中传输','将 NFS 请求封装在光纤通道中传输','通过 SMB 协议访问裸磁盘块','使用 USB 接口连接远程存储'],ans:[0],
+ exp:'iSCSI 把 SCSI 命令（CDB）封装进 TCP/IP 报文，让服务器通过普通以太网访问远端 LUN，属于 IP-SAN。'},
+
+{id:'B9',paper:'B',sec:'single',no:9,
+ stem:'Linux/UNIX 客户端访问 NAS 共享目录时，常用的文件共享协议是（　）。',
+ opts:['NFS','SMB','EFS','NTFS'],ans:[0],
+ exp:'NFS 是 UNIX/Linux 体系的原生网络文件系统；SMB 主要面向 Windows，EFS 是加密文件系统，NTFS 是本地文件系统。'},
+
+{id:'B10',paper:'B',sec:'single',no:10,
+ stem:'关于 DAS 连接方式的叙述，正确的是（　）。',
+ opts:['存储设备通常通过 SAS、SCSI 等接口直接连接服务器','必须经过公网访问','主要用于跨城市文件共享','只能通过光纤交换机连接'],ans:[0],
+ exp:'DAS 通过 SAS/SCSI/SATA 等接口直连服务器，距离短、共享能力弱；跨广域访问和光纤交换机组网分别属于 NAS/SAN 的范畴。'},
+
+{id:'B11',paper:'B',sec:'single',no:11,
+ stem:'SAN 向服务器提供的主要存储访问粒度是（　）。',
+ opts:['文件级','块级','打印任务级','电子邮件级'],ans:[1],
+ exp:'SAN 向服务器呈现的是 LUN 裸块设备，由服务器的文件系统管理，因此是块级访问；文件级访问是 NAS 的特征。'},
+
+{id:'B12',paper:'B',sec:'single',no:12,
+ stem:'在 iSCSI 会话中，Initiator 通常部署在（　）。',
+ opts:['存储设备一端','发起访问的服务器或客户端一端','磁带介质内部','磁盘盘片内部'],ans:[1],
+ exp:'Initiator（发起端）运行在需要使用存储的服务器上，Target（目标端）位于存储设备一侧。'},
+
+{id:'B13',paper:'B',sec:'single',no:13,
+ stem:'某系统 MTBF 为 990 小时，MTTR 为 10 小时，其可用性约为（　）。',
+ opts:['99%','90%','95%','99.9%'],ans:[0],
+ exp:'A = 990/(990+10) = 99%，约两个 9。若要达到 99.9%，需把 MTTR 缩短到约 1 小时或大幅提高 MTBF。'},
+
+{id:'B14',paper:'B',sec:'single',no:14,
+ stem:'双机热备系统的心跳网络发生异常，但两台服务器上的应用仍在运行，最可能造成的后果是（　）。',
+ opts:['自动提高存储容量','状态误判并触发不必要的切换','RAID 级别自动改变','文件系统自动转换为 FAT32'],ans:[1],
+ exp:'心跳中断会让双方互相“看不见”，可能各自认为对方故障而抢占总资源（脑裂）或触发不必要的切换，因此需要冗余心跳和仲裁机制。'},
+
+{id:'B15',paper:'B',sec:'single',no:15,
+ stem:'高性能计算群集的主要目标是（　）。',
+ opts:['将计算任务分配到多个节点并行处理','只提供 SMB 文件共享','替代全部网络交换设备','只用于历史数据归档'],ans:[0],
+ exp:'HPC 群集通过多节点并行计算提升算力（如 MPI 作业）；文件共享、归档分别是 NAS 与备份系统的职责。'},
+
+/* ---------------- 期末 B 卷 · 多项选择 ---------------- */
+{id:'BM1',paper:'B',sec:'multi',no:1,
+ stem:'下列存储介质中，通常支持随机访问的有（　）。',
+ opts:['机械硬盘','固态硬盘','内存','磁带'],ans:[0,1,2],
+ exp:'机械硬盘、SSD、内存都能按地址随机定位读写；磁带只能顺序访问。'},
+
+{id:'BM2',paper:'B',sec:'multi',no:2,
+ stem:'下列属于文件系统的有（　）。',
+ opts:['NTFS','ext4','XFS','LVM'],ans:[0,1,2],
+ exp:'NTFS、ext4、XFS 都是文件系统；LVM 是逻辑卷管理器，位于文件系统之下，负责卷的管理而非文件组织。'},
+
+{id:'BM3',paper:'B',sec:'multi',no:3,
+ stem:'下列关于常见 RAID 级别的说法中，正确的有（　）。',
+ opts:['RAID 0 没有冗余能力','RAID 1 通过镜像提供冗余','RAID 5 使用分布式奇偶校验','RAID 6 使用两组校验信息'],ans:[0,1,2,3],
+ exp:'四项均正确：RAID 0 无冗余；RAID 1 镜像；RAID 5 分布式单校验；RAID 6 双校验，可同时坏两块盘。'},
+
+{id:'BM4',paper:'B',sec:'multi',no:4,
+ stem:'关于 NAS 特征的说法中，正确的有（　）。',
+ opts:['提供文件级共享','通常基于以太网和 TCP/IP','常使用 NFS、SMB/CIFS 协议','具有自己的文件系统'],ans:[0,1,2,3],
+ exp:'NAS 的四项特征全部正确：文件级、以太网/TCP-IP、NFS/SMB 协议、自带 OS 与文件系统。'},
+
+{id:'BM5',paper:'B',sec:'multi',no:5,
+ stem:'关于可用性与群集技术的说法中，正确的有（　）。',
+ opts:['心跳可用于检测节点状态','故障切换可将业务转移到另一节点','负载均衡群集可改善吞吐量','高可用性意味着数据永不会损坏'],ans:[0,1,2],
+ exp:'高可用（HA）保证的是服务尽量不中断，并不等于数据永不损坏——误删除、病毒、逻辑损坏仍需备份与容灾来防护，故 D 错。'},
+
+/* ---------------- 期末 B 卷 · 判断 ---------------- */
+{id:'BJ1',paper:'B',sec:'judge',no:1,
+ stem:'固态硬盘没有旋转盘片，数据保存在非易失性闪存中。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。SSD 由闪存颗粒 + 主控 + 缓存组成，无机械部件，断电后数据仍保留。'},
+
+{id:'BJ2',paper:'B',sec:'judge',no:2,
+ stem:'FAT32 文件系统通常可以保存单个容量超过 4 GB 的文件。',
+ opts:['正确','错误'],ans:[1],
+ exp:'错误。FAT32 单文件上限 4 GB，超过需改用 NTFS 或 exFAT。'},
+
+{id:'BJ3',paper:'B',sec:'judge',no:3,
+ stem:'LVM 中的卷组可以包含多个物理卷。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。VG 正是由多个 PV 汇聚而成的存储池，这也是 LVM 能灵活扩容的基础。'},
+
+{id:'BJ4',paper:'B',sec:'judge',no:4,
+ stem:'Windows 带区卷具备类似 RAID 1 的镜像冗余能力。',
+ opts:['正确','错误'],ans:[1],
+ exp:'错误。带区卷相当于 RAID 0，只做条带化提升性能，没有任何冗余；镜像冗余是镜像卷（RAID 1）。'},
+
+{id:'BJ5',paper:'B',sec:'judge',no:5,
+ stem:'RAID 5 通常允许一块硬盘发生故障而不立即丢失数据。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。RAID 5 可容忍一块盘故障，故障后降级运行，更换新盘即可重建；同时坏两块则数据丢失。'},
+
+{id:'BJ6',paper:'B',sec:'judge',no:6,
+ stem:'RAID 0 通过条带化提高性能，因此其可靠性高于单块硬盘。',
+ opts:['正确','错误'],ans:[1],
+ exp:'错误。RAID 0 没有冗余，成员盘越多整体故障率越高，可靠性反而低于单盘。'},
+
+{id:'BJ7',paper:'B',sec:'judge',no:7,
+ stem:'NAS 客户端通过共享协议访问 NAS 上的文件和目录。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。客户端通过 NFS/SMB 等协议挂载共享目录，看到的是文件与目录，而非裸块设备。'},
+
+{id:'BJ8',paper:'B',sec:'judge',no:8,
+ stem:'iSCSI 必须使用光纤通道交换机才能工作。',
+ opts:['正确','错误'],ans:[1],
+ exp:'错误。iSCSI 跑在普通以太网和 TCP/IP 上，用普通交换机即可；光纤通道交换机是 FC-SAN 的设备。'},
+
+{id:'BJ9',paper:'B',sec:'judge',no:9,
+ stem:'缩短平均修复时间 MTTR 通常有助于提高系统可用性。',
+ opts:['正确','错误'],ans:[0],
+ exp:'正确。A = MTBF/(MTBF+MTTR)，MTTR 越小，可用性越高，因此监控告警、备件、自动化切换都很关键。'},
+
+{id:'BJ10',paper:'B',sec:'judge',no:10,
+ stem:'负载均衡群集的主要设计目标是提供数据镜像。',
+ opts:['正确','错误'],ans:[1],
+ exp:'错误。负载均衡群集的目标是把请求分发到多节点以提升吞吐与响应；数据镜像属于 RAID 1 或存储复制技术。'},
+
+/* ---------------- 期末 B 卷 · 填空 ---------------- */
+{id:'BF1',paper:'B',sec:'fill',no:1,
+ stem:'SSD 的中文名称是 ____。',
+ accept:['固态硬盘','固态驱动器','固态盘'],
+ exp:'SSD：Solid State Drive，固态硬盘。'},
+
+{id:'BF2',paper:'B',sec:'fill',no:2,
+ stem:'SAN 的中文名称是 ____。',
+ accept:['存储区域网络','存储区域网','存储局域网'],
+ exp:'SAN：Storage Area Network，存储区域网络。'},
+
+{id:'BF3',paper:'B',sec:'fill',no:3,
+ stem:'直连式存储的英文缩写是 ____。',
+ accept:['DAS','das'],
+ exp:'DAS：Direct Attached Storage，直连式存储。'},
+
+{id:'BF4',paper:'B',sec:'fill',no:4,
+ stem:'Windows 动态卷中，由两块磁盘保存相同数据而形成的卷称为 ____ 卷。',
+ accept:['镜像','镜像卷','mirror','mirrored'],
+ exp:'镜像卷（Mirrored Volume）= RAID 1，两块盘数据完全相同。'},
+
+{id:'BF5',paper:'B',sec:'fill',no:5,
+ stem:'LVM 中，物理卷的英文缩写是 ____。',
+ accept:['PV','pv'],
+ exp:'PV：Physical Volume，物理卷。'},
+
+{id:'BF6',paper:'B',sec:'fill',no:6,
+ stem:'RAID 5 至少需要 ____ 块硬盘。',
+ accept:['3','三','3块','三块'],
+ exp:'RAID 5 至少 3 块盘：2 块存数据 + 1 块等效校验容量。'},
+
+{id:'BF7',paper:'B',sec:'fill',no:7,
+ stem:'NAS 中常用于 Linux/UNIX 环境的文件共享协议是 ____。',
+ accept:['NFS','nfs'],
+ exp:'NFS：Network File System，UNIX/Linux 体系常用。'},
+
+{id:'BF8',paper:'B',sec:'fill',no:8,
+ stem:'iSCSI 中，位于存储端并响应请求的一端称为 ____。',
+ accept:['Target','目标端','目标','target端','iSCSI目标端'],
+ exp:'存储端为 Target（目标端），客户端为 Initiator（发起端）。'},
+
+{id:'BF9',paper:'B',sec:'fill',no:9,
+ stem:'MTBF 的中文含义是 ____。',
+ accept:['平均无故障时间','平均故障间隔时间','平均无故障工作时间','平均故障间隔','MTBF'],
+ exp:'MTBF：Mean Time Between Failures，平均无故障时间。'},
+
+{id:'BF10',paper:'B',sec:'fill',no:10,
+ stem:'高性能计算群集主要用于完成大规模 ____ 计算。',
+ accept:['并行','并行计算','科学','科学计算','高性能'],
+ exp:'HPC 群集通过多节点并行（MPI 等）完成大规模科学计算与仿真。'},
+
+/* ---------------- 期末 B 卷 · 简答 ---------------- */
+{id:'BE1',paper:'B',sec:'essay',no:1,score:4,
+ stem:'分别说明机械硬盘、固态硬盘和磁带在访问方式、读写性能和使用场景方面的主要差异。',
+ ref:'① 访问方式：机械硬盘靠盘片旋转 + 磁头寻道定位，属随机访问但含机械延迟；固态硬盘靠闪存地址寻址，纯电子随机访问，无机械部件；磁带必须顺序走带，只能顺序访问。\n② 读写性能：机械硬盘顺序约 150～250 MB/s，随机 IOPS 仅百级，延迟 ms 级；固态硬盘顺序 500 MB/s～数 GB/s，随机 IOPS 万到百万级，延迟 µs 级；磁带顺序读写约 100～300 MB/s，流式传输快，但随机访问极差（需秒级定位）。\n③ 使用场景：机械硬盘用于大容量温/冷数据、备份盘、监控存储，性价比高；固态硬盘用于系统盘、数据库、高并发业务和高性能计算；磁带用于离线归档、灾备和法规留存，单位容量成本最低、可离线保存。'},
+
+{id:'BE2',paper:'B',sec:'essay',no:2,score:4,
+ stem:'文件系统的三个主要作用是什么？',
+ ref:'① 空间管理：以块/簇为单位组织和分配磁盘空间，记录空闲与已用空间，支持分配、回收与碎片整理，提高空间利用率。\n② 按名存取（组织与检索）：建立文件名与物理存储位置的映射，用目录（树形）结构组织文件，提供创建、删除、打开、读写、查找等统一接口，屏蔽底层硬件差异。\n③ 数据保护与共享：提供访问权限控制（ACL）、并发共享控制、日志与一致性检查、加密压缩、配额等机制，保证数据安全可靠。\n（可补充：提供统一的逻辑视图，使应用程序不必关心物理磁盘的型号与布局。）'},
+
+{id:'BE3',paper:'B',sec:'essay',no:3,score:4,
+ stem:'NAS 和 DAS 最大的区别是什么？',
+ ref:'最大区别是访问粒度与连接方式：DAS 通过 SAS/SCSI/SATA 等接口把存储设备直接连到单台服务器，向服务器提供块级访问，容量与主机绑定，多机共享困难、扩展需停机；NAS 是自带操作系统和文件系统的独立存储设备，通过标准以太网以 NFS/SMB 提供文件级共享，多台客户端可同时访问同一目录，扩展和集中管理更方便。\n一句话：DAS 是“给一台服务器的裸盘”，NAS 是“给整个网络的文件服务器”。'},
+
+{id:'BE4',paper:'B',sec:'essay',no:4,score:4,
+ stem:'LVM 中的 PV、VG、LV 分别表示什么？',
+ ref:'① PV（Physical Volume，物理卷）：经 pvcreate 初始化后的物理磁盘或分区，是 LVM 的最底层单位，被划分为固定大小的 PE（物理块）。\n② VG（Volume Group，卷组）：由一个或多个 PV 汇聚成的存储池，是容量分配的单位，可在其中增加/移除 PV 实现在线扩容。\n③ LV（Logical Volume，逻辑卷）：从 VG 中划分出来的逻辑设备，可格式化文件系统并挂载使用，支持在线扩容、快照和条带化。\n关系：PV → 组成 VG → 划分 LV，类似“砖块 → 仓库 → 房间”。'},
+
+{id:'BE5',paper:'B',sec:'essay',no:5,score:4,
+ stem:'双机热备技术有哪两种，并分别说明其如何保障产生作用。',
+ ref:'① 主备方式（Active-Standby）：一台主机运行应用，另一台处于待机/监控状态；两台通过心跳线互检，主机故障时备机接管虚拟 IP、共享存储与应用服务，业务中断时间短。\n② 互备方式（Active-Active，也可扩展到双工）：两台服务器各自运行不同应用并互为备份，正常时资源利用率高；一台故障时其应用漂移到另一台，由存活节点同时承载两套业务，性能会下降但业务不中断。\n保障机制：心跳检测（专用网口/串口，必要时应做双心跳冗余）判定故障，仲裁/防脑裂机制决定谁接管，配合共享存储（SAN/双机共享磁盘）和虚拟 IP 漂移实现自动切换。'},
+
+/* ---------------- 期末 B 卷 · 计算 ---------------- */
+{id:'BC1',paper:'B',sec:'essay',no:1,score:12,
+ stem:'某单位采购 6 块容量均为 3 TB 的硬盘，计划分别用 RAID 0、RAID 1 和 RAID 5 组建存储系统（容量按标称容量计算，不考虑格式化损耗）。\n（1）分别计算三种 RAID 的有效容量。\n（2）分别计算三种 RAID 的冗余开销比例。\n（3）分别说明三种 RAID 允许损坏硬盘的条件。\n（4）为以下两类数据选择 RAID 级别并说明理由：临时视频处理数据、核心业务数据库。',
+ ref:'裸容量：6 × 3 TB = 18 TB。\n（1）有效容量\n· RAID 0：18 TB\n· RAID 1：9 TB（3 组镜像，每组 3 TB）\n· RAID 5：(6-1) × 3 TB = 15 TB\n（2）冗余开销比例\n· RAID 0：0 / 18 = 0%\n· RAID 1：9 / 18 = 50%\n· RAID 5：3 / 18 ≈ 16.7%\n（3）容错条件\n· RAID 0：不允许任何一块盘故障，坏一块即全部数据丢失；\n· RAID 1：每个镜像组各允许坏 1 块，最多 3 块，但每组不能同时坏两块；\n· RAID 5：允许任意 1 块盘故障（降级运行），换盘后可重建；同时坏 2 块则数据丢失。\n（4）选型\n· 临时视频处理数据 → RAID 0：追求最高读写带宽和全部容量，素材可重新生成，不需要冗余；\n· 核心业务数据库 → RAID 5：兼顾冗余与容量（利用率 83.3%），读性能好、可容忍一块盘故障；若写入极其密集或要求更高可靠性，可改用 RAID 1（容量利用率 50%）或 RAID 10。'},
+
+{id:'BC2',paper:'B',sec:'essay',no:2,score:8,
+ stem:'某 RAID 1 阵列由 4 块容量为 4 TB 的硬盘组成，两两构成镜像组。请计算裸容量、有效容量、容量利用率。',
+ ref:'裸容量 = 4 × 4 TB = 16 TB\n有效容量 = 2 × 4 TB = 8 TB（两个镜像组，每组只有一个 4 TB 的可用容量）\n容量利用率 = 8 / 16 = 50%\n冗余开销 = 8 TB（50%）；该阵列每个镜像组可各坏 1 块盘，最多同时坏 2 块（每组 1 块）。'}
+];
+
+/* =========================================================
+   基础工具
+   ========================================================= */
+const SEC_NAME={single:'单项选择',multi:'多项选择',judge:'判断题',fill:'填空题',essay:'简答·计算'};
+const SEC_ORDER=['single','multi','judge','fill','essay'];
+const QMAP={}; QUESTIONS.forEach(q=>QMAP[q.id]=q);
+/* ---------------- 授权名单：仅以下同学可使用 ---------------- */
+const ROSTER=[
+  {name:'万俊林', sid:'2025D2870101'},
+  {name:'蒋新喻', sid:'2025D2870108'},
+  {name:'李婷',   sid:'2025D2870110'},
+  {name:'杨鑫燕', sid:'2025D2870121'},
+  {name:'陈文慧', sid:'2025D2870127'},
+  {name:'韦章玲', sid:'2025D2870131'}
+];
+const ACCOUNT_KEY='dsc_user';
+let USER=null;
+function storeKey(){ return 'dsc_drill_v4_'+(USER?USER.sid:'anon'); }
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function norm(s){
+  return String(s||'').toLowerCase()
+    .replace(/[\s\u3000]/g,'')
+    .replace(/[，。、；：！？,.;:!?"'“”‘’（）()【】\[\]{}<>《》·\-—_/\\|]/g,'');
+}
+function fillMatch(input,accept){
+  const u=norm(input); if(!u) return false;
+  return (accept||[]).some(a=>{
+    const n=norm(a); if(!n) return false;
+    if(u===n) return true;
+    if(n.length>=2 && u.includes(n)) return true;
+    if(u.length>=2 && n.includes(u)) return true;
+    return false;
+  });
+}
+
+/* =========================================================
+   状态
+   ========================================================= */
+const state={
+  paper:'all', sec:'all',
+  shuffleQ:true, shuffleOpt:true, instant:true,
+  onlyWrong:false,
+  queue:[], i:0,
+  optOrder:{}, picks:{}, inputs:{}, showRef:{},
+  rec:{}, fav:{}
+};
+
+function load(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(storeKey())||'{}');
+    if(raw.rec) state.rec=raw.rec;
+    if(raw.fav) state.fav=raw.fav;
+    if(raw.settings){
+      state.paper=raw.settings.paper||'all';
+      state.sec=raw.settings.sec||'all';
+      state.shuffleQ=true;
+      state.shuffleOpt=true;
+      state.instant=true;
+    }
+    if(raw.theme2) document.documentElement.dataset.theme=raw.theme2;
+  }catch(e){}
+}
+function save(){
+  try{
+    localStorage.setItem(storeKey(),JSON.stringify({
+      rec:state.rec,fav:state.fav,theme2:document.documentElement.dataset.theme,
+      settings:{paper:state.paper,sec:state.sec,shuffleQ:state.shuffleQ,shuffleOpt:state.shuffleOpt,instant:state.instant}
+    }));
+  }catch(e){}
+}
+
+/* =========================================================
+   组卷
+   ========================================================= */
+function buildQueue(){
+  let list=QUESTIONS.filter(q=>(state.paper==='all'||q.paper===state.paper)&&(state.sec==='all'||q.sec===state.sec));
+  if(state.onlyWrong){
+    list=list.filter(q=>{const r=state.rec[q.id];return r&&(r.ok===false||r.review);});
+  }
+  if(state.shuffleQ){
+    // 保持大题（题型）顺序不变，只在每个大题内部打乱题目顺序
+    const groups={};
+    SEC_ORDER.forEach(s=>groups[s]=[]);
+    list.forEach(q=>{ (groups[q.sec]||(groups[q.sec]=[])).push(q); });
+    SEC_ORDER.forEach(s=>shuffle(groups[s]));
+    list=[].concat(...SEC_ORDER.map(s=>groups[s]));
+  }else{
+    list=list.slice().sort((a,b)=>{
+      const pa=a.paper==='A'?0:1, pb=b.paper==='A'?0:1;
+      if(pa!==pb) return pa-pb;
+      const sa=SEC_ORDER.indexOf(a.sec), sb=SEC_ORDER.indexOf(b.sec);
+      if(sa!==sb) return sa-sb;
+      return a.no-b.no;
+    });
+  }
+  state.queue=list.map(q=>q.id);
+  state.i=0;
+  state.optOrder={};
+  updateNav();
+}
+function currentQ(){
+  const id=state.queue[state.i];
+  return id?QMAP[id]:null;
+}
+function orderOf(q){
+  if(!q.opts||!q.opts.length) return [];
+  if(!state.optOrder[q.id]){
+    const base=q.opts.map((_,i)=>i);
+    state.optOrder[q.id]=state.shuffleOpt?shuffle(base.slice()):base;
+  }
+  return state.optOrder[q.id];
+}
+
+/* =========================================================
+   渲染
+   ========================================================= */
+function answerText(q){
+  if(q.sec==='fill') return (q.accept||[])[0];
+  const ord=orderOf(q);
+  const items=[];
+  ord.forEach((oi,k)=>{ if((q.ans||[]).includes(oi)) items.push(String.fromCharCode(65+k)+'. '+q.opts[oi]); });
+  return items.join('　');
+}
+function isAnswered(q){ return !!state.rec[q.id]; }
+
+function render(){
+  const stage=document.getElementById('stage');
+  const q=currentQ();
+  if(!q){
+    stage.innerHTML='<div class="card"><div class="empty">当前筛选下没有题目<br><span style="font-size:12px">试试切换试卷或题型，或退出“只看错题”</span></div></div>';
+    updateStats(); return;
+  }
+  const rec=state.rec[q.id];
+  const answered=!!rec;
+  const picked=new Set(state.picks[q.id]||(rec&&rec.picked)||[]);
+  const ord=orderOf(q);
+  let body='';
+
+  if(q.sec==='single'||q.sec==='judge'){
+    const locked=answered||state.instant;
+    body+='<div class="opts'+(q.sec==='judge'?' two':'')+'">'+ord.map((oi,k)=>{
+      const letter=String.fromCharCode(65+k);
+      let cls='opt'+(q.sec==='judge'?' judge':'');
+      if(answered){
+        if((q.ans||[]).includes(oi)) cls+=' right';
+        else if(picked.has(oi)) cls+=' wrong';
+        cls+=' locked';
+      }else if(picked.has(oi)) cls+=' sel';
+      return '<button class="'+cls+'" data-opt="'+oi+'" data-pos="'+k+'">'+
+             '<span class="key">'+letter+'</span><span class="txt">'+esc(q.opts[oi])+'</span></button>';
+    }).join('')+'</div>';
+    if(!state.instant&&!answered){
+      body+='<div class="actions"><button class="btn primary" data-act="submit">提交答案</button></div>';
+    }
+  }else if(q.sec==='multi'){
+    body+='<div class="opts">'+ord.map((oi,k)=>{
+      const letter=String.fromCharCode(65+k);
+      let cls='opt';
+      if(answered){
+        if((q.ans||[]).includes(oi)) cls+=' right';
+        else if(picked.has(oi)) cls+=' wrong';
+        cls+=' locked';
+      }else if(picked.has(oi)) cls+=' sel';
+      return '<button class="'+cls+'" data-opt="'+oi+'" data-pos="'+k+'">'+
+             '<span class="key">'+letter+'</span><span class="txt">'+esc(q.opts[oi])+'</span></button>';
+    }).join('')+'</div>';
+    if(!answered){
+      body+='<div class="actions"><button class="btn primary" data-act="submit">提交答案（可多选）</button></div>';
+    }
+  }else if(q.sec==='fill'){
+    const val=esc(state.inputs[q.id]||(rec&&rec.input)||'');
+    body+='<div class="fillbox"><input id="fill-input" type="text" placeholder="在此输入答案，按 Enter 提交"'+
+          (answered?' disabled':'')+' value="'+val+'" autocomplete="off"></div>';
+    if(!answered) body+='<div class="actions"><button class="btn primary" data-act="submit">提交答案</button></div>';
+  }else{
+    // 主观题
+    const shown=state.showRef[q.id]||answered;
+    if(!shown){
+      body+='<div class="refbox" style="border-style:dashed;color:var(--dim)">主观题：先在心里或纸上作答，再查看参考答案自评。</div>';
+      body+='<div class="actions"><button class="btn primary" data-act="showref">查看参考答案</button></div>';
+    }else{
+      body+='<div class="refbox">'+esc(q.ref||'')+'</div>';
+      body+='<div class="actions">'+
+            '<button class="btn" data-act="self-ok">✓ 已掌握</button>'+
+            '<button class="btn ghost" data-act="self-bad">★ 加入复习</button></div>';
+    }
+  }
+
+  // 反馈区
+  if(answered&&q.sec!=='essay'){
+    const ok=rec.ok;
+    body+='<div class="fb '+(ok?'ok':'bad')+'">'+
+          '<div class="fb-t">'+(ok?'✓ 回答正确':'✕ 回答错误')+'</div>'+
+          '<div class="fb-line">正确答案：<b>'+esc(answerText(q))+'</b></div>'+
+          (q.exp?'<div class="fb-exp">'+esc(q.exp)+'</div>':'')+
+          '</div>';
+  }
+  if(answered&&q.sec==='essay'&&rec.ok===false){
+    body+='<div class="fb neutral"><div class="fb-t">★ 已加入复习清单</div><div class="fb-line">可在右上角“✎”中集中查看，反复过一遍再标记掌握。</div></div>';
+  }
+
+  stage.innerHTML=
+    '<div class="card">'+
+      '<div class="qhead"><div class="tags">'+
+        '<span class="tag paper">'+(q.paper==='A'?'期中 A 卷':'期末 B 卷')+'</span>'+
+        '<span class="tag sec">'+SEC_NAME[q.sec]+'</span>'+
+        (q.score?'<span class="tag">'+q.score+' 分</span>':'')+
+        (rec?'<span class="tag flag">'+(rec.ok?'已答对':(q.sec==='essay'?'待复习':'已答错'))+'</span>':'')+
+      '</div>'+
+      '<button class="icon-btn '+(state.fav[q.id]?'on':'')+'" data-act="fav" title="收藏">★</button></div>'+
+      '<div class="stem">'+esc(q.stem)+'</div>'+
+      body+
+    '</div>';
+
+  const inp=document.getElementById('fill-input');
+  if(inp&&!answered){ inp.focus({preventScroll:true}); }
+  updateStats(); updateNav();
+}
+
+function updateStats(){
+  const ids=Object.keys(state.rec).filter(id=>QMAP[id]);
+  const judged=ids.filter(id=>QMAP[id].sec!=='essay');
+  const right=judged.filter(id=>state.rec[id].ok===true).length;
+  document.getElementById('s-done').textContent=ids.length;
+  document.getElementById('s-acc').textContent=judged.length?Math.round(right/judged.length*100)+'%':'--';
+  document.getElementById('s-wrong').textContent=Object.keys(state.rec).filter(id=>state.rec[id].ok===false||state.rec[id].review).length;
+}
+function updateNav(){
+  const total=state.queue.length;
+  document.getElementById('p-total').textContent=total;
+  document.getElementById('p-idx').textContent=Math.min(state.i+1,total||1);
+  document.getElementById('p-bar').style.width=(total?((state.i+1)/total*100):0)+'%';
+  document.getElementById('p-mode').textContent=state.onlyWrong?'错题复习':(state.shuffleQ?'大题内随机':'原卷顺序');
+  document.getElementById('btn-prev').disabled=state.i<=0;
+  document.getElementById('btn-next').disabled=state.i>=total-1;
+}
+
+/* =========================================================
+   判分
+   ========================================================= */
+function submitSingle(q,oi){
+  if(isAnswered(q)) return;
+  state.picks[q.id]=[oi];
+  const ok=(q.ans||[]).includes(oi);
+  finish(q,ok,[oi]);
+}
+function submitCurrent(){
+  const q=currentQ(); if(!q||isAnswered(q)) return;
+  if(q.sec==='multi'){
+    const sel=state.picks[q.id]||[];
+    if(!sel.length){ toast('请至少选择一项'); return; }
+    const ans=(q.ans||[]).slice().sort().join(',');
+    const got=sel.slice().sort().join(',');
+    finish(q,ans===got,sel.slice());
+  }else if(q.sec==='fill'){
+    const val=(document.getElementById('fill-input')||{}).value||'';
+    if(!val.trim()){ toast('请先输入答案'); return; }
+    state.inputs[q.id]=val;
+    finish(q,fillMatch(val,q.accept),[],val);
+  }else if(q.sec==='single'||q.sec==='judge'){
+    const sel=state.picks[q.id]||[];
+    if(!sel.length){ toast('请选择一个选项'); return; }
+    finish(q,(q.ans||[]).includes(sel[0]),sel.slice());
+  }
+}
+function finish(q,ok,picked,input){
+  state.rec[q.id]={ok:ok,picked:picked||[],input:input||'',at:Date.now()};
+  save(); render();
+  if(ok) toast('✓ 答对了');
+  else toast('✕ 看看解析，记一下');
+}
+function selfAssess(ok){
+  const q=currentQ(); if(!q) return;
+  if(ok){ state.rec[q.id]={ok:true,at:Date.now()}; }
+  else { state.rec[q.id]={ok:false,review:true,at:Date.now()}; }
+  save(); render();
+  toast(ok?'已标记掌握':'已加入复习清单');
+}
+
+/* =========================================================
+   交互
+   ========================================================= */
+document.getElementById('stage').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-opt]');
+  const act=e.target.closest('[data-act]');
+  const q=currentQ();
+  if(btn&&q){
+    if(isAnswered(q)) return;
+    const oi=Number(btn.dataset.opt);
+    if(q.sec==='single'||q.sec==='judge'){
+      if(state.instant){ submitSingle(q,oi); }
+      else{
+        state.picks[q.id]=[oi];
+        render();
+      }
+    }else if(q.sec==='multi'){
+      const cur=new Set(state.picks[q.id]||[]);
+      cur.has(oi)?cur.delete(oi):cur.add(oi);
+      state.picks[q.id]=[...cur];
+      render();
+    }
+    return;
+  }
+  if(!act) return;
+  const a=act.dataset.act;
+  if(a==='submit') submitCurrent();
+  else if(a==='showref'){ state.showRef[q.id]=true; render(); }
+  else if(a==='self-ok') selfAssess(true);
+  else if(a==='self-bad') selfAssess(false);
+  else if(a==='fav'){
+    if(state.fav[q.id]) delete state.fav[q.id]; else state.fav[q.id]=1;
+    save(); render(); toast(state.fav[q.id]?'已收藏':'已取消收藏');
+  }
+});
+
+document.getElementById('btn-prev').onclick=()=>{ if(state.i>0){state.i--;render();} };
+document.getElementById('btn-next').onclick=()=>{ if(state.i<state.queue.length-1){state.i++;render();} };
+
+/* 顶部筛选 */
+function renderChips(){
+  // 数量随另一维筛选联动：试卷显示“该试卷在当前题型下的题数”，题型显示“该题型在当前试卷下的题数”
+  const count=(paper,sec)=>QUESTIONS.filter(q=>
+    (paper==='all'||q.paper===paper)&&(sec==='all'||q.sec===sec)).length;
+  const papers=[{k:'all',t:'全部'},{k:'A',t:'期中 A 卷'},{k:'B',t:'期末 B 卷'}];
+  document.getElementById('paper-chips').innerHTML=papers.map(p=>{
+    const n=count(p.k,state.sec);
+    return '<button class="chip '+(state.paper===p.k?'on':'')+'" data-paper="'+p.k+'">'+p.t+'<span class="n">'+n+'</span></button>';
+  }).join('');
+  const secs=[{k:'all',t:'全部'}].concat(SEC_ORDER.map(s=>({k:s,t:SEC_NAME[s]})));
+  document.getElementById('sec-chips').innerHTML=secs.map(s=>{
+    const n=count(state.paper,s.k);
+    return '<button class="chip '+(state.sec===s.k?'on':'')+'" data-sec="'+s.k+'">'+s.t+'<span class="n">'+n+'</span></button>';
+  }).join('');
+}
+document.getElementById('paper-chips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-paper]'); if(!b) return;
+  state.paper=b.dataset.paper; state.onlyWrong=false; save(); renderChips(); buildQueue(); render();
+});
+document.getElementById('sec-chips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sec]'); if(!b) return;
+  state.sec=b.dataset.sec; state.onlyWrong=false; save(); renderChips(); buildQueue(); render();
+});
+
+/* 开关 */
+// 随机与判分方式固定开启（界面不再提供开关）
+
+document.getElementById('btn-reshuffle').onclick=()=>{ buildQueue(); render(); toast('已重新洗牌'); };
+
+/* 主题 */
+document.getElementById('btn-theme').onclick=()=>{
+  const el=document.documentElement;
+  el.dataset.theme=el.dataset.theme==='dark'?'light':'dark';
+  document.getElementById('btn-theme').textContent=el.dataset.theme==='dark'?'☀':'☾';
+  save();
+};
+
+/* 抽屉：错题 / 收藏 */
+const mask=document.getElementById('mask'), drawer=document.getElementById('drawer');
+function openDrawer(mode){
+  const body=document.getElementById('d-body');
+  const title=document.getElementById('d-title');
+  const ids=Object.keys(state.rec).filter(id=>{
+    const r=state.rec[id]; if(!r) return false;
+    return mode==='wrong'?(r.ok===false||r.review):!!state.fav[id];
+  }).filter(id=>QMAP[id]);
+  title.textContent=(mode==='wrong'?'错题 / 待复习':'收藏夹')+'（'+ids.length+'）';
+  if(!ids.length){
+    body.innerHTML='<div class="empty">'+(mode==='wrong'?'还没有错题，继续保持 👍':'还没有收藏的题目<br>点题目卡片右上角 ★ 收藏')+'</div>';
+  }else{
+    body.innerHTML=ids.map(id=>{
+      const q=QMAP[id];
+      return '<div class="witem" data-jump="'+id+'">'+
+        '<div class="wt"><span>'+(q.paper==='A'?'期中 A':'期末 B')+'</span><span>'+SEC_NAME[q.sec]+'</span><span>原卷第 '+q.no+' 题</span></div>'+
+        '<div class="ws">'+esc(q.stem)+'</div></div>';
+    }).join('')+
+    '<div class="actions"><button class="btn primary" id="btn-review">开始复习这 '+ids.length+' 题</button>'+
+    '<button class="btn ghost" id="btn-clear-recs">清空记录</button></div>';
+  }
+  mask.classList.add('show'); drawer.classList.add('show');
+}
+document.getElementById('btn-wrong').onclick=()=>openDrawer('wrong');
+document.getElementById('d-close').onclick=()=>{mask.classList.remove('show');drawer.classList.remove('show');};
+mask.onclick=()=>{mask.classList.remove('show');drawer.classList.remove('show');};
+document.getElementById('d-body').addEventListener('click',e=>{
+  if(e.target.id==='btn-review'){
+    state.onlyWrong=true;
+    buildQueue(); render();
+    mask.classList.remove('show');drawer.classList.remove('show');
+    toast('进入错题复习模式');
+    return;
+  }
+  if(e.target.id==='btn-clear-recs'){
+    if(confirm('确定清空所有答题记录和错题吗？此操作不可恢复。')){
+      state.rec={}; state.fav={}; state.picks={}; state.inputs={};
+      save(); buildQueue(); render();
+      mask.classList.remove('show');drawer.classList.remove('show');
+      toast('已清空记录');
+    }
+    return;
+  }
+  const item=e.target.closest('[data-jump]');
+  if(item){
+    const id=item.dataset.jump;
+    let idx=state.queue.indexOf(id);
+    if(idx<0){
+      // 当前队列没有该题，切到全部
+      state.onlyWrong=false; state.paper='all'; state.sec='all';
+      renderChips(); buildQueue();
+      idx=state.queue.indexOf(id);
+      if(idx<0){ state.shuffleQ=false; buildQueue(); idx=state.queue.indexOf(id); state.shuffleQ=true; }
+    }
+    if(idx>=0){ state.i=idx; state.onlyWrong=false; render(); }
+    mask.classList.remove('show');drawer.classList.remove('show');
+  }
+});
+
+/* 键盘 */
+document.addEventListener('keydown',e=>{
+  if(document.body.classList.contains('locked')) return;   // 登录界面不接管键盘
+  const tag=(e.target.tagName||'').toLowerCase();
+  const isInput=tag==='input'||tag==='textarea';
+  if(e.key==='Enter'){
+    if(isInput){ e.preventDefault(); submitCurrent(); return; }
+    const q=currentQ(); if(!q) return;
+    if(!isAnswered(q)&&(q.sec==='multi'||q.sec==='fill')){ submitCurrent(); return; }
+    if(!isAnswered(q)&&q.sec==='essay'&&!state.showRef[q.id]){ state.showRef[q.id]=true; render(); return; }
+    if(state.i<state.queue.length-1){ state.i++; render(); }
+    return;
+  }
+  if(isInput){
+    // 填空题输入框在未填内容时，允许用左右方向键直接翻题（已输入内容则保留光标移动）
+    const fi=document.getElementById('fill-input');
+    if(e.target===fi&&!fi.value&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+      e.preventDefault();
+      if(e.key==='ArrowRight'){ if(state.i<state.queue.length-1){state.i++;render();} }
+      else if(state.i>0){ state.i--; render(); }
+    }
+    return;
+  }
+  if(e.key==='ArrowRight'){ if(state.i<state.queue.length-1){state.i++;render();} }
+  else if(e.key==='ArrowLeft'){ if(state.i>0){state.i--;render();} }
+  else if(/^[1-9]$/.test(e.key)){
+    const q=currentQ(); if(!q||isAnswered(q)) return;
+    if(q.sec==='essay') return;
+    const pos=Number(e.key)-1;
+    const ord=orderOf(q);
+    if(pos>=ord.length) return;
+    const oi=ord[pos];
+    if(q.sec==='multi'){
+      const cur=new Set(state.picks[q.id]||[]);
+      cur.has(oi)?cur.delete(oi):cur.add(oi);
+      state.picks[q.id]=[...cur]; render();
+    }else{
+      if(state.instant) submitSingle(q,oi);
+      else{ state.picks[q.id]=[oi]; render(); }
+    }
+  }
+  else if(e.key.toLowerCase()==='f'){
+    const q=currentQ(); if(!q) return;
+    if(state.fav[q.id]) delete state.fav[q.id]; else state.fav[q.id]=1;
+    save(); render();
+  }
+});
+
+/* toast */
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1600);
+}
+
+/* =========================================================
+   登录校验
+   ========================================================= */
+function normName(s){ return String(s||'').replace(/[\s\u3000]/g,'').trim(); }
+function normSid(s){ return String(s||'').replace(/[\s\u3000]/g,'').toUpperCase().trim(); }
+
+function gateErr(msg){
+  const box=document.getElementById('gate-err');
+  box.textContent=msg;
+  const card=document.querySelector('.gate-card');
+  card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+}
+function paintApp(){
+  document.getElementById('user-name').textContent=USER.name;
+  load();
+  document.getElementById('btn-theme').textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾';
+  renderChips();
+  buildQueue();
+  render();
+}
+function startApp(){
+  document.getElementById('gate').classList.add('hide');
+  document.body.classList.remove('locked');
+  paintApp();
+}
+/* 登录 → 答题：科技感过渡（卡片扫描 → 遮罩扩圆 → 数据流推进 → 快门收束） */
+let XF_BUSY=false;
+const XF_CALM=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function enterWithXfer(){
+  const xf=document.getElementById('xfer');
+  if(XF_BUSY) return;
+  if(XF_CALM||!xf){ startApp(); toast('欢迎，'+USER.name); return; }
+  XF_BUSY=true;
+  const card=document.querySelector('.gate-card');
+  document.getElementById('xf-who').textContent=USER.name+' · '+USER.sid;
+  const hud=xf.querySelector('.xf-hud');
+  const t1=hud.querySelector('.xf-t1'), t3=hud.querySelector('.xf-t3');
+  const fName=document.getElementById('f-name'), fSid=document.getElementById('f-sid');
+  const btn=card.querySelector('button[type=submit]');
+  card.classList.add('granted');
+  btn.classList.add('busy'); btn.textContent='核验身份…';
+  /* 一、姓名栏：转圈 → 打勾 */
+  setTimeout(()=>vState(fName,'spin'),240);
+  setTimeout(()=>vState(fName,'ok'),760);
+  /* 二、学号栏：转圈 → 打勾 */
+  setTimeout(()=>vState(fSid,'spin'),840);
+  setTimeout(()=>vState(fSid,'ok'),1360);
+  /* 三、切屏 + 题库进度条 */
+  setTimeout(()=>xf.classList.add('on'),1440);
+  setTimeout(()=>{
+    document.getElementById('gate').classList.add('hide');
+    document.body.classList.remove('locked');
+    paintApp();
+  },1920);
+  setTimeout(()=>{
+    t1.textContent='题库已就绪';
+    t3.textContent='SHUFFLED · READY';
+    hud.classList.add('ok');
+  },2760);
+  setTimeout(()=>xf.classList.add('out'),3220);
+  setTimeout(()=>{
+    xf.classList.remove('on','out');
+    card.classList.remove('granted');
+    hud.classList.remove('ok');
+    t1.textContent='身份核验通过';
+    t3.textContent='LOADING QUESTION BANK';
+    vState(fName,null); vState(fSid,null);
+    btn.classList.remove('busy'); btn.textContent='进入刷题';
+    XF_BUSY=false;
+    toast('欢迎，'+USER.name);
+  },3760);
+}
+function vState(el,state){
+  if(!el) return;
+  const v=el.querySelector('.vstate');
+  el.classList.remove('spin','ok');
+  if(!v) return;
+  if(state==='ok'){ el.classList.add('ok'); v.textContent='✓'; }
+  else if(state==='spin'){ el.classList.add('spin'); v.textContent=''; }
+  else{ v.textContent=''; }
+}
+function login(){
+  const n=normName(document.getElementById('in-name').value);
+  const s=normSid(document.getElementById('in-sid').value);
+  if(!n){ gateErr('请填写姓名'); return; }
+  if(!s){ gateErr('请填写学号'); return; }
+  const hit=ROSTER.find(r=>r.name===n && r.sid===s);
+  if(!hit){
+    gateErr('姓名或学号不正确，无权使用本软件');
+    document.getElementById('in-sid').value='';
+    document.getElementById('in-sid').focus();
+    return;
+  }
+  USER={name:hit.name,sid:hit.sid};
+  try{ localStorage.setItem(ACCOUNT_KEY,JSON.stringify(USER)); }catch(e){}
+  enterWithXfer();
+}
+function logout(){
+  if(!confirm('切换账号后需重新验证姓名与学号才能使用（本机答题记录会保留）。确定切换？')) return;
+  try{ localStorage.removeItem(ACCOUNT_KEY); }catch(e){}
+  location.reload();
+}
+document.getElementById('gate-form').addEventListener('submit',e=>{ e.preventDefault(); login(); });
+document.getElementById('btn-switch').onclick=logout;
+
+/* 启动 */
+(function boot(){
+  let saved=null;
+  try{ saved=JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null'); }catch(e){}
+  if(saved && saved.name && saved.sid){
+    const hit=ROSTER.find(r=>r.name===saved.name && r.sid===saved.sid);
+    if(hit){ USER={name:hit.name,sid:hit.sid}; startApp(); return; }
+    try{ localStorage.removeItem(ACCOUNT_KEY); }catch(e){}
+  }
+  document.body.classList.add('locked');
+  setTimeout(()=>{ const el=document.getElementById('in-name'); if(el) el.focus(); },300);
+})();
+</script>
+</body>
+</html>
