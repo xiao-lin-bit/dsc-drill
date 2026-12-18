@@ -195,6 +195,7 @@ kbd{background:rgba(122,106,86,.16);border:1px solid var(--line);border-radius:5
 
 /* ---------- 登录门禁 ---------- */
 body.locked{overflow:hidden}
+html,body{overscroll-behavior-x:none}
 .gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;
   background:
     radial-gradient(900px 480px at 20% 0%, rgba(198,146,72,.20), transparent 60%),
@@ -360,6 +361,15 @@ body.locked{overflow:hidden}
 @media (prefers-reduced-motion: reduce){
   #xfer,.gate-card.granted::after,.xf-grid,.xf-scan,.xf-ring::before,.xf-bar i{animation:none!important}
 }
+/* ===== 左右滑动切题 ===== */
+@keyframes qSlideL{from{opacity:.28;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes qSlideR{from{opacity:.28;transform:translateX(-30px)}to{opacity:1;transform:none}}
+#stage .card.qslide-l{animation:qSlideL .24s cubic-bezier(.3,.9,.4,1) both}
+#stage .card.qslide-r{animation:qSlideR .24s cubic-bezier(.3,.9,.4,1) both}
+@media (prefers-reduced-motion: reduce){
+  #stage .card.qslide-l,#stage .card.qslide-r{animation:none}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -1232,8 +1242,59 @@ document.getElementById('stage').addEventListener('click',e=>{
   }
 });
 
-document.getElementById('btn-prev').onclick=()=>{ if(state.i>0){state.i--;render();} };
-document.getElementById('btn-next').onclick=()=>{ if(state.i<state.queue.length-1){state.i++;render();} };
+function stepQ(d){
+  if(document.body.classList.contains('locked')) return false;
+  const n=state.i+d;
+  if(n<0||n>=state.queue.length) return false;
+  state.i=n; render();
+  const card=document.querySelector('#stage .card');
+  if(card){
+    card.classList.remove('qslide-l','qslide-r'); void card.offsetWidth;
+    card.classList.add(d>0?'qslide-l':'qslide-r');
+  }
+  return true;
+}
+document.getElementById('btn-prev').onclick=()=>stepQ(-1);
+document.getElementById('btn-next').onclick=()=>stepQ(1);
+
+/* 触屏：左右滑动切换上一题 / 下一题 */
+(function swipeKeys(){
+  const stage=document.getElementById('stage');
+  const TH=56, FLICK=700;
+  let sx=0, sy=0, st=0, moved=false, on=false, locked=false;
+  stage.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||document.body.classList.contains('locked')) return;
+    const t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=Date.now(); on=true; moved=false; locked=false;
+  },{passive:true});
+  stage.addEventListener('touchmove',e=>{
+    if(!on||e.touches.length!==1) return;
+    const t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)>8||Math.abs(dy)>8) moved=true;
+    /* 判定为横向手势后接管，避免触发浏览器“左右滑返回” */
+    if(!locked && Math.abs(dx)>12 && Math.abs(dx)>Math.abs(dy)*1.2){
+      locked=true;
+    }
+    if(locked && e.cancelable) e.preventDefault();
+  },{passive:false});
+  function end(e, cancelled){
+    if(!on) return; on=false;
+    if(cancelled||!moved) return;
+    const t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy, dt=Date.now()-st;
+    if(dt>FLICK) return;
+    if(Math.abs(dx)<TH||Math.abs(dx)<Math.abs(dy)*1.6) return;
+    stepQ(dx<0?1:-1);
+  }
+  stage.addEventListener('touchend',e=>end(e,false),{passive:true});
+  stage.addEventListener('touchcancel',e=>end(e,true),{passive:true});
+})();
+function maybeSwipeHint(){
+  try{
+    if(!('ontouchstart' in window)) return;
+    if(localStorage.getItem('dsc_swipe_hint')) return;
+    localStorage.setItem('dsc_swipe_hint','1');
+    setTimeout(()=>toast('左右滑动可切换题目'),1500);
+  }catch(e){}
+}
 
 /* 顶部筛选 */
 function renderChips(){
@@ -1414,6 +1475,7 @@ function startApp(){
   document.getElementById('gate').classList.add('hide');
   document.body.classList.remove('locked');
   paintApp();
+  maybeSwipeHint();
 }
 /* 登录 → 答题：科技感过渡（卡片扫描 → 遮罩扩圆 → 数据流推进 → 快门收束） */
 let XF_BUSY=false;
@@ -1460,6 +1522,7 @@ function enterWithXfer(){
     btn.classList.remove('busy'); btn.textContent='进入刷题';
     XF_BUSY=false;
     toast('欢迎，'+USER.name);
+    setTimeout(maybeSwipeHint,1600);
   },3760);
 }
 function vState(el,state){
