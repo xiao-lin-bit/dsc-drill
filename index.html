@@ -42,19 +42,15 @@ html[data-theme="dark"] body{
 
 /* ---------- header ---------- */
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:0;justify-content:center}
-.titles{min-width:0;text-align:center}
+.brand{display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:0;justify-content:flex-start}
+.brand-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.titles{min-width:0;text-align:left}
 .logo{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;
   background:var(--brand) center/cover no-repeat;color:transparent;font-weight:800;
   font-size:0;letter-spacing:.5px;box-shadow:0 8px 22px -10px rgba(0,0,0,.6);
   border:1px solid var(--line)}
 .titles h1{margin:0;font-size:19px;letter-spacing:.3px}
 .top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
-@media (max-width:860px){
-  .top{flex-direction:column;align-items:center;gap:12px}
-  .brand{flex:0 0 auto;width:100%}
-  .top-right{margin-left:0;justify-content:center;flex-wrap:wrap}
-}
 .pill{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
   border-radius:12px;padding:8px 14px;font-size:12.5px;color:var(--muted);box-shadow:var(--shadow)}
 .pill b{color:var(--text);font-variant-numeric:tabular-nums}
@@ -261,17 +257,6 @@ html,body{overscroll-behavior-x:none}
 .userchip .sw:hover{color:var(--bad);text-decoration:underline}
 .userchip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px rgba(46,125,91,.8)}
 
-@media (max-width:640px){
-  .wrap{padding:14px 12px 118px}
-  .card{padding:17px 15px 15px;border-radius:17px}
-  .stem{font-size:15.6px;line-height:1.75}
-  .opt{font-size:14px;padding:12px 13px}
-  .opts.two{grid-template-columns:1fr}
-  .titles h1{font-size:16.5px}
-  .pill{display:none}
-  .top-right{margin-left:0;width:100%;justify-content:flex-end}
-  .kbd{display:none}
-}
 
 /* ===== 登录 → 答题 过渡动画（科技感） ===== */
 .gate-card{position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
@@ -370,6 +355,146 @@ html,body{overscroll-behavior-x:none}
   #stage .card.qslide-l,#stage .card.qslide-r{animation:none}
 }
 
+/* =========================================================
+   响应式布局：手机 / 平板 / 横屏
+   ========================================================= */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+button,.chip,.opt,.navbtn,.icon-btn,.btn,.userchip,.witem{touch-action:manipulation}
+
+/* —— 平板：iPad / 安卓平板（竖屏 768、横屏 1024 等） —— */
+@media (max-width:1024px){
+  .wrap{max-width:900px;padding:18px 20px 132px}
+  .navbar .inner{max-width:900px}
+  .titles h1{font-size:20px}
+  .card{padding:20px 20px 16px}
+  .stem{font-size:17px;line-height:1.8}
+  .opt{font-size:15px;padding:14px 16px}
+  .fillbox input,.field input{font-size:16px}
+  .drawer{width:min(460px,86vw)}
+  .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+/* 平板：单行头部（≥700 生效） */
+@media (min-width:700px) and (max-width:1024px){
+  .top{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}
+  .brand{flex:1 1 260px}
+  .top-right{margin-left:auto;width:auto;justify-content:flex-end}
+}
+/* 宽屏（≥600）：单选/多选题双列，充分利用横向空间 */
+@media (min-width:600px) and (max-width:1024px){
+  .opts:not(.two){grid-template-columns:1fr 1fr}
+  .opts:not(.two) .opt{align-items:center}
+}
+
+/* —— 手机竖屏（≤760） —— */
+@media (max-width:760px){
+  .wrap{padding:12px 12px 124px}
+  .top{flex-direction:column;align-items:stretch;gap:9px;margin-bottom:12px}
+  .brand{width:100%;flex:0 0 auto;gap:10px;justify-content:space-between}
+  .titles{flex:1;min-width:0}
+  .titles h1{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logo{width:38px;height:38px;border-radius:12px}
+  .brand-tools{gap:7px}
+  .top-right{width:100%;margin-left:0;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+  .pill{flex:1 1 auto;width:auto;min-width:0;justify-content:space-around;gap:10px;padding:7px 9px;font-size:11.5px}
+  .pill span{white-space:nowrap}
+  .userchip{flex:0 0 auto;white-space:nowrap;padding:7px 10px;font-size:11.5px}
+  .icon-btn{width:38px;height:38px}
+  .panel{padding:10px;border-radius:14px;margin-bottom:11px}
+  .row{gap:7px}
+  .lab{font-size:11px}
+  .chip{font-size:12px;padding:6px 10px;border-radius:8px}
+  .chip .n{font-size:10.5px}
+  .card{padding:16px 14px 14px;border-radius:16px}
+  .qhead{margin-bottom:12px}
+  .stem{font-size:16px;line-height:1.72;margin-bottom:14px}
+  .stem .blank{min-width:64px}
+  .opt{font-size:14.5px;padding:13px 12px;min-height:50px;align-items:center;gap:10px}
+  .opt .key{width:24px;height:24px;margin-top:0;font-size:11.5px}
+  .opt.judge{padding:15px 10px;font-size:15.5px}
+  .fillbox input,.field input{font-size:16px}   /* ≥16px：iOS 聚焦时不缩放页面 */
+  .fillbox input{padding:13px 14px}
+  .actions{gap:8px;margin-top:14px}
+  .actions .btn{flex:1 1 130px;min-height:46px;padding:11px 12px}
+  .fb{margin-top:14px;padding:13px 14px;border-radius:12px}
+  .fb-line,.fb-exp{font-size:13px}
+  .refbox{font-size:13px;padding:12px 13px}
+  .navbar .inner{padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:9px}
+  .navbtn{width:46px;height:46px;font-size:18px}
+  .prog .meta{font-size:11px;margin-bottom:5px}
+  .drawer{width:100%;border-left:none}
+  .dhead{padding:16px}
+  .dbody{padding:12px 12px calc(22px + env(safe-area-inset-bottom))}
+  .witem .ws{font-size:12.5px}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);font-size:12.5px;padding:9px 14px}
+  .gate{padding:16px}
+  .gate-card{padding:26px 20px 20px;border-radius:20px}
+  .gate-logo{width:58px;height:58px;border-radius:16px}
+  .gate-card h2{font-size:18px;margin-bottom:18px}
+  .kbd{display:none}
+  .xf-frame{inset:14px}
+  .xf-meta{display:none}
+}
+
+/* —— 手机端筛选折叠条 —— */
+.panel-head{display:none}
+@media (max-width:760px){
+  .panel-head{display:flex;align-items:center;gap:8px}
+  .filter-toggle{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+    font-size:12.5px;color:var(--text);font-family:inherit;cursor:pointer;text-align:left}
+  .filter-toggle .caret{color:var(--dim);font-size:13px;transition:transform .2s}
+  .panel.is-collapsed .filter-toggle .caret{transform:rotate(-90deg)}
+  .panel.is-collapsed .row{display:none}
+  .panel .row{margin-top:10px}
+  .panel .row + .row{margin-top:8px;padding-top:8px}
+  #btn-reshuffle{display:none}
+  .reshuffle-sm{width:38px;height:38px;padding:0;font-size:16px;flex:none;line-height:1}
+}
+
+/* —— 小屏手机（≤390） —— */
+@media (max-width:390px){
+  .logo{width:34px;height:34px;border-radius:10px}
+  .titles h1{font-size:15.5px}
+  .icon-btn{width:34px;height:34px;font-size:14px}
+  .pill{gap:8px;font-size:11px;padding:6px 8px}
+  .userchip{font-size:11px;padding:6px 9px}
+  .chip{font-size:11.5px;padding:6px 9px}
+  .stem{font-size:15.5px}
+  .opt{font-size:14px;padding:12px 11px}
+  .navbtn{width:42px;height:42px}
+  .gate-card{padding:22px 16px 18px}
+}
+
+/* —— 手机横屏（矮屏）：压扁头部，把空间留给题目 —— */
+@media (orientation:landscape) and (max-height:560px){
+  .wrap{padding:10px 16px 100px;max-width:840px}
+  .top{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;margin-bottom:10px}
+  .brand{width:auto;flex:1 1 auto;justify-content:flex-start;gap:10px}
+  .titles h1{font-size:16px}
+  .logo{width:32px;height:32px}
+  .brand-tools{gap:6px}
+  .icon-btn{width:34px;height:34px;font-size:13.5px}
+  .top-right{width:auto;flex:0 1 auto;justify-content:flex-end;gap:8px}
+  .pill{width:auto;flex:0 0 auto;font-size:11px;padding:5px 9px;gap:10px}
+  .userchip{padding:5px 9px;font-size:11px}
+  .panel{padding:8px 10px;margin-bottom:9px}
+  .row + .row{margin-top:8px;padding-top:8px}
+  .chip{font-size:11.5px;padding:5px 9px}
+  .card{padding:14px 16px;border-radius:14px}
+  .qhead{margin-bottom:10px}
+  .stem{font-size:15px;line-height:1.62;margin-bottom:12px}
+  .opt{padding:9px 12px;font-size:14px;min-height:42px}
+  .opt.judge{padding:10px}
+  .actions .btn{min-height:40px}
+  .toast{bottom:calc(70px + env(safe-area-inset-bottom))}
+  .gate{padding:10px}
+  .gate-card{padding:16px 20px 14px;max-height:calc(100dvh - 18px);overflow:auto}
+  .gate-logo{display:none}
+  .gate-card h2{font-size:16px;margin-bottom:12px}
+  .field{margin-bottom:9px}
+  .field input{padding:10px 44px 10px 12px;font-size:15px}
+}
 </style>
 </head>
 <body class="locked">
@@ -392,7 +517,7 @@ html,body{overscroll-behavior-x:none}
   <div class="xf-scan"></div>
   <div class="xf-frame"></div>
   <div class="xf-meta tl">DSC // ACCESS CONTROL</div>
-  <div class="xf-meta br">LOCAL · OFFLINE · 92 ITEMS</div>
+  <div class="xf-meta br">LOCAL · OFFLINE · 94 ITEMS</div>
   <div class="xf-hud">
     <div class="xf-ring"><b>✓</b></div>
     <div class="xf-t1">身份核验通过</div>
@@ -409,6 +534,10 @@ html,body{overscroll-behavior-x:none}
       <div class="titles">
         <h1>数据存储与容灾</h1>
       </div>
+      <div class="brand-tools">
+        <button class="icon-btn" id="btn-wrong" title="错题本">✎</button>
+        <button class="icon-btn" id="btn-theme" title="切换主题">☀</button>
+      </div>
     </div>
     <div class="top-right">
       <div class="pill">
@@ -417,12 +546,17 @@ html,body{overscroll-behavior-x:none}
         <span>错题 <b id="s-wrong">0</b></span>
       </div>
       <div class="userchip"><span class="dot"></span><span id="user-name">—</span><span class="sep">|</span><button type="button" class="sw" id="btn-switch" title="切换账号">切换</button></div>
-      <button class="icon-btn" id="btn-wrong" title="错题本">✎</button>
-      <button class="icon-btn" id="btn-theme" title="切换主题">☀</button>
     </div>
   </div>
 
   <div class="panel">
+    <div class="panel-head">
+      <button type="button" class="filter-toggle" id="btn-filter">
+        <span id="filter-sum">全部试卷 · 全部题型 · 94 题</span>
+        <span class="caret">⌄</span>
+      </button>
+      <button type="button" class="chip reshuffle-sm" id="btn-reshuffle-sm" title="重新洗牌">↻</button>
+    </div>
     <div class="row">
       <span class="lab">试卷</span>
       <div id="paper-chips" class="row" style="gap:8px"></div>
@@ -443,7 +577,7 @@ html,body{overscroll-behavior-x:none}
   <div class="inner">
     <button class="navbtn" id="btn-prev" title="上一题">‹</button>
     <div class="prog">
-      <div class="meta"><span>第 <b id="p-idx">1</b> / <b id="p-total">92</b> 题</span><span id="p-mode">随机顺序</span></div>
+      <div class="meta"><span>第 <b id="p-idx">1</b> / <b id="p-total">94</b> 题</span><span id="p-mode">随机顺序</span></div>
       <div class="bar"><i id="p-bar"></i></div>
     </div>
     <button class="navbtn" id="btn-next" title="下一题">›</button>
@@ -459,7 +593,7 @@ html,body{overscroll-behavior-x:none}
 
 <script>
 /* =========================================================
-   题库：期中 A 卷（45 题）+ 期末 B 卷（47 题）
+   题库：期中 A 卷（47 题）+ 期末 B 卷（47 题）
    sec: single 单选 / multi 多选 / judge 判断 / fill 填空 / essay 简答·计算
    opts: 选项原文（顺序与原卷一致）；ans: 正确选项在 opts 中的下标
    ========================================================= */
@@ -669,24 +803,31 @@ const QUESTIONS = [
  exp:'A = MTBF/(MTBF+MTTR)，MTTR 是平均修复时间，缩短它可提高可用性。'},
 
 /* ---------------- 期中 A 卷 · 简答 ---------------- */
-{id:'AE2',paper:'A',sec:'essay',no:2,score:4,
+{id:'AE1',paper:'A',sec:'essay',no:1,score:4,sub:'简答',
+ stem:'从连接方式、访问粒度和典型应用场景三个方面，比较 DAS、NAS、SAN 三种存储架构的区别。',
+ ref:'① 连接方式：DAS 通过 SAS、SCSI、SATA 等接口把存储设备直接连在单台服务器上；NAS 是自带操作系统与文件系统的独立设备，通过标准以太网接入网络；SAN 通过光纤通道交换机或以太网（iSCSI）组建专用存储网络，服务器经 HBA 卡/ Initiator 卡接入。\n② 访问粒度：DAS 与 SAN 向服务器提供块级设备（裸盘或 LUN），由服务器的文件系统管理；NAS 提供文件级共享，客户端挂载的是共享目录。\n③ 典型场景：DAS 用于单机数据库、小型文件服务器、监控本地存储等规模小、成本敏感的场景；NAS 用于办公文件共享、文档协作、备份归档、多媒体素材库；SAN 用于核心数据库、虚拟化平台、双机热备与容灾等高性能、高可靠场景。\n一句话概括：DAS 是“服务器背后的盘”，NAS 是“网络上的文件服务器”，SAN 是“网络上的磁盘”。'},
+{id:'AE2',paper:'A',sec:'essay',no:2,score:4,sub:'简答',
  stem:'从容量利用率、读写性能和数据可靠性三个方面，比较 RAID 0、RAID 1、RAID 3 的特点。',
  ref:'① 容量利用率：RAID 0 为 100%（全部容量用于存数据）；RAID 1 约 50%（数据写两份）；RAID 3 为 (n-1)/n，如 4 数据盘 + 1 校验盘为 80%。\n② 读写性能：RAID 0 最高，条带化后多盘并行读写；RAID 1 读性能好（可并行读多份副本），但写性能较低（每次要写两份）；RAID 3 在大块连续读写时性能好（字节级并行 + 专用校验盘），但随机小写差，每次写都要更新同一块校验盘，形成瓶颈。\n③ 数据可靠性：RAID 0 无冗余，任一盘故障数据全损，可靠性低于单盘；RAID 1 每组镜像可坏一块盘，可靠性最高；RAID 3 允许一块盘（数据盘或校验盘）故障，可由其余盘重建，可靠性居中。\n结论：RAID 0 用于追求性能与容量、数据可重建的场合；RAID 1 用于小容量高可靠场合（系统盘、数据库日志）；RAID 3 用于大块顺序数据（视频编辑、监控录像、备份）。'},
 
-{id:'AE4',paper:'A',sec:'essay',no:4,score:4,
+{id:'AE3',paper:'A',sec:'essay',no:3,score:4,sub:'简答',
+ stem:'说明 RAID 3 与 RAID 5 在奇偶校验存放方式上的区别，并据此分析两者各自适用的场合。',
+ ref:'① 存放方式：RAID 3 采用字节级条带化，所有奇偶校验信息集中存放在一块专用校验盘上；RAID 5 采用块级条带化，校验信息按条带轮转、分散存放在所有成员盘上，没有专用校验盘。\n② 性能差异：RAID 3 的大块连续读写可多盘并行，性能好，但每次写操作都要更新同一块校验盘，随机小写时形成瓶颈，校验盘还成为单点；RAID 5 的写操作和校验更新可分散到各盘并行完成，随机写性能明显优于 RAID 3。\n③ 适用场合：RAID 3 适合视频编辑、监控录像、大文件备份等大块顺序读写场景；RAID 5 适合文件服务器、数据库、Web 应用等读写混合、随机访问较多的场景。\n共同点：两者都允许任意一块硬盘故障，容量利用率同为 (n-1)/n。'},
+
+{id:'AE4',paper:'A',sec:'essay',no:4,score:4,sub:'简答',
  stem:'简述 SAN 的组成，并写出 SAN 的三点主要优势。',
  ref:'组成：① 服务器（安装 FC HBA 卡或 iSCSI Initiator）；② 交换设备（光纤通道交换机，或 IP 网络中的以太网交换机）；③ 存储设备（磁盘阵列、磁带库，含控制器和 LUN）；④ 连接线缆与器件（光纤、SFP 模块、连接器）；⑤ SAN 管理软件与多路径软件。\n优势（写出三点即可）：① 高带宽、低延迟的块级访问，适合数据库等 I/O 密集型应用；② 存储集中管理、容量可在线扩展，多台服务器共享同一存储池，便于虚拟化与群集部署；③ 高可用，支持多路径冗余、双机热备与远程容灾复制；④ 存储网络与业务 LAN 分离，互不影响，安全性更好。'},
 
-{id:'AE5',paper:'A',sec:'essay',no:5,score:4,
+{id:'AE5',paper:'A',sec:'essay',no:5,score:4,sub:'简答',
  stem:'简述双机热备的三种工作模式，并说明“心跳”和“切换”的作用。',
  ref:'三种模式：① 主备方式（Active-Standby）：一台运行应用，另一台待机，故障时切换到备机；② 互备方式（Active-Active 互备）：两台各自运行不同应用并互为备份，一台故障其应用漂移到另一台；③ 双工方式：两台同时运行同一应用、共同对外提供服务（负载分担），一台故障由另一台接管全部业务。\n心跳：通过专用网口或串口线周期性收发心跳报文，实时监测对端节点是否存活、服务是否正常，是判断故障的依据。\n切换：一旦判定主节点故障，由备用节点接管虚拟 IP、共享存储挂载和应用服务，使业务在最短时间内恢复；同时配合仲裁/防脑裂机制，避免双机同时接管造成数据损坏。'},
 
 /* ---------------- 期中 A 卷 · 计算 ---------------- */
-{id:'AC1',paper:'A',sec:'essay',no:1,score:12,
+{id:'AC1',paper:'A',sec:'essay',no:1,score:12,sub:'计算',
  stem:'某单位采购 8 块容量均为 2 TB 的硬盘，计划分别用 RAID 0、RAID 1、RAID 3 组建存储系统（容量按标称容量计算，不考虑格式化损耗）。\n（1）分别计算三种 RAID 的有效（可用）容量。\n（2）分别计算三种 RAID 用于校验（冗余）的开销占裸容量的比例。\n（3）分别说明三种 RAID 允许同时损坏的硬盘数量。\n（4）结合容量利用率和可靠性，说明三种 RAID 各自适用的场合。',
  ref:'裸容量：8 × 2 TB = 16 TB。\n（1）有效容量\n· RAID 0：16 TB（全部容量可用）\n· RAID 1：8 TB（每两块一组镜像，共 4 组，每组 2 TB）\n· RAID 3：7 × 2 TB = 14 TB（1 块盘放校验）\n（2）冗余开销比例（占裸容量）\n· RAID 0：0/16 = 0%\n· RAID 1：8/16 = 50%\n· RAID 3：2/16 = 12.5%\n（3）允许同时损坏的硬盘数\n· RAID 0：0 块（任一盘坏即全损）\n· RAID 1：每组各坏 1 块，最多 4 块（但每镜像组最多 1 块）\n· RAID 3：1 块（数据盘或校验盘均可）\n（4）适用场合\n· RAID 0：临时视频处理、可重算的中间数据等追求高性能、大容量、数据可重建的场景；\n· RAID 1：核心业务数据库、系统盘等容量不大但要求高可靠的场景；\n· RAID 3：视频编辑、监控录像、备份等大块连续数据读写场景。'},
 
-{id:'AC2',paper:'A',sec:'essay',no:2,score:8,
+{id:'AC2',paper:'A',sec:'essay',no:2,score:8,sub:'计算',
  stem:'某 RAID 3 阵列由 5 块容量为 1 TB 的硬盘组成，数据按字节交叉存放在其中 4 块盘上，另 1 块盘存放校验信息。阵列的有效容量是多少？允许同时损坏几块硬盘？',
  ref:'有效容量 = (5 - 1) × 1 TB = 4 TB（利用率 80%，校验开销 20%）。\n允许同时损坏 1 块硬盘：4 块数据盘中的任意一块坏掉，可用其余 3 块数据盘和校验盘异或重建；校验盘本身坏掉也不影响数据读写，更换后重建校验即可。若同时坏 2 块（含校验盘）则无法恢复。'},
 
@@ -895,32 +1036,32 @@ const QUESTIONS = [
  exp:'HPC 群集通过多节点并行（MPI 等）完成大规模科学计算与仿真。'},
 
 /* ---------------- 期末 B 卷 · 简答 ---------------- */
-{id:'BE1',paper:'B',sec:'essay',no:1,score:4,
+{id:'BE1',paper:'B',sec:'essay',no:1,score:4,sub:'简答',
  stem:'分别说明机械硬盘、固态硬盘和磁带在访问方式、读写性能和使用场景方面的主要差异。',
  ref:'① 访问方式：机械硬盘靠盘片旋转 + 磁头寻道定位，属随机访问但含机械延迟；固态硬盘靠闪存地址寻址，纯电子随机访问，无机械部件；磁带必须顺序走带，只能顺序访问。\n② 读写性能：机械硬盘顺序约 150～250 MB/s，随机 IOPS 仅百级，延迟 ms 级；固态硬盘顺序 500 MB/s～数 GB/s，随机 IOPS 万到百万级，延迟 µs 级；磁带顺序读写约 100～300 MB/s，流式传输快，但随机访问极差（需秒级定位）。\n③ 使用场景：机械硬盘用于大容量温/冷数据、备份盘、监控存储，性价比高；固态硬盘用于系统盘、数据库、高并发业务和高性能计算；磁带用于离线归档、灾备和法规留存，单位容量成本最低、可离线保存。'},
 
-{id:'BE2',paper:'B',sec:'essay',no:2,score:4,
+{id:'BE2',paper:'B',sec:'essay',no:2,score:4,sub:'简答',
  stem:'文件系统的三个主要作用是什么？',
  ref:'① 空间管理：以块/簇为单位组织和分配磁盘空间，记录空闲与已用空间，支持分配、回收与碎片整理，提高空间利用率。\n② 按名存取（组织与检索）：建立文件名与物理存储位置的映射，用目录（树形）结构组织文件，提供创建、删除、打开、读写、查找等统一接口，屏蔽底层硬件差异。\n③ 数据保护与共享：提供访问权限控制（ACL）、并发共享控制、日志与一致性检查、加密压缩、配额等机制，保证数据安全可靠。\n（可补充：提供统一的逻辑视图，使应用程序不必关心物理磁盘的型号与布局。）'},
 
-{id:'BE3',paper:'B',sec:'essay',no:3,score:4,
+{id:'BE3',paper:'B',sec:'essay',no:3,score:4,sub:'简答',
  stem:'NAS 和 DAS 最大的区别是什么？',
  ref:'最大区别是访问粒度与连接方式：DAS 通过 SAS/SCSI/SATA 等接口把存储设备直接连到单台服务器，向服务器提供块级访问，容量与主机绑定，多机共享困难、扩展需停机；NAS 是自带操作系统和文件系统的独立存储设备，通过标准以太网以 NFS/SMB 提供文件级共享，多台客户端可同时访问同一目录，扩展和集中管理更方便。\n一句话：DAS 是“给一台服务器的裸盘”，NAS 是“给整个网络的文件服务器”。'},
 
-{id:'BE4',paper:'B',sec:'essay',no:4,score:4,
+{id:'BE4',paper:'B',sec:'essay',no:4,score:4,sub:'简答',
  stem:'LVM 中的 PV、VG、LV 分别表示什么？',
  ref:'① PV（Physical Volume，物理卷）：经 pvcreate 初始化后的物理磁盘或分区，是 LVM 的最底层单位，被划分为固定大小的 PE（物理块）。\n② VG（Volume Group，卷组）：由一个或多个 PV 汇聚成的存储池，是容量分配的单位，可在其中增加/移除 PV 实现在线扩容。\n③ LV（Logical Volume，逻辑卷）：从 VG 中划分出来的逻辑设备，可格式化文件系统并挂载使用，支持在线扩容、快照和条带化。\n关系：PV → 组成 VG → 划分 LV，类似“砖块 → 仓库 → 房间”。'},
 
-{id:'BE5',paper:'B',sec:'essay',no:5,score:4,
- stem:'双机热备技术有哪两种，并分别说明其如何保障产生作用。',
+{id:'BE5',paper:'B',sec:'essay',no:5,score:4,sub:'简答',
+ stem:'双机热备常用哪两种工作模式？分别说明它们起保障作用的机制。',
  ref:'① 主备方式（Active-Standby）：一台主机运行应用，另一台处于待机/监控状态；两台通过心跳线互检，主机故障时备机接管虚拟 IP、共享存储与应用服务，业务中断时间短。\n② 互备方式（Active-Active，也可扩展到双工）：两台服务器各自运行不同应用并互为备份，正常时资源利用率高；一台故障时其应用漂移到另一台，由存活节点同时承载两套业务，性能会下降但业务不中断。\n保障机制：心跳检测（专用网口/串口，必要时应做双心跳冗余）判定故障，仲裁/防脑裂机制决定谁接管，配合共享存储（SAN/双机共享磁盘）和虚拟 IP 漂移实现自动切换。'},
 
 /* ---------------- 期末 B 卷 · 计算 ---------------- */
-{id:'BC1',paper:'B',sec:'essay',no:1,score:12,
+{id:'BC1',paper:'B',sec:'essay',no:1,score:12,sub:'计算',
  stem:'某单位采购 6 块容量均为 3 TB 的硬盘，计划分别用 RAID 0、RAID 1 和 RAID 5 组建存储系统（容量按标称容量计算，不考虑格式化损耗）。\n（1）分别计算三种 RAID 的有效容量。\n（2）分别计算三种 RAID 的冗余开销比例。\n（3）分别说明三种 RAID 允许损坏硬盘的条件。\n（4）为以下两类数据选择 RAID 级别并说明理由：临时视频处理数据、核心业务数据库。',
  ref:'裸容量：6 × 3 TB = 18 TB。\n（1）有效容量\n· RAID 0：18 TB\n· RAID 1：9 TB（3 组镜像，每组 3 TB）\n· RAID 5：(6-1) × 3 TB = 15 TB\n（2）冗余开销比例\n· RAID 0：0 / 18 = 0%\n· RAID 1：9 / 18 = 50%\n· RAID 5：3 / 18 ≈ 16.7%\n（3）容错条件\n· RAID 0：不允许任何一块盘故障，坏一块即全部数据丢失；\n· RAID 1：每个镜像组各允许坏 1 块，最多 3 块，但每组不能同时坏两块；\n· RAID 5：允许任意 1 块盘故障（降级运行），换盘后可重建；同时坏 2 块则数据丢失。\n（4）选型\n· 临时视频处理数据 → RAID 0：追求最高读写带宽和全部容量，素材可重新生成，不需要冗余；\n· 核心业务数据库 → RAID 5：兼顾冗余与容量（利用率 83.3%），读性能好、可容忍一块盘故障；若写入极其密集或要求更高可靠性，可改用 RAID 1（容量利用率 50%）或 RAID 10。'},
 
-{id:'BC2',paper:'B',sec:'essay',no:2,score:8,
+{id:'BC2',paper:'B',sec:'essay',no:2,score:8,sub:'计算',
  stem:'某 RAID 1 阵列由 4 块容量为 4 TB 的硬盘组成，两两构成镜像组。请计算裸容量、有效容量、容量利用率。',
  ref:'裸容量 = 4 × 4 TB = 16 TB\n有效容量 = 2 × 4 TB = 8 TB（两个镜像组，每组只有一个 4 TB 的可用容量）\n容量利用率 = 8 / 16 = 50%\n冗余开销 = 8 TB（50%）；该阵列每个镜像组可各坏 1 块盘，最多同时坏 2 块（每组 1 块）。'}
 ];
@@ -929,6 +1070,8 @@ const QUESTIONS = [
    基础工具
    ========================================================= */
 const SEC_NAME={single:'单项选择',multi:'多项选择',judge:'判断题',fill:'填空题',essay:'简答·计算'};
+/* 主观题再细分：简答题 / 计算题 */
+const secLabel=q=>(q&&q.sub)?q.sub:SEC_NAME[q.sec];
 const SEC_ORDER=['single','multi','judge','fill','essay'];
 const QMAP={}; QUESTIONS.forEach(q=>QMAP[q.id]=q);
 /* ---------------- 授权名单：仅以下同学可使用 ---------------- */
@@ -953,9 +1096,12 @@ function norm(s){
 }
 function fillMatch(input,accept){
   const u=norm(input); if(!u) return false;
+  const isAscii=v=>/^[a-z0-9]+$/i.test(v);
   return (accept||[]).some(a=>{
     const n=norm(a); if(!n) return false;
     if(u===n) return true;
+    /* 英文缩写、数字类答案必须完全一致，避免“MT”被判为 MTTR */
+    if(isAscii(n)&&isAscii(u)) return false;
     if(n.length>=2 && u.includes(n)) return true;
     if(u.length>=2 && n.includes(u)) return true;
     return false;
@@ -1026,6 +1172,7 @@ function buildQueue(){
   state.i=0;
   state.optOrder={};
   updateNav();
+  if(typeof updateFilterSum==='function') updateFilterSum();
 }
 function currentQ(){
   const id=state.queue[state.i];
@@ -1033,6 +1180,8 @@ function currentQ(){
 }
 function orderOf(q){
   if(!q.opts||!q.opts.length) return [];
+  /* 判断题的“正确 / 错误”保持原卷顺序，不做乱序 */
+  if(q.sec==='judge') return q.opts.map((_,i)=>i);
   if(!state.optOrder[q.id]){
     const base=q.opts.map((_,i)=>i);
     state.optOrder[q.id]=state.shuffleOpt?shuffle(base.slice()):base;
@@ -1132,7 +1281,7 @@ function render(){
     '<div class="card">'+
       '<div class="qhead"><div class="tags">'+
         '<span class="tag paper">'+(q.paper==='A'?'期中 A 卷':'期末 B 卷')+'</span>'+
-        '<span class="tag sec">'+SEC_NAME[q.sec]+'</span>'+
+        '<span class="tag sec">'+secLabel(q)+'</span>'+
         (q.score?'<span class="tag">'+q.score+' 分</span>':'')+
         (rec?'<span class="tag flag">'+(rec.ok?'已答对':(q.sec==='essay'?'待复习':'已答错'))+'</span>':'')+
       '</div>'+
@@ -1311,6 +1460,16 @@ function renderChips(){
     const n=count(state.paper,s.k);
     return '<button class="chip '+(state.sec===s.k?'on':'')+'" data-sec="'+s.k+'">'+s.t+'<span class="n">'+n+'</span></button>';
   }).join('');
+  updateFilterSum();
+}
+/* 手机端折叠条上的当前筛选摘要 */
+function updateFilterSum(){
+  const sum=document.getElementById('filter-sum');
+  if(!sum) return;
+  const n=QUESTIONS.filter(q=>(state.paper==='all'||q.paper===state.paper)&&(state.sec==='all'||q.sec===state.sec)).length;
+  const pText=state.paper==='all'?'全部试卷':(state.paper==='A'?'期中 A 卷':'期末 B 卷');
+  const sText=state.sec==='all'?'全部题型':SEC_NAME[state.sec];
+  sum.textContent=pText+' · '+sText+' · '+state.queue.length+' 题'+(state.onlyWrong?'（错题复习）':'');
 }
 document.getElementById('paper-chips').addEventListener('click',e=>{
   const b=e.target.closest('[data-paper]'); if(!b) return;
@@ -1324,7 +1483,13 @@ document.getElementById('sec-chips').addEventListener('click',e=>{
 /* 开关 */
 // 随机与判分方式固定开启（界面不再提供开关）
 
-document.getElementById('btn-reshuffle').onclick=()=>{ buildQueue(); render(); toast('已重新洗牌'); };
+const reshuffleAll=()=>{ buildQueue(); render(); toast('已重新洗牌'); };
+document.getElementById('btn-reshuffle').onclick=reshuffleAll;
+document.getElementById('btn-reshuffle-sm').onclick=reshuffleAll;
+
+/* 手机端筛选条折叠 */
+const panelEl=document.querySelector('.panel');
+document.getElementById('btn-filter').onclick=()=>{ panelEl.classList.toggle('is-collapsed'); };
 
 /* 主题 */
 document.getElementById('btn-theme').onclick=()=>{
@@ -1350,7 +1515,7 @@ function openDrawer(mode){
     body.innerHTML=ids.map(id=>{
       const q=QMAP[id];
       return '<div class="witem" data-jump="'+id+'">'+
-        '<div class="wt"><span>'+(q.paper==='A'?'期中 A':'期末 B')+'</span><span>'+SEC_NAME[q.sec]+'</span><span>原卷第 '+q.no+' 题</span></div>'+
+        '<div class="wt"><span>'+(q.paper==='A'?'期中 A':'期末 B')+'</span><span>'+secLabel(q)+'</span><span>原卷第 '+q.no+' 题</span></div>'+
         '<div class="ws">'+esc(q.stem)+'</div></div>';
     }).join('')+
     '<div class="actions"><button class="btn primary" id="btn-review">开始复习这 '+ids.length+' 题</button>'+
@@ -1464,6 +1629,9 @@ function gateErr(msg){
   card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
 }
 function paintApp(){
+  if(window.matchMedia&&window.matchMedia('(max-width:760px)').matches){
+    document.querySelector('.panel').classList.add('is-collapsed');
+  }
   document.getElementById('user-name').textContent=USER.name;
   load();
   document.getElementById('btn-theme').textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾';
