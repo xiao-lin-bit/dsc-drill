@@ -109,6 +109,13 @@ html[data-theme="dark"] body{
 .opt.wrong{border-color:rgba(194,74,63,.75);background:rgba(194,74,63,.12)}
 .opt.wrong .key{background:var(--bad);color:#fff}
 .opt.locked{cursor:default}
+.opt{-webkit-user-select:none;user-select:none}
+.opt .mark{flex:none;align-self:center;margin-left:6px;font-size:10.5px;font-weight:700;
+  letter-spacing:.2px;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.opt .mark.mine{background:rgba(194,74,63,.16);color:var(--bad)}
+.opt .mark.mine.ok{background:rgba(46,125,91,.16);color:var(--ok)}
+.opt .mark.ans{background:rgba(46,125,91,.10);color:var(--ok);border:1px dashed rgba(46,125,91,.5)}
+.card.static{animation:none}
 .opt.judge{justify-content:center;font-size:16px;padding:16px}
 
 /* fill */
@@ -412,6 +419,7 @@ button,.chip,.opt,.navbtn,.icon-btn,.btn,.userchip,.witem{touch-action:manipulat
   .opt{font-size:14.5px;padding:13px 12px;min-height:50px;align-items:center;gap:10px}
   .opt .key{width:24px;height:24px;margin-top:0;font-size:11.5px}
   .opt.judge{padding:15px 10px;font-size:15.5px}
+  .opt .mark{font-size:10px;padding:2px 6px;margin-left:5px}
   .fillbox input,.field input{font-size:16px}   /* ≥16px：iOS 聚焦时不缩放页面 */
   .fillbox input{padding:13px 14px}
   .actions{gap:8px;margin-top:14px}
@@ -1201,6 +1209,7 @@ function answerText(q){
 }
 function isAnswered(q){ return !!state.rec[q.id]; }
 
+let LAST_QID=null;
 function render(){
   const stage=document.getElementById('stage');
   const q=currentQ();
@@ -1208,6 +1217,7 @@ function render(){
     stage.innerHTML='<div class="card"><div class="empty">当前筛选下没有题目<br><span style="font-size:12px">试试切换试卷或题型，或退出“只看错题”</span></div></div>';
     updateStats(); return;
   }
+  const anim=LAST_QID!==q.id; LAST_QID=q.id;
   const rec=state.rec[q.id];
   const answered=!!rec;
   const picked=new Set(state.picks[q.id]||(rec&&rec.picked)||[]);
@@ -1224,8 +1234,11 @@ function render(){
         else if(picked.has(oi)) cls+=' wrong';
         cls+=' locked';
       }else if(picked.has(oi)) cls+=' sel';
+      const isPick=picked.has(oi), isAns=(q.ans||[]).includes(oi);
+      const mark=!answered?'':(isPick?'<span class="mark mine'+(isAns?' ok':'')+'">我的选择</span>':
+                                    (isAns?'<span class="mark ans">正确答案</span>':''));
       return '<button class="'+cls+'" data-opt="'+oi+'" data-pos="'+k+'">'+
-             '<span class="key">'+letter+'</span><span class="txt">'+esc(q.opts[oi])+'</span></button>';
+             '<span class="key">'+letter+'</span><span class="txt">'+esc(q.opts[oi])+'</span>'+mark+'</button>';
     }).join('')+'</div>';
     if(!state.instant&&!answered){
       body+='<div class="actions"><button class="btn primary" data-act="submit">提交答案</button></div>';
@@ -1239,8 +1252,11 @@ function render(){
         else if(picked.has(oi)) cls+=' wrong';
         cls+=' locked';
       }else if(picked.has(oi)) cls+=' sel';
+      const isPick=picked.has(oi), isAns=(q.ans||[]).includes(oi);
+      const mark=!answered?'':(isPick?'<span class="mark mine'+(isAns?' ok':'')+'">我的选择</span>':
+                                    (isAns?'<span class="mark ans">正确答案</span>':''));
       return '<button class="'+cls+'" data-opt="'+oi+'" data-pos="'+k+'">'+
-             '<span class="key">'+letter+'</span><span class="txt">'+esc(q.opts[oi])+'</span></button>';
+             '<span class="key">'+letter+'</span><span class="txt">'+esc(q.opts[oi])+'</span>'+mark+'</button>';
     }).join('')+'</div>';
     if(!answered){
       body+='<div class="actions"><button class="btn primary" data-act="submit">提交答案（可多选）</button></div>';
@@ -1267,9 +1283,18 @@ function render(){
   // 反馈区
   if(answered&&q.sec!=='essay'){
     const ok=rec.ok;
+    let mine;
+    if(q.sec==='fill'){
+      mine=rec.input?esc(rec.input):'（未填写）';
+    }else{
+      const ord2=orderOf(q), arr=[];
+      ord2.forEach((oi,k)=>{ if((rec.picked||[]).includes(oi)) arr.push(String.fromCharCode(65+k)+'. '+q.opts[oi]); });
+      mine=arr.length?esc(arr.join('　')):'（未选择）';
+    }
     body+='<div class="fb '+(ok?'ok':'bad')+'">'+
           '<div class="fb-t">'+(ok?'✓ 回答正确':'✕ 回答错误')+'</div>'+
-          '<div class="fb-line">正确答案：<b>'+esc(answerText(q))+'</b></div>'+
+          '<div class="fb-line">你的答案：<b>'+mine+'</b></div>'+
+          (ok?'':'<div class="fb-line">正确答案：<b>'+esc(answerText(q))+'</b></div>')+
           (q.exp?'<div class="fb-exp">'+esc(q.exp)+'</div>':'')+
           '</div>';
   }
@@ -1278,7 +1303,7 @@ function render(){
   }
 
   stage.innerHTML=
-    '<div class="card">'+
+    '<div class="card'+(anim?'':' static')+'">'+
       '<div class="qhead"><div class="tags">'+
         '<span class="tag paper">'+(q.paper==='A'?'期中 A 卷':'期末 B 卷')+'</span>'+
         '<span class="tag sec">'+secLabel(q)+'</span>'+
@@ -1418,9 +1443,9 @@ document.getElementById('btn-next').onclick=()=>stepQ(1);
   stage.addEventListener('touchmove',e=>{
     if(!on||e.touches.length!==1) return;
     const t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
-    if(Math.abs(dx)>8||Math.abs(dy)>8) moved=true;
-    /* 判定为横向手势后接管，避免触发浏览器“左右滑返回” */
-    if(!locked && Math.abs(dx)>12 && Math.abs(dx)>Math.abs(dy)*1.2){
+    if(Math.abs(dx)>10||Math.abs(dy)>10) moved=true;
+    /* 只有明确的横向手势才接管，避免把带轻微抖动的点击吃掉 */
+    if(!locked && Math.abs(dx)>22 && Math.abs(dx)>Math.abs(dy)*1.5){
       locked=true;
     }
     if(locked && e.cancelable) e.preventDefault();
