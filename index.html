@@ -1383,25 +1383,67 @@ function selfAssess(ok){
 /* =========================================================
    交互
    ========================================================= */
+function chooseOpt(q,oi){
+  if(isAnswered(q)) return;
+  if(q.sec==='single'||q.sec==='judge'){
+    if(state.instant){ submitSingle(q,oi); }
+    else{
+      state.picks[q.id]=[oi];
+      render();
+    }
+  }else if(q.sec==='multi'){
+    const cur=new Set(state.picks[q.id]||[]);
+    cur.has(oi)?cur.delete(oi):cur.add(oi);
+    state.picks[q.id]=[...cur];
+    render();
+  }
+}
+
+/* 选项判定走“按下→抬起”配对：
+   - 手指在按下与抬起之间移动超过 12px（滚动 / 滑动）= 不算点击
+   - 抬起点上的元素与按下点不是同一颗 = 放弃（页面在惯性滚动时极易发生）
+   - 刚发生过滚动（<140ms）= 放弃，等页面停稳再点
+   这样即使页面还在惯性滚动，也绝不会把 A 记成 B。 */
+let LAST_SCROLL=0, LAST_COMMIT=0, PD=null;
+window.addEventListener('scroll',()=>{ LAST_SCROLL=performance.now(); },{passive:true});
+const STAGE=document.getElementById('stage');
+STAGE.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('[data-opt]');
+  if(!el||(e.pointerType==='mouse'&&e.button!==0)){ PD=null; return; }
+  const q=currentQ();
+  if(!q||isAnswered(q)){ PD=null; return; }
+  PD={pos:el.dataset.pos,x:e.clientX,y:e.clientY,moved:false};
+},{passive:true});
+STAGE.addEventListener('pointermove',e=>{
+  if(!PD||PD.moved) return;
+  if(Math.abs(e.clientX-PD.x)>12||Math.abs(e.clientY-PD.y)>12) PD.moved=true;
+},{passive:true});
+STAGE.addEventListener('pointercancel',()=>{ PD=null; },{passive:true});
+STAGE.addEventListener('pointerup',e=>{
+  const p=PD; PD=null;
+  if(!p||p.moved) return;
+  if(performance.now()-LAST_SCROLL<140){                 // 页面还在滚动/惯性中
+    toast('页面还在滚动，停稳后再点一次'); return;
+  }
+  const el=document.elementFromPoint(e.clientX,e.clientY);
+  const hit=el&&el.closest?el.closest('[data-opt]'):null;
+  if(!hit||hit.dataset.pos!==p.pos){                     // 抬起处已不是那一颗
+    toast('页面移动了，请重新点选'); return;
+  }
+  const q=currentQ();
+  if(!q||isAnswered(q)) return;
+  LAST_COMMIT=performance.now();
+  chooseOpt(q,Number(hit.dataset.opt));
+},{passive:true});
+
 document.getElementById('stage').addEventListener('click',e=>{
   const btn=e.target.closest('[data-opt]');
   const act=e.target.closest('[data-act]');
   const q=currentQ();
   if(btn&&q){
-    if(isAnswered(q)) return;
-    const oi=Number(btn.dataset.opt);
-    if(q.sec==='single'||q.sec==='judge'){
-      if(state.instant){ submitSingle(q,oi); }
-      else{
-        state.picks[q.id]=[oi];
-        render();
-      }
-    }else if(q.sec==='multi'){
-      const cur=new Set(state.picks[q.id]||[]);
-      cur.has(oi)?cur.delete(oi):cur.add(oi);
-      state.picks[q.id]=[...cur];
-      render();
-    }
+    if(performance.now()-LAST_COMMIT<600) return;        // 已由 pointerup 处理
+    if(performance.now()-LAST_SCROLL<140) return;
+    chooseOpt(q,Number(btn.dataset.opt));
     return;
   }
   if(!act) return;
