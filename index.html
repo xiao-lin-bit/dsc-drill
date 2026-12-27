@@ -108,6 +108,9 @@ html[data-theme="dark"] body{
 .opt.right .key{background:var(--ok);color:#fff}
 .opt.wrong{border-color:rgba(194,74,63,.75);background:rgba(194,74,63,.12)}
 .opt.wrong .key{background:var(--bad);color:#fff}
+.opt.miss{border-color:rgba(194,74,63,.95);background:rgba(194,74,63,.18);
+  box-shadow:inset 0 0 0 1px rgba(194,74,63,.28)}
+.opt.miss .key{background:var(--bad);color:#fff}
 .opt.locked{cursor:default}
 .opt{-webkit-user-select:none;user-select:none}
 .opt .mark{flex:none;align-self:center;margin-left:6px;font-size:10.5px;font-weight:700;
@@ -115,6 +118,9 @@ html[data-theme="dark"] body{
 .opt .mark.mine{background:rgba(194,74,63,.16);color:var(--bad)}
 .opt .mark.mine.ok{background:rgba(46,125,91,.16);color:var(--ok)}
 .opt .mark.ans{background:rgba(46,125,91,.10);color:var(--ok);border:1px dashed rgba(46,125,91,.5)}
+.opt .mark.miss{background:rgba(194,74,63,.2);color:var(--bad);border:1px solid rgba(194,74,63,.55)}
+.fb-line.miss-line{color:var(--bad);font-weight:700}
+.fb-line.miss-line b{color:var(--bad)}
 .card.static{animation:none}
 .opt.judge{justify-content:center;font-size:16px;padding:16px}
 
@@ -3663,6 +3669,18 @@ function answerText(q){
   ord.forEach((oi,k)=>{ if((q.ans||[]).includes(oi)) items.push(String.fromCharCode(65+k)+'. '+q.opts[oi]); });
   return items.join('　');
 }
+/* 多选题漏选的正确项：按当前展示顺序返回 “A. 选项内容” 标签 */
+function missedOptLabels(q,picked,ord){
+  if(q.sec!=='multi') return [];
+  const order=ord||(q.opts?q.opts.map((_,i)=>i):[]);
+  const got=new Set(picked||[]), arr=[];
+  order.forEach((oi,k)=>{
+    if((q.ans||[]).includes(oi)&&!got.has(oi)){
+      arr.push(String.fromCharCode(65+k)+'. '+q.opts[oi]);
+    }
+  });
+  return arr;
+}
 function isAnswered(q){ return !!state.rec[q.id]; }
 
 let LAST_QID=null;
@@ -3702,15 +3720,19 @@ function render(){
   }else if(q.sec==='multi'){
     body+='<div class="opts">'+ord.map((oi,k)=>{
       const letter=String.fromCharCode(65+k);
+      const isPick=picked.has(oi), isAns=(q.ans||[]).includes(oi);
       let cls='opt';
       if(answered){
-        if((q.ans||[]).includes(oi)) cls+=' right';
-        else if(picked.has(oi)) cls+=' wrong';
+        if(isAns&&isPick) cls+=' right';
+        else if(isAns&&!isPick) cls+=' miss';   // 漏选的正确项：红色标出
+        else if(!isAns&&isPick) cls+=' wrong';  // 错选的干扰项：红色
         cls+=' locked';
-      }else if(picked.has(oi)) cls+=' sel';
-      const isPick=picked.has(oi), isAns=(q.ans||[]).includes(oi);
-      const mark=!answered?'':(isPick?'<span class="mark mine'+(isAns?' ok':'')+'">我的选择</span>':
-                                    (isAns?'<span class="mark ans">正确答案</span>':''));
+      }else if(isPick) cls+=' sel';
+      let mark='';
+      if(answered){
+        if(isPick) mark='<span class="mark mine'+(isAns?' ok':'')+'">我的选择</span>';
+        else if(isAns) mark='<span class="mark miss">漏选</span>';
+      }
       return '<button class="'+cls+'" data-opt="'+oi+'" data-pos="'+k+'">'+
              '<span class="key">'+letter+'</span><span class="txt">'+esc(q.opts[oi])+'</span>'+mark+'</button>';
     }).join('')+'</div>';
@@ -3747,10 +3769,16 @@ function render(){
       ord2.forEach((oi,k)=>{ if((rec.picked||[]).includes(oi)) arr.push(String.fromCharCode(65+k)+'. '+q.opts[oi]); });
       mine=arr.length?esc(arr.join('　')):'（未选择）';
     }
+    let missLine='';
+    if(!ok&&q.sec==='multi'){
+      const miss=missedOptLabels(q,rec.picked||[],orderOf(q));
+      if(miss.length) missLine='<div class="fb-line miss-line">漏选：<b>'+esc(miss.join('　'))+'</b></div>';
+    }
     body+='<div class="fb '+(ok?'ok':'bad')+'">'+
           '<div class="fb-t">'+(ok?'✓ 回答正确':'✕ 回答错误')+'</div>'+
           '<div class="fb-line">你的答案：<b>'+mine+'</b></div>'+
           (ok?'':'<div class="fb-line">正确答案：<b>'+esc(answerText(q))+'</b></div>')+
+          missLine+
           (q.exp?'<div class="fb-exp">'+fmtExp(q.exp)+'</div>':'')+
           '</div>';
   }
@@ -4046,8 +4074,15 @@ function wrongDetailHtml(id){
     ? picked.map(i=>q.opts[i]?esc(q.opts[i]):'').filter(Boolean).join('；')
     : '（未作答）';
   const right=(q.ans||[]).map(i=>q.opts[i]?esc(q.opts[i]):'').filter(Boolean).join('；');
+  let missLine='';
+  if(q.sec==='multi'){
+    const miss=(q.ans||[]).filter(i=>!picked.includes(i))
+      .map(i=>q.opts[i]?esc(q.opts[i]):'').filter(Boolean);
+    if(miss.length) missLine='<div class="wl bad"><b>漏选：</b><span>'+miss.join('；')+'</span></div>';
+  }
   return '<div class="wl bad"><b>你的答案：</b><span>'+mine+'</span></div>'+
-         '<div class="wl ok"><b>正确答案：</b><span>'+right+'</span></div>';
+         '<div class="wl ok"><b>正确答案：</b><span>'+right+'</span></div>'+
+         missLine;
 }
 function favIds(){return Object.keys(state.fav).filter(id=>QMAP[id]);}
 function openDrawer(mode){
@@ -4482,17 +4517,25 @@ function examMineText(q,picked,input){
 }
 function examOptHtml(q,oi,k,selected,locked,picked){
   const letter=String.fromCharCode(65+k);
+  const isPick=(picked||[]).includes(oi), isAns=(q.ans||[]).includes(oi);
   let cls='opt';
   if(locked){
-    if((q.ans||[]).includes(oi)) cls+=' right';
-    else if((picked||[]).includes(oi)) cls+=' wrong';
+    if(q.sec==='multi'){
+      if(isAns&&isPick) cls+=' right';
+      else if(isAns&&!isPick) cls+=' miss';   // 漏选的正确项：红色标出
+      else if(!isAns&&isPick) cls+=' wrong';
+    }else{
+      if(isAns) cls+=' right';
+      else if(isPick) cls+=' wrong';
+    }
     cls+=' locked';
   }else if(selected) cls+=' sel';
-  const isPick=(picked||[]).includes(oi), isAns=(q.ans||[]).includes(oi);
   let mark='';
   if(locked){
-    mark=isPick?'<span class="mark mine'+(isAns?' ok':'')+'">我的选择</span>'
-               :(isAns?'<span class="mark ans">正确答案</span>':'');
+    if(isPick) mark='<span class="mark mine'+(isAns?' ok':'')+'">我的选择</span>';
+    else if(isAns) mark=q.sec==='multi'
+      ? '<span class="mark miss">漏选</span>'
+      : '<span class="mark ans">正确答案</span>';
   }
   return '<button type="button" class="'+cls+'" data-eopt="'+oi+'">'+
          '<span class="key">'+letter+'</span><span class="txt">'+esc(q.opts[oi])+'</span>'+mark+'</button>';
@@ -4556,10 +4599,16 @@ function renderExam(){
       if(q.sec==='fill') mine=examMineText(q,null,a.input);
       else if(q.sec==='essay') mine=a.essayText?esc(a.essayText):(a.selfRated?'（未输入文字，已对照参考答案自评）':'（未作答）');
       else mine=examMineText(q,a.picked);
+      let examMissLine='';
+      if(!ok&&q.sec==='multi'){
+        const miss=missedOptLabels(q,a.picked||[],examOrd(q));
+        if(miss.length) examMissLine='<div class="fb-line miss-line">漏选：<b>'+esc(miss.join('　'))+'</b></div>';
+      }
       body+='<div class="fb '+(ok?'ok':'bad')+'">'+
         '<div class="fb-t">'+(ok?'✓ 回答正确'+scoreSuffix:'✕ 回答错误'+(isWrong?'':'（0 分）'))+'</div>'+
         '<div class="fb-line">你的答案：<b>'+mine+'</b></div>'+
         (ok?'':'<div class="fb-line">正确答案：<b>'+esc(examAnswerText(q))+'</b></div>')+
+        examMissLine+
         (q.exp?'<div class="fb-exp">'+fmtExp(q.exp)+'</div>':'')+'</div>';
     }
     body+='<div class="exam-actions exam-next"><button class="btn primary big" data-eact="next">'+
@@ -4676,12 +4725,18 @@ function examReviewItem(id){
   else if(q.sec==='essay') mine=a.essayText?esc(a.essayText):(a.selfRated?'（未输入文字，已对照参考答案自评）':'（未作答 / 未自评）');
   else mine=examMineText(q,a.picked||[]);
   const right=q.sec==='essay'?'见下方参考答案':esc(examAnswerText(q));
+  let missHtml='';
+  if(!ok&&q.sec==='multi'){
+    const miss=missedOptLabels(q,a.picked||[],examOrd(q));
+    if(miss.length) missHtml='<div class="rv-line" style="color:var(--bad);font-weight:700">漏选：<b>'+esc(miss.join('　'))+'</b></div>';
+  }
   return '<div class="rv '+(ok?'ok':'bad')+'">'+
     '<div class="rv-h"><span class="rv-dot">'+(ok?'✓':'✕')+'</span>'+
       '<span class="tag">'+EXAM_TYPE_NAME[q.sec]+'</span>'+
       '<span class="rv-stem">'+esc(q.stem)+'</span></div>'+
     '<div class="rv-line">你的答案：'+mine+'</div>'+
     (ok?'':'<div class="rv-line">正确答案：<b>'+right+'</b></div>')+
+    missHtml+
     (q.sec==='essay'&&q.ref?'<div class="refbox" style="margin-top:8px">'+esc(q.ref)+'</div>':'')+
     (q.exp?'<div class="fb-exp">'+fmtExp(q.exp)+'</div>':'')+'</div>';
 }
