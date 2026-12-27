@@ -3511,13 +3511,40 @@ const QMAP={}; QUESTIONS.forEach(q=>QMAP[q.id]=q);
 /* ---------------- 授权名单：仅以下同学可使用 ---------------- */
 const ROSTER=[
   {name:'万俊林', sid:'2025D2870101'},
+  {name:'胡皓', sid:'2025D2870102'},
+  {name:'蔡元园', sid:'2025D2870103'},
+  {name:'程欣宜', sid:'2025D2870104'},
+  {name:'邓义涵', sid:'2025D2870105'},
+  {name:'付开鑫', sid:'2025D2870106'},
+  {name:'根秋卓玛', sid:'2025D2870107'},
   {name:'蒋新喻', sid:'2025D2870108'},
-  {name:'李婷',   sid:'2025D2870110'},
-  {name:'杨鑫燕', sid:'2025D2870121'},
-  {name:'陈文慧', sid:'2025D2870127'},
-  {name:'韦章玲', sid:'2025D2870131'},
+  {name:'晋良瑞', sid:'2025D2870109'},
+  {name:'李婷', sid:'2025D2870110'},
+  {name:'李媛媛', sid:'2025D2870111'},
   {name:'罗仁豪', sid:'2025D2870112'},
-  {name:'文靖东', sid:'2025D2870133'}
+  {name:'彭彪', sid:'2025D2870113'},
+  {name:'彭俊华', sid:'2025D2870114'},
+  {name:'权荣', sid:'2025D2870115'},
+  {name:'宋丽熙', sid:'2025D2870116'},
+  {name:'唐文杰', sid:'2025D2870117'},
+  {name:'王小龙', sid:'2025D2870118'},
+  {name:'徐虹颖', sid:'2025D2870119'},
+  {name:'许佳', sid:'2025D2870120'},
+  {name:'杨鑫燕', sid:'2025D2870121'},
+  {name:'袁私屹', sid:'2025D2870122'},
+  {name:'泽仁娜姆', sid:'2025D2870123'},
+  {name:'张浩玉', sid:'2025D2870124'},
+  {name:'朱能军', sid:'2025D2870125'},
+  {name:'杨雨露', sid:'2025D2870126'},
+  {name:'陈文慧', sid:'2025D2870127'},
+  {name:'唐靖力', sid:'2025D2870128'},
+  {name:'万茜', sid:'2025D2870129'},
+  {name:'蒋鑫', sid:'2025D2870130'},
+  {name:'韦章玲', sid:'2025D2870131'},
+  {name:'杨晨屹', sid:'2025D2870132'},
+  {name:'文靖东', sid:'2025D2870133'},
+  {name:'钟宋利', sid:'2025D2870134'},
+  {name:'伟则么收作', sid:'2025D2190231'},
 ];
 const ACCOUNT_KEY='dsc_user';
 let USER=null;
@@ -4289,7 +4316,7 @@ document.getElementById('gate-form').addEventListener('submit',e=>{ e.preventDef
 document.getElementById('btn-switch').onclick=logout;
 
 /* 门禁页脚：名单人数 + 构建号（用来判断是否打开了旧缓存） */
-const BUILD='2026-12-27a';
+const BUILD='2026-12-27b';
 document.getElementById('gate-meta').textContent='名单 '+ROSTER.length+' 人 · 版本 '+BUILD;
 
 
