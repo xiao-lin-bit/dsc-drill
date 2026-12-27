@@ -4101,7 +4101,12 @@ function openDrawer(mode){
     body.innerHTML=ids.map(id=>{
       const q=QMAP[id];
       const detail=mode==='wrong'?'<div class="wd">'+wrongDetailHtml(id)+'</div>':'';
-      const drill=mode==='wrong'?'<div class="wact"><button type="button" class="btn mini primary" data-wrong-drill="'+id+'">↻ 重刷此题</button></div>':'';
+      let drill='';
+      if(mode==='wrong'){
+        drill='<div class="wact"><button type="button" class="btn mini primary" data-wrong-drill="'+id+'">↻ 重刷此题</button></div>';
+      }else{
+        drill='<div class="wact"><button type="button" class="btn mini primary" data-fav-drill="'+id+'">↻ 练此题</button></div>';
+      }
       return '<div class="witem" data-jump="'+id+'">'+
         '<div class="wt"><span>'+(PAPER_NAME[q.paper]||q.paper)+'</span><span>'+secLabel(q)+'</span><span>原卷第 '+q.no+' 题</span></div>'+
         '<div class="ws">'+esc(q.stem)+'</div>'+detail+drill+'</div>';
@@ -4109,7 +4114,8 @@ function openDrawer(mode){
     (mode==='wrong'
       ? '<div class="actions"><button class="btn primary" id="btn-review">🔁 重刷全部 '+ids.length+' 题（随机顺序 · 随机选项）</button>'+
         '<button class="btn ghost" id="btn-clear-recs">清空记录</button></div>'
-      : '<div class="actions"><button class="btn ghost" id="btn-clear-fav">清空收藏</button></div>');
+      : '<div class="actions"><button class="btn primary" id="btn-review-fav">⭐ 练习收藏的 '+ids.length+' 题（随机顺序 · 随机选项）</button>'+
+        '<button class="btn ghost" id="btn-clear-fav">清空收藏</button></div>');
   }
   mask.classList.add('show'); drawer.classList.add('show');
 }
@@ -4130,10 +4136,24 @@ document.getElementById('d-body').addEventListener('click',e=>{
     startWrongDrill([id]);
     return;
   }
+  const favDrillBtn=e.target.closest('[data-fav-drill]');
+  if(favDrillBtn){
+    e.stopPropagation();
+    const id=favDrillBtn.dataset.favDrill;
+    mask.classList.remove('show');drawer.classList.remove('show');
+    startFavDrill([id]);
+    return;
+  }
   if(e.target.id==='btn-review'){
     const ids=currentWrongIds();
     mask.classList.remove('show');drawer.classList.remove('show');
     startWrongDrill(ids);
+    return;
+  }
+  if(e.target.id==='btn-review-fav'){
+    const ids=favIds();
+    mask.classList.remove('show');drawer.classList.remove('show');
+    startFavDrill(ids);
     return;
   }
   if(e.target.id==='btn-clear-recs'){
@@ -4476,12 +4496,14 @@ function startExam(){
   exam.timer=setInterval(examTick,1000);
   renderExam();
 }
-/* 错题重刷：跨章节/题型，题序与选项随机，不限时，逐题批阅 */
-function startWrongDrill(ids){
+/* 专项练习（错题重刷 / 收藏练习）：跨章节题型，题序与选项随机，不限时，逐题批阅。
+   错题模式答对后记录被覆盖从而移出错题本；收藏模式只写答题记录，state.fav 原样保留。 */
+function startDrill(ids,mode){
+  mode=mode||'wrong';
   ids=(ids||[]).filter(id=>QMAP[id]);
-  if(!ids.length){ toast('没有需要重刷的错题'); return; }
+  if(!ids.length){ toast(mode==='fav'?'还没有收藏的题目':'没有需要重刷的错题'); return; }
   shuffle(ids);
-  exam={mode:'wrong',ids,i:0,ans:{},sel:{},ord:{},deadline:null,startAt:Date.now(),timer:null,finished:false};
+  exam={mode:mode,ids,i:0,ans:{},sel:{},ord:{},deadline:null,startAt:Date.now(),timer:null,finished:false};
   exam.ids.forEach(id=>{
     const q=QMAP[id];
     if(q.opts&&q.opts.length) exam.ord[id]=shuffle(q.opts.map((_,i)=>i));
@@ -4490,10 +4512,12 @@ function startWrongDrill(ids){
   ov.classList.add('show'); ov.setAttribute('aria-hidden','false'); ov.scrollTop=0;
   renderExam();
 }
+function startWrongDrill(ids){ startDrill(ids,'wrong'); }
+function startFavDrill(ids){ startDrill(ids,'fav'); }
 function examTick(){
   if(!exam||exam.finished) return;
   const el=document.getElementById('exam-timer');
-  if(exam.mode==='wrong'){ if(el) el.textContent='不限时'; return; }
+  if(exam.mode==='wrong'||exam.mode==='fav'){ if(el) el.textContent='不限时'; return; }
   const left=exam.deadline-Date.now();
   if(el){ el.textContent=examFmt(left); el.classList.toggle('warn',left<=5*60000); }
   if(left<=0) finishExam(true);
@@ -4546,14 +4570,15 @@ function renderExam(){
   const panel=document.getElementById('exam-panel');
   const q=examCurrent(), a=exam.ans[q.id]||{};
   const total=exam.ids.length, idx=exam.i+1;
-  const isWrong=exam.mode==='wrong';
-  const left=isWrong?0:exam.deadline-Date.now(), ord=examOrd(q);
-  const timerHtml=isWrong
+  const isDrill=exam.mode==='wrong'||exam.mode==='fav';
+  const isFav=exam.mode==='fav';
+  const left=isDrill?0:exam.deadline-Date.now(), ord=examOrd(q);
+  const timerHtml=isDrill
     ? '<div class="exam-timer static" id="exam-timer">不限时</div>'
     : '<div class="exam-timer" id="exam-timer">'+examFmt(left)+'</div>';
-  const modeTitle=isWrong?'错题重刷':'模拟考试';
-  const modeTag=isWrong?'随机顺序 · 随机选项':'每题 2 分';
-  const scoreSuffix=isWrong?'':'（2 分）';
+  const modeTitle=isFav?'收藏练习':(isDrill?'错题重刷':'模拟考试');
+  const modeTag=isDrill?'随机顺序 · 随机选项':'每题 2 分';
+  const scoreSuffix=isDrill?'':'（2 分）';
   let body='';
 
   if(!a.graded){
@@ -4605,14 +4630,14 @@ function renderExam(){
         if(miss.length) examMissLine='<div class="fb-line miss-line">漏选：<b>'+esc(miss.join('　'))+'</b></div>';
       }
       body+='<div class="fb '+(ok?'ok':'bad')+'">'+
-        '<div class="fb-t">'+(ok?'✓ 回答正确'+scoreSuffix:'✕ 回答错误'+(isWrong?'':'（0 分）'))+'</div>'+
+        '<div class="fb-t">'+(ok?'✓ 回答正确'+scoreSuffix:'✕ 回答错误'+(isDrill?'':'（0 分）'))+'</div>'+
         '<div class="fb-line">你的答案：<b>'+mine+'</b></div>'+
         (ok?'':'<div class="fb-line">正确答案：<b>'+esc(examAnswerText(q))+'</b></div>')+
         examMissLine+
         (q.exp?'<div class="fb-exp">'+fmtExp(q.exp)+'</div>':'')+'</div>';
     }
     body+='<div class="exam-actions exam-next"><button class="btn primary big" data-eact="next">'+
-          (exam.i>=total-1?(isWrong?'完成重刷并查看结果':'完成考试并查看成绩'):'下一题 →')+'</button></div>';
+          (exam.i>=total-1?(isFav?'完成练习并查看结果':(isDrill?'完成重刷并查看结果':'完成考试并查看成绩')):'下一题 →')+'</button></div>';
   }
 
   panel.innerHTML=
@@ -4700,6 +4725,8 @@ function examCommit(q,ok,picked,input,extra){
 function examQuit(){
   if(exam&&exam.mode==='wrong'){
     if(confirm('确定退出错题重刷吗？已批阅的结果会保留在错题本中。')) closeExam();
+  }else if(exam&&exam.mode==='fav'){
+    if(confirm('确定退出收藏练习吗？已批阅的结果会保留在答题记录中，收藏不会被取消。')) closeExam();
   }else if(confirm('确定退出模拟考试吗？已批阅的题目会保留在错题本中，本次考试成绩不保存。')){
     closeExam();
   }
@@ -4778,6 +4805,35 @@ function renderExamResult(timeUp){
     const rem=document.getElementById('wrong-remain');
     if(rem) rem.onclick=()=>startWrongDrill(wrongIds.slice());
     document.getElementById('wrong-back').onclick=()=>{ closeExam(); openDrawer('wrong'); };
+    document.getElementById('exam-view').scrollTop=0;
+    return;
+  }
+  if(exam.mode==='fav'){
+    const wrongIds=ids.filter(id=>!(exam.ans[id]&&exam.ans[id].ok));
+    const pct=Math.round(correct/ids.length*100);
+    const usedF=Date.now()-exam.startAt;
+    const titleF=wrongIds.length?('还有 '+wrongIds.length+' 题答错，可再练一次'):'收藏题全部答对 🎉';
+    const cards=EXAM_TYPES.map(k=>
+      '<div class="exam-stat"><b>'+stats[k].ok+' / '+stats[k].n+'</b><span>'+EXAM_TYPE_NAME[k]+'</span></div>').join('');
+    panel.innerHTML=
+      '<div class="card exam-result">'+
+        '<div class="exam-badge">FAV DRILL</div>'+
+        '<h2>'+titleF+'</h2>'+
+        '<div class="score-ring" style="--p:'+pct+'"><div class="score-inner"><b>'+pct+'</b><span>正确率</span></div></div>'+
+        '<div class="used">用时 '+examFmt(usedF)+'<br>答对 '+correct+' / '+ids.length+' 题；练习后收藏仍保留，不会自动取消</div>'+
+        '<div class="exam-stats">'+cards+'</div>'+
+        '<div class="exam-actions" style="justify-content:center;flex-wrap:wrap">'+
+          '<button class="btn primary big" id="fav-again">再练一次（全部重新随机）</button>'+
+          (wrongIds.length?'<button class="btn ghost big" id="fav-remain">只练仍错的 '+wrongIds.length+' 题</button>':'')+
+          '<button class="btn ghost big" id="fav-back">返回收藏夹</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="exam-review"><h3>收藏练习复盘（'+ids.length+' 题，题序与选项均已随机）</h3>'+
+        ids.map(examReviewItem).join('')+'</div>';
+    document.getElementById('fav-again').onclick=()=>startFavDrill(exam.ids.slice());
+    const frem=document.getElementById('fav-remain');
+    if(frem) frem.onclick=()=>startFavDrill(wrongIds.slice());
+    document.getElementById('fav-back').onclick=()=>{ closeExam(); openDrawer('fav'); };
     document.getElementById('exam-view').scrollTop=0;
     return;
   }
