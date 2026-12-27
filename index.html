@@ -150,6 +150,9 @@ html[data-theme="dark"] body{
 .fb-line b{color:var(--text);font-weight:600}
 .fb-exp{font-size:13.5px;line-height:1.9;color:var(--muted);margin-top:6px;white-space:pre-wrap}
 .fb-exp em{font-style:normal;color:var(--text)}
+.fb-exp strong{color:var(--text);font-weight:700}
+.fb-exp code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--accent2)}
+.refbox strong{color:var(--text)}
 .refbox{margin-top:8px;background:var(--card2);border:1px dashed var(--line);border-radius:11px;
   padding:13px 15px;font-size:13.5px;line-height:1.95;color:var(--text);white-space:pre-wrap}
 
@@ -187,6 +190,15 @@ html[data-theme="dark"] body{
 .witem .wt{font-size:11px;color:var(--dim);margin-bottom:5px;display:flex;gap:8px}
 .witem .ws{font-size:13px;line-height:1.65;color:var(--text);
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.witem .wd{margin-top:8px;display:grid;gap:3px;font-size:12px;line-height:1.6}
+.witem .wd .wl{display:flex;gap:6px;align-items:flex-start}
+.witem .wd .wl b{flex:none;font-weight:600}
+.witem .wd .bad{color:var(--bad)}
+.witem .wd .ok{color:var(--ok)}
+.witem .wd .mut{color:var(--dim)}
+.witem .wact{margin-top:9px;display:flex;justify-content:flex-end}
+.btn.mini{padding:6px 14px;font-size:12px;border-radius:8px}
+.exam-timer.static{color:var(--dim);border-color:var(--line)}
 .empty{text-align:center;color:var(--dim);font-size:13px;padding:50px 10px;line-height:2}
 .kbd{font-size:11.5px;color:var(--dim);text-align:center;margin-top:16px;line-height:1.9}
 kbd{background:rgba(122,106,86,.16);border:1px solid var(--line);border-radius:5px;padding:1px 6px;
@@ -425,6 +437,8 @@ button,.chip,.opt,.navbtn,.icon-btn,.btn,.userchip,.witem{touch-action:manipulat
   .fillbox input{padding:13px 14px}
   .actions{gap:8px;margin-top:14px}
   .actions .btn{flex:1 1 130px;min-height:46px;padding:11px 12px}
+  .drawer .actions{flex-direction:column}
+  .drawer .actions .btn{flex:1 1 auto;width:100%}
   .fb{margin-top:14px;padding:13px 14px;border-radius:12px}
   .fb-line,.fb-exp{font-size:13px}
   .refbox{font-size:13px;padding:12px 13px}
@@ -508,7 +522,8 @@ button,.chip,.opt,.navbtn,.icon-btn,.btn,.userchip,.witem{touch-action:manipulat
 /* ===== 模拟考试 ===== */
 .exam-entry{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border-color:transparent;font-weight:700;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(44,122,97,.7)}
 .exam-entry:hover{color:#fff;transform:translateY(-1px);border-color:transparent}
-.exam-mask{position:fixed;inset:0;z-index:130;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.exam-mask{display:none;position:fixed;inset:0;z-index:130;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.exam-mask.show{display:block}
 .exam-wrap{max-width:880px;margin:0 auto;padding:14px 14px 70px}
 .exam-top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 12px;margin:-14px -14px 14px;
   background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
@@ -923,7 +938,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "本题为题库原题，参考答案为A（欧盟），即我国信息安全管理在标准体系建设中较多参考、借鉴欧盟等国际通行做法。实际工作中我国以自主制定的GB/T国家标准为主，并等同采用ISO/IEC 27000等国际标准，答题以课程题库口径为准。"
+  "exp": "本题为题库原题，参考答案为**欧盟**，即我国信息安全管理在标准体系建设中较多参考、借鉴欧盟等国际通行做法。实际工作中我国以自主制定的GB/T国家标准为主，并等同采用ISO/IEC 27000等国际标准，答题以课程题库口径为准。"
  },
  {
   "id": "C1-15",
@@ -991,7 +1006,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "信息安全标准按用途可分为系统评估类、产品测评类、安全管理类等，A项分类最完整；其余选项只列出其中部分类别。"
+  "exp": "信息安全标准按用途可分为系统评估类、产品测评类、安全管理类等，**系统评估类、产品测评类、安全管理类**分类最完整；其余选项只列出其中部分类别。"
  },
  {
   "id": "C1-19",
@@ -1069,7 +1084,7 @@ const QUESTIONS = [
    1,
    3
   ],
-  "exp": "信息安全管理目标包括：在服务中有效管理信息安全、满足顾客对信息安全管理的要求、在安全事件发生后及时有效应对。安全事件不可能被完全杜绝，“确保不发生安全事件”表述绝对化，故C不选。"
+  "exp": "信息安全管理目标包括：在服务中有效管理信息安全、满足顾客对信息安全管理的要求、在安全事件发生后及时有效应对。安全事件不可能被完全杜绝，“确保不发生安全事件”表述绝对化，故**确保不发生安全事件**不选。"
  },
  {
   "id": "C1-23",
@@ -1113,7 +1128,7 @@ const QUESTIONS = [
   "ans": [
    1
   ],
-  "exp": "B\nRSA 是典型公钥算法（非对称加密），使用一对密钥（公钥、私钥）。\n- 对称密钥算法，又叫秘密密钥算法，加密解密同一个密钥。\n- RSA 不属于对称 / 秘密密钥算法，A、C、D 错误"
+  "exp": "**RSA 是非对称密钥算法和公钥算法**\nRSA 是典型公钥算法（非对称加密），使用一对密钥（公钥、私钥）。\n- 对称密钥算法，又叫秘密密钥算法，加密解密同一个密钥。\n- RSA 不属于对称 / 秘密密钥算法，**RSA 是秘密密钥算法和对称密钥算法**、**RSA 是秘密密钥算法和非对称密钥算法**、**RSA 是公钥算法和对称密钥算法** 错误"
  },
  {
   "id": "C2-02",
@@ -1130,7 +1145,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "C\n分类依据：密钥个数\n- 对称密码：1 个密钥，加密解密共用；非对称密码：一对密钥（公钥 + 私钥，2 个）。\n其他选项：\nA：置换、易位是古典密码的加密手段；\nB：分组 / 序列是**明文处理方式**划分；\nD：密码系统（加密）、密码分析（破解），不是按密钥数量划分"
+  "exp": "**对称密码系统和非对称密码系统**\n分类依据：密钥个数\n- 对称密码：1 个密钥，加密解密共用；非对称密码：一对密钥（公钥 + 私钥，2 个）。\n其他选项：\n**置换密码系统和易位密码系统**：置换、易位是古典密码的加密手段；\n**分组密码系统和序列密码系统**：分组 / 序列是**明文处理方式**划分；\n**密码系统和密码分析系统**（加密）、密码分析（破解），不是按密钥数量划分"
  },
  {
   "id": "C2-03",
@@ -1147,7 +1162,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "A\n非对称算法（RSA 等）运算复杂，速度远慢于对称加密，A 说法错误，是本题选项。\n- B：RSA 密钥可以选择不同长度（1024/2048/4096 等），可变长，正确；\n- C：私钥签名，可以实现身份鉴别、不可抵赖，正确；\n- D：公钥公开加密，私钥保留解密；私钥签名，公钥验签，正确。"
+  "exp": "**处理速度比对称密码系统要快**\n非对称算法（RSA 等）运算复杂，速度远慢于对称加密，**处理速度比对称密码系统要快** 说法错误，是本题选项。\n- **使用可变长密钥**：RSA 密钥可以选择不同长度（1024/2048/4096 等），可变长，正确；\n- **提供鉴权和不可抵赖功能**：私钥签名，可以实现身份鉴别、不可抵赖，正确；\n- **一方使用公钥，另外一方使用私钥进行处理**：公钥公开加密，私钥保留解密；私钥签名，公钥验签，正确。"
  },
  {
   "id": "C2-04",
@@ -1162,7 +1177,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "A\n对称加密需要通信双方共享同一个密钥，密钥分发困难，一旦泄露全部通信失效；\n公钥体制只需要公开公钥，私钥由自己保管，**不需要传输私钥，密钥分发和管理更安全**。\n5基于信息隐藏的保密通信的安全性依赖于秘密信息不可懂（ ）。\nA.是 B.不是 B\n密码加密依靠信息不可读懂；\n信息隐藏（隐写）核心安全目标是不可感知 / 不可检测，也就是攻击者无法察觉到载体里藏了秘密信息，不是把秘密信息变成看不懂。\n就算秘密明文本身是可读文字，只要藏在图片 / 音频里别人发现不了，通信就安全。"
+  "exp": "**对**\n对称加密需要通信双方共享同一个密钥，密钥分发困难，一旦泄露全部通信失效；\n公钥体制只需要公开公钥，私钥由自己保管，**不需要传输私钥，密钥分发和管理更安全**。"
  },
  {
   "id": "C2-05",
@@ -1179,7 +1194,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "A\n卡登格子（Cardan grille，卡丹格栅）：用带孔洞的遮挡卡片，盖在纸上，孔洞露出的字符组成秘密消息。\n技术型：依靠物理工具 / 载体操作实现隐写（卡丹格栅属于这一类）\n- B语言学型：依靠文字本身，比如藏头诗、首字母隐写\n- C 版权保护、D 艺术作品型，不属于古典信息隐藏的分类。"
+  "exp": "**技术型**\n卡登格子（Cardan grille，卡丹格栅）：用带孔洞的遮挡卡片，盖在纸上，孔洞露出的字符组成秘密消息。\n技术型：依靠物理工具 / 载体操作实现隐写（卡丹格栅属于这一类）\n- **语言学型**：依靠文字本身，比如藏头诗、首字母隐写\n- **版权保护型**、**艺术作品型**，不属于古典信息隐藏的分类。"
  },
  {
   "id": "C2-06",
@@ -1194,7 +1209,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "A\n软件水印分代码水印、数据水印。\n数据软件水印就是嵌入在程序的静态数据段：文件头、字符串常量、调试信息、资源段等，不修改程序执行逻辑。\n代码水印则嵌入在指令、控制流中。题干描述的正是数据软件水印。"
+  "exp": "**是**\n软件水印分代码水印、数据水印。\n数据软件水印就是嵌入在程序的静态数据段：文件头、字符串常量、调试信息、资源段等，不修改程序执行逻辑。\n代码水印则嵌入在指令、控制流中。题干描述的正是数据软件水印。"
  },
  {
   "id": "C2-07",
@@ -1211,7 +1226,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "D\nA 信息分存（秘密共享，属于信息隐藏分支）\nB 图像取证（数字取证，属于信息隐藏应用方向）\nC 感知哈希：用于图像内容识别、篡改检测，信息隐藏常用工具\nD 流密码：属于密码学（对称加密），不属于信息隐藏"
+  "exp": "**流密码**\n**信息分存**（秘密共享，属于信息隐藏分支）\n**图像取证**（数字取证，属于信息隐藏应用方向）\n**感知哈希**：用于图像内容识别、篡改检测，信息隐藏常用工具\n**流密码**：属于密码学（对称加密），不属于信息隐藏"
  },
  {
   "id": "C2-08",
@@ -1228,7 +1243,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "D\n数字水印主要用途：版权标识、拷贝控制、追踪溯源、内容标注、设备控制（硬件 / 媒体设备校验水印）。\n区分：\n保密通信是信息隐写（Steganography）的应用，不是数字水印。\n数字水印重点：标记载体归属 / 权限；隐写重点：秘密传递消息。\n多选："
+  "exp": "**保密通信**\n数字水印主要用途：版权标识、拷贝控制、追踪溯源、内容标注、设备控制（硬件 / 媒体设备校验水印）。\n区分：\n保密通信是信息隐写（Steganography）的应用，不是数字水印。\n数字水印重点：标记载体归属 / 权限；隐写重点：秘密传递消息。\n多选："
  },
  {
   "id": "C2-09",
@@ -1245,7 +1260,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "- A 内存：病毒运行时驻留内存，但内存断电数据丢失，病毒不能长期保存在内存，只是临时驻留。\n- B 软盘：只是早期一种存储介质，范围太窄，病毒还可以存硬盘、U 盘等，不能选。\n- C 存储介质：硬盘、U 盘、磁盘等都属于存储介质，病毒以文件 / 引导扇区形式持久保存在存储介质，正确。\n- D 网络：网络是病毒传播通道，病毒不能 “隐藏存储在网络上”。"
+  "exp": "- **内存**：病毒运行时驻留内存，但内存断电数据丢失，病毒不能长期保存在内存，只是临时驻留。\n- **软盘**：只是早期一种存储介质，范围太窄，病毒还可以存硬盘、U 盘等，不能选。\n- **存储介质**：硬盘、U 盘、磁盘等都属于存储介质，病毒以文件 / 引导扇区形式持久保存在存储介质，正确。\n- **网络**：网络是病毒传播通道，病毒不能 “隐藏存储在网络上”。"
  },
  {
   "id": "C2-10",
@@ -1262,7 +1277,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "计算机病毒五大典型特征：传染性、潜伏性、隐蔽性、破坏性、可触发性。\n- A 潜伏性：病毒感染后可以长期不发作，等待触发条件。\n- B 传染性：核心特征，自我复制扩散。\n- C 隐蔽性：伪装，不容易被发现。\n- D 规则性：不属于病毒特征，为干扰选项。"
+  "exp": "计算机病毒五大典型特征：传染性、潜伏性、隐蔽性、破坏性、可触发性。\n- **潜伏性**：病毒感染后可以长期不发作，等待触发条件。\n- **传染性**：核心特征，自我复制扩散。\n- **隐蔽性**：伪装，不容易被发现。\n- **规则性**：不属于病毒特征，为干扰选项。"
  },
  {
   "id": "C2-11",
@@ -1279,7 +1294,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "- A、B：物理搞笑干扰项，U 盘是电子设备，酒精擦洗、高温蒸煮不能清除软件病毒，还会直接毁坏硬件。\n- C：删除感染程序不彻底。如果病毒存在引导扇区、隐藏分区，删除文件无法清除残留病毒。\n- D：格式化会清空 U 盘全部数据，重写文件系统，清除文件以及引导区的病毒，是最彻底软件处理方式。"
+  "exp": "- **用酒精将 U 盘消除**、**放在高压锅里煮**：物理搞笑干扰项，U 盘是电子设备，酒精擦洗、高温蒸煮不能清除软件病毒，还会直接毁坏硬件。\n- **将感染病毒的程序删除**：删除感染程序不彻底。如果病毒存在引导扇区、隐藏分区，删除文件无法清除残留病毒。\n- **对 U 盘进行格式化**：格式化会清空 U 盘全部数据，重写文件系统，清除文件以及引导区的病毒，是最彻底软件处理方式。"
  },
  {
   "id": "C2-12",
@@ -1296,7 +1311,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "- A：计算机清洁指打扫灰尘，属于硬件物理保洁，**和软件病毒防护毫无关系，不能防病毒。\n- B：外来文件先查杀，阻断病毒传入。\n- C：来历不明 U 盘是移动介质病毒主要传播源。\n- D：升级杀毒软件病毒库，识别最新病毒。"
+  "exp": "- **保持计算机清洁**：计算机清洁指打扫灰尘，属于硬件物理保洁，和软件病毒防护毫无关系，不能防病毒。\n- **先用杀病毒软件将从别人机器上拷来的文件清查病毒**：外来文件先查杀，阻断病毒传入。\n- **不用来历不明的 U 盘**：来历不明 U 盘是移动介质病毒主要传播源。\n- **经常关注防病毒软件的版本升级情况，并尽量取得最高版本的防毒软件**：升级杀毒软件病毒库，识别最新病毒。"
  },
  {
   "id": "C2-13",
@@ -1313,7 +1328,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "信息安全原则：安全 = 技术 + 管理，管理是关键。\n- A：提高管理水平 + 技术水平是综合安全保障，是最重要；只靠技术防护，管理缺失依然会发生安全事故。\n- B：硬件可靠只解决硬件故障，不解决病毒、入侵等安全问题。\n- C：防病毒只是安全其中一个分支，不能代表全部计算机安全。\n- D：防范水灾、地震等自然因素，属于容灾范畴，不是最重要安全防护。"
+  "exp": "信息安全原则：安全 = 技术 + 管理，管理是关键。\n- **提高管理水平和技术水平** + 技术水平是综合安全保障，是最重要；只靠技术防护，管理缺失依然会发生安全事故。\n- **提高硬件设备运行的可靠性**：硬件可靠只解决硬件故障，不解决病毒、入侵等安全问题。\n- **预防计算机病毒的传染和传播**：防病毒只是安全其中一个分支，不能代表全部计算机安全。\n- **尽量防止自然因素的损害**：防范水灾、地震等自然因素，属于容灾范畴，不是最重要安全防护。"
  },
  {
   "id": "C2-14",
@@ -1330,7 +1345,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "计算机病毒本质：**具有自我复制能力的一段恶意程序代码**。\n- B：命令只是单条指令，不能构成完整病毒。\n- C：病毒不一定是独立文件，可以寄生附着在正常文件内，所以不选 “一个文件”。\n- D：标记只是标识，不能执行破坏、传染动作。"
+  "exp": "计算机病毒本质：**具有自我复制能力的一段恶意程序代码**。\n- **一个命令**：命令只是单条指令，不能构成完整病毒。\n- **一个文件**：病毒不一定是独立文件，可以寄生附着在正常文件内，所以不选 “一个文件”。\n- **一个标记**：标记只是标识，不能执行破坏、传染动作。"
  },
  {
   "id": "C2-15",
@@ -1347,7 +1362,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "- A：不升级也可以查杀病毒库里面已有的旧病毒，不是完全不能杀毒。错误。\n- B：不升级病毒库，无法识别新病毒，不能无所谓。错误。\n- C：杀毒软件核心是病毒库，需要定时升级，跟进病毒库更新时间。正确。\n- D：升级支持自动升级、手动升级两种模式，不是必须手动。错误。"
+  "exp": "- **瑞星不升级，就不能进行杀毒**：不升级也可以查杀病毒库里面已有的旧病毒，不是完全不能杀毒。错误。\n- **瑞星升不升级无所谓，照样杀毒**：不升级病毒库，无法识别新病毒，不能无所谓。错误。\n- **瑞星必须定时进行升级，要随时查看瑞星的最近升级时间**：杀毒软件核心是病毒库，需要定时升级，跟进病毒库更新时间。正确。\n- **瑞星升级必须手动进行**：升级支持自动升级、手动升级两种模式，不是必须手动。错误。"
  },
  {
   "id": "C2-16",
@@ -1364,7 +1379,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "- A 冲击波、B 震荡波、D 尼姆达：都是典型蠕虫病毒，利用网络漏洞主动网络传播。\n- C CIH：文件型病毒，寄生在 PE 文件，主要感染本地文件，通过文件拷贝传播，不属于蠕虫；著名特点可以破坏 BIOS。"
+  "exp": "- **冲击波**、**震荡波**、**尼姆达**：都是典型蠕虫病毒，利用网络漏洞主动网络传播。\n- **CIH**：文件型病毒，寄生在 PE 文件，主要感染本地文件，通过文件拷贝传播，不属于蠕虫；著名特点可以破坏 BIOS。"
  },
  {
   "id": "C2-17",
@@ -1381,7 +1396,7 @@ const QUESTIONS = [
   "ans": [
    1
   ],
-  "exp": "- 传统病毒：需要宿主文件，依靠文件复制进行传染。\n- 蠕虫：不需要宿主文件，利用网络漏洞，主动通过网络自我复制传播。\n二者最大核心区别：传染机制。\n- A 存在形式：蠕虫可以独立程序，传统病毒寄生文件，但这是表象；\n- C 传染目标：都会攻击计算机系统，不是主要区别；\n- D 破坏方式：都可以删除、篡改数据，破坏方式没有本质差异。"
+  "exp": "- 传统病毒：需要宿主文件，依靠文件复制进行传染。\n- 蠕虫：不需要宿主文件，利用网络漏洞，主动通过网络自我复制传播。\n二者最大核心区别：传染机制。\n- **存在形式**：蠕虫可以独立程序，传统病毒寄生文件，但这是表象；\n- **传染目标**：都会攻击计算机系统，不是主要区别；\n- **破坏方式**：都可以删除、篡改数据，破坏方式没有本质差异。"
  },
  {
   "id": "C2-18",
@@ -1398,7 +1413,7 @@ const QUESTIONS = [
   "ans": [
    1
   ],
-  "exp": "题目要求选出不正确\n- A：正确，没有软硬件可以防御全部未来新型病毒。\n- B：错误。杀毒软件对未知病毒检测能力有限，启发式只能部分预判，并不能做到能够查杀未知病毒。\n- C：正确，一般先出现病毒，之后才有对应的查杀方案，反病毒技术存在滞后。\n- D：正确，备份属于重要的数据容灾防护手段。"
+  "exp": "题目要求选出不正确\n- **不存在能够防治未来的所有病毒的反病毒软、硬件**：正确，没有软硬件可以防御全部未来新型病毒。\n- **现在的杀毒软件能够查杀未知病毒**：错误。杀毒软件对未知病毒检测能力有限，启发式只能部分预判，并不能做到能够查杀未知病毒。\n- **病毒产生前后，反病毒手段相对滞后**：正确，一般先出现病毒，之后才有对应的查杀方案，反病毒技术存在滞后。\n- **数据备份是防治数据丢失的重要手段**：正确，备份属于重要的数据容灾防护手段。"
  },
  {
   "id": "C2-19",
@@ -1415,7 +1430,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "- A 错误：杀毒软件不能消除任何病毒，对未知病毒、新型变形病毒无法处理。\n- B 错误：无法 “杜绝” 病毒，只能降低风险，做不到完全杜绝。\n- C 错误：“查出任何病毒” 错误，杀毒软件查不出全部病毒，未知病毒检测能力有限。\n- D 正确：杀毒软件可以检查是否中毒，**能够清除已知病毒，对于未知、顽固病毒无法清除，只能消除一部分。\n多选题"
+  "exp": "- **检查计算机是否染有病毒，消除已感染的任何病毒** 错误：杀毒软件不能消除任何病毒，对未知病毒、新型变形病毒无法处理。\n- **杜绝病毒对计算机的危害** 错误：无法 “杜绝” 病毒，只能降低风险，做不到完全杜绝。\n- **查出计算机已感染的任何病毒，消除其中的一部分** 错误：“查出任何病毒” 错误，杀毒软件查不出全部病毒，未知病毒检测能力有限。\n- **检查计算机是否染有病毒，消除已感染的部分病毒** 正确：杀毒软件可以检查是否中毒，能够清除已知病毒，对于未知、顽固病毒无法清除，只能消除一部分。\n多选题"
  },
  {
   "id": "C2-20",
@@ -1434,7 +1449,7 @@ const QUESTIONS = [
    1,
    2
   ],
-  "exp": "ABC\n- A 移位、置换（替换 + 换位）是古典加密基础技术；\n- B、C：现代加密两大体系：对称加密、非对称加密；\n- D 身份认证属于安全服务，不属于加密技术，排除 D。"
+  "exp": "**移位和置换**、**对称密钥加密**、**非对称密钥加密**\n- **移位和置换** 移位、置换（替换 + 换位）是古典加密基础技术；\n- **对称密钥加密**、**非对称密钥加密**：现代加密两大体系：对称加密、非对称加密；\n- **身份认证**属于安全服务，不属于加密技术，排除 **身份认证**。"
  },
  {
   "id": "C2-21",
@@ -1532,7 +1547,7 @@ const QUESTIONS = [
    1,
    3
   ],
-  "exp": "传统计算机病毒三大功能模块：\n引导模块：病毒获取系统控制权，驻留内存。\n传染模块：完成病毒复制、感染其他文件 / 磁盘，实现传播。\n破坏（表现）模块：满足触发条件后执行破坏、弹窗、删数据等恶意行为。\n- C 关机模块：不存在，干扰项。"
+  "exp": "传统计算机病毒三大功能模块：\n引导模块：病毒获取系统控制权，驻留内存。\n传染模块：完成病毒复制、感染其他文件 / 磁盘，实现传播。\n破坏（表现）模块：满足触发条件后执行破坏、弹窗、删数据等恶意行为。\n- **关机模块**：不存在，干扰项。"
  },
  {
   "id": "C2-26",
@@ -1551,7 +1566,7 @@ const QUESTIONS = [
    1,
    2
   ],
-  "exp": "流氓软件（恶意广告软件）典型特征：\n强迫安装：不经用户完整许可偷偷安装。\n无法卸载：卸载困难、卸载后自动恢复。\n干扰使用：弹窗广告、篡改主页、劫持浏览器，干扰正常使用。\n错误D。流氓软件不等同病毒，一般不具备病毒自我复制、黑客攻击特征；法律定义上和病毒区分开。"
+  "exp": "流氓软件（恶意广告软件）典型特征：\n强迫安装：不经用户完整许可偷偷安装。\n无法卸载：卸载困难、卸载后自动恢复。\n干扰使用：弹窗广告、篡改主页、劫持浏览器，干扰正常使用。\n错误**病毒和黑客特征**。流氓软件不等同病毒，一般不具备病毒自我复制、黑客攻击特征；法律定义上和病毒区分开。"
  },
  {
   "id": "C2-27",
@@ -1594,7 +1609,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "ARP 欺骗篡改受害主机的 ARP 缓存表:目标 IP 不变，但是对应的目标 MAC 被篡改成攻击者主机 MAC 地址。\n受害主机发送报文时:源 IP、源 MAC 是本机真实地址;目标 IP 依旧是要访问的设备;**目标 MAC 填成攻击者 MAC，数据包全部发给攻击者主机，实现中间人窃听。"
+  "exp": "ARP 欺骗篡改受害主机的 ARP 缓存表:目标 IP 不变，但是对应的目标 MAC 被篡改成攻击者主机 MAC 地址。\n受害主机发送报文时:源 IP、源 MAC 是本机真实地址;目标 IP 依旧是要访问的设备;目标 MAC 填成攻击者 MAC，数据包全部发给攻击者主机，实现中间人窃听。"
  },
  {
   "id": "C3-03",
@@ -1628,7 +1643,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "IP 地址欺骗(IP Spoofing):伪造源 IP 地址，伪装成可信主机发起攻击，是黑客常用攻击手段。\nB:防火墙是防御技术，不是欺骗技术;\nC:正常 IP 通信不会伪造 IP，不属于正常通信模式;\nD:交换机工作在二层，不做 IP 欺骗。"
+  "exp": "IP 地址欺骗(IP Spoofing):伪造源 IP 地址，伪装成可信主机发起攻击，是黑客常用攻击手段。\n**防火墙的专门技术**:防火墙是防御技术，不是欺骗技术;\n**IP 通讯的一种模式**:正常 IP 通信不会伪造 IP，不属于正常通信模式;\n**交换机的专门技术**:交换机工作在二层，不做 IP 欺骗。"
  },
  {
   "id": "C3-05",
@@ -1645,7 +1660,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "ARP 欺骗实现中间人攻击(C);中间人拿到流量后，可以劫持用户 DNS 请求实现 DNS 毒化(B);还可以篡改返回网页，植入恶意代码实现网页挂马(A)。因此三种威胁都可以产生。"
+  "exp": "ARP 欺骗实现中间人攻击;中间人拿到流量后，可以劫持用户 DNS 请求实现 DNS 毒化;还可以篡改返回网页，植入恶意代码实现网页挂马。因此三种威胁都可以产生。"
  },
  {
   "id": "C3-06",
@@ -1662,7 +1677,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "ARP 协议依靠 ARP 缓存保存「IP‑MAC」映射关系。ARP 欺骗核心:**伪造虚假的 IP‑MAC 映射条目，发送虚假 ARP 应答欺骗主机更新 ARP 缓存"
+  "exp": "ARP 协议依靠 ARP 缓存保存「IP‑MAC」映射关系。ARP 欺骗核心:伪造虚假的 IP‑MAC 映射条目，发送虚假 ARP 应答欺骗主机更新 ARP 缓存"
  },
  {
   "id": "C3-07",
@@ -1679,7 +1694,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "- A:DoS 拒绝服务攻击核心原理:发送大量数据包，耗尽服务器 CPU、内存、带宽，让合法用户无法访问服务。\n- B:Distributed Denial of Service 是DDoS 分布式拒绝服务，不是 DoS 拒绝服务的全称。\n- C:只是简单丢弃响应包，不是攻击定义。\n- D:入侵远程关机属于入侵破坏，不属于 DoS。"
+  "exp": "- **用超出被攻击目标处理能力的海量数据包消耗可用系统、带宽资源等方法的攻击**:DoS 拒绝服务攻击核心原理:发送大量数据包，耗尽服务器 CPU、内存、带宽，让合法用户无法访问服务。\n- **全称是 Distributed Denial of Service**:Distributed Denial of Service 是DDoS 分布式拒绝服务，不是 DoS 拒绝服务的全称。\n- **拒绝来自一个服务器所发送回应请求的指令**:只是简单丢弃响应包，不是攻击定义。\n- **入侵控制一个服务器后远程关机**:入侵远程关机属于入侵破坏，不属于 DoS。"
  },
  {
   "id": "C3-08",
@@ -1713,7 +1728,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "- 资源消耗型 DoS:耗尽目标带宽、CPU、内存、连接数等资源，本题消耗带宽就是典型。\n- A 配置修改型:篡改设备配置，不是消耗带宽;\n- B 基于系统缺陷型:利用系统漏洞(缓冲区溢出等)使服务崩溃;\n- D 物理实体破坏型:物理层面破坏硬件，不属于网络 DoS。"
+  "exp": "- 资源消耗型 DoS:耗尽目标带宽、CPU、内存、连接数等资源，本题消耗带宽就是典型。\n- **配置修改型**:篡改设备配置，不是消耗带宽;\n- **基于系统缺陷型**:利用系统漏洞(缓冲区溢出等)使服务崩溃;\n- **物理实体破坏型**:物理层面破坏硬件，不属于网络 DoS。"
  },
  {
   "id": "C3-10",
@@ -1781,7 +1796,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "- 防病毒软件主要查杀**病毒、木马等恶意程序**;DDoS 是海量正常请求淹没服务器，不是病毒，杀毒软件无法抵御。\n- A IP 过滤:可屏蔽攻击源 IP;\n- B 高级身份认证:可过滤非法访问请求;\n- D 流量检测:识别异常大流量，及时告警 / 防护。"
+  "exp": "- 防病毒软件主要查杀**病毒、木马等恶意程序**;DDoS 是海量正常请求淹没服务器，不是病毒，杀毒软件无法抵御。\n- **根据 IP 地址对数据包进行过滤** IP 过滤:可屏蔽攻击源 IP;\n- **为系统访问提供更高级别的身份认证** 高级身份认证:可过滤非法访问请求;\n- **使用工具软件检测不正常的高流量** 流量检测:识别异常大流量，及时告警 / 防护。"
  },
  {
   "id": "C3-14",
@@ -1798,7 +1813,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "- 密码编码学:研究如何设计加密算法，保护信息;\n- 密码分析学:研究如何破解密码，二者是密码学两大对立分支。\n- A:对称、非对称是加密算法分类;\n- B:序列、分组是对称加密的分类;\n- C:DES、RSA 是具体加密算法。"
+  "exp": "- 密码编码学:研究如何设计加密算法，保护信息;\n- 密码分析学:研究如何破解密码，二者是密码学两大对立分支。\n- **对称加密与非对称加密**:对称、非对称是加密算法分类;\n- **序列算法与分组算法**:序列、分组是对称加密的分类;\n- **DES 和 RSA**、RSA 是具体加密算法。"
  },
  {
   "id": "C3-15",
@@ -1815,7 +1830,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "- **SQL 注入**:利用服务器后端数据库对用户输入过滤不严，在服务器端执行恶意 SQL 语句，属于**服务器端漏洞**。\n- B 端口扫描:只是探测目标开放端口，属于信息收集，不是漏洞利用攻击;\n- C CSRF(跨站请求伪造):诱导用户以自身身份发起请求，**主要利用用户浏览器的身份凭证**;\n- D 点击劫持:通过页面嵌套，欺骗用户点击隐藏按钮，属于**客户端攻击**。"
+  "exp": "- **SQL 注入**:利用服务器后端数据库对用户输入过滤不严，在服务器端执行恶意 SQL 语句，属于**服务器端漏洞**。\n- **端口扫描攻击**:只是探测目标开放端口，属于信息收集，不是漏洞利用攻击;\n- **CSRF 攻击**(跨站请求伪造):诱导用户以自身身份发起请求，**主要利用用户浏览器的身份凭证**;\n- **点击劫持攻击**:通过页面嵌套，欺骗用户点击隐藏按钮，属于**客户端攻击**。"
  },
  {
   "id": "C3-16",
@@ -1832,7 +1847,7 @@ const QUESTIONS = [
   "ans": [
    1
   ],
-  "exp": "跨站脚本 XSS 核心:把恶意脚本写入网页，当受害者浏览器加载页面时，脚本在**客户端浏览器执行**，窃取 Cookie、会话等。\n- A 设计错误:太笼统;\n- C SQL 注入:恶意 SQL 语句在服务器数据库执行，不是浏览器执行脚本;\n- D 缓冲区溢出:针对内存漏洞，和网页脚本无关。"
+  "exp": "跨站脚本 XSS 核心:把恶意脚本写入网页，当受害者浏览器加载页面时，脚本在**客户端浏览器执行**，窃取 Cookie、会话等。\n- **设计错误**:太笼统;\n- **SQL 注入**:恶意 SQL 语句在服务器数据库执行，不是浏览器执行脚本;\n- **缓冲区溢出**:针对内存漏洞，和网页脚本无关。"
  },
  {
   "id": "C3-17",
@@ -1849,7 +1864,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "代码注入本质:外部输入被当成**代码 / 命令**交给解释器执行(SQL 注入属于代码注入的子集)。\n- A 设计错误:宽泛概念，不是漏洞类型名称;\n- B 信息泄露:指敏感信息被直接泄露，不是执行输入数据;\n- D 缓冲区溢出:内存越界读写，和解释器执行输入无关。"
+  "exp": "代码注入本质:外部输入被当成**代码 / 命令**交给解释器执行(SQL 注入属于代码注入的子集)。\n- **设计错误**:宽泛概念，不是漏洞类型名称;\n- **信息泄露**:指敏感信息被直接泄露，不是执行输入数据;\n- **缓冲区溢出**:内存越界读写，和解释器执行输入无关。"
  },
  {
   "id": "C3-18",
@@ -1866,7 +1881,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "分号`;`在 SQL 中用来**分隔多条 SQL 语句**，注入时用来结束原有查询，追加一条新的恶意 SQL 语句。\n补充:单引号`'`也是 SQL 注入最经典符号，本题选项里只有分号。\n- A `$_`:PHP 变量起始标记;\n- B `1`:普通数字;\n- C `@`:SQL 中用来抑制报错。"
+  "exp": "分号`;`在 SQL 中用来**分隔多条 SQL 语句**，注入时用来结束原有查询，追加一条新的恶意 SQL 语句。\n补充:单引号`'`也是 SQL 注入最经典符号，本题选项里只有分号。\n- **$_** `$_`:PHP 变量起始标记;\n- **1** `1`:普通数字;\n- **@** `@`:SQL 中用来抑制报错。"
  },
  {
   "id": "C3-19",
@@ -1883,7 +1898,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "- A:钓鱼链接，属于社会工程学;\n- B:SQL 注入描述;\n- C:XSS 不是木马;\n- D:准确描述 XSS 原理:恶意脚本嵌入网页，受害者浏览器加载并执行。"
+  "exp": "- **引诱用户点击虚假网络链接的一种攻击方法**:钓鱼链接，属于社会工程学;\n- **构造精妙的关系数据库的结构化查询语言对数据库进行非法的访问**:SQL 注入描述;\n- **一种很强大的木马攻击手段**:XSS 不是木马;\n- **将恶意代码嵌入到用户浏览的 WEB 网页中，从而达到恶意的目的**:准确描述 XSS 原理:恶意脚本嵌入网页，受害者浏览器加载并执行。"
  },
  {
   "id": "C3-20",
@@ -1900,7 +1915,7 @@ const QUESTIONS = [
   "ans": [
    3
   ],
-  "exp": "按课程教材口径，防火墙可通过访问控制、地址转换（NAT）和审计等手段在一定程度上防止内部信息外泄，因此D项“防火墙不能防止内部信息的外泄”是表述不正确的一项；A、B、C是防火墙公认的局限性，即不能防范不经过防火墙的攻击、不能完全解决内部攻击、不能防止策略配置不当造成的威胁。实际安全实践中防火墙对内部信息外泄的防护能力有限，本题以题库答案D为准。"
+  "exp": "防火墙的主流实现技术包括**包过滤技术**、**应用网关技术（代理防火墙）**和**状态检测技术**；**NAT 技术**是网络地址转换技术，常与防火墙配合部署，但本身不属于防火墙的主流实现技术，因此本题选 **NAT 技术**。"
  },
  {
   "id": "C3-21",
@@ -1951,7 +1966,7 @@ const QUESTIONS = [
   "ans": [
    1
   ],
-  "exp": "A 错误:IDS(入侵检测系统)核心是**检测、记录、告警**，没有阻断能力;\nB 正确:IDS 仅做监控告警;IPS(入侵防御系统)才可以在线部署，直接丢弃攻击报文;\nC 错误:防火墙基于 IP / 端口做包过滤;IDS 深度解析报文内容，识别应用层入侵行为，二者工作机制不同;\nD 错误:IPS 是入侵防御系统，可以主动限流、阻断、隔离威胁流量。\n-"
+  "exp": "**IDS 能够直接阻断网络中的攻击数据包** 错误:IDS(入侵检测系统)核心是**检测、记录、告警**，没有阻断能力;\n**IDS 只会对网络流量进行监控、告警，默认不会拦截数据包** 正确:IDS 仅做监控告警;IPS(入侵防御系统)才可以在线部署，直接丢弃攻击报文;\n**IDS 工作方式和防火墙完全一致** 错误:防火墙基于 IP / 端口做包过滤;IDS 深度解析报文内容，识别应用层入侵行为，二者工作机制不同;\n**IPS 不能主动处理网络威胁** 错误:IPS 是入侵防御系统，可以主动限流、阻断、隔离威胁流量。\n-"
  },
  {
   "id": "C3-24",
@@ -1968,7 +1983,7 @@ const QUESTIONS = [
   "ans": [
    1
   ],
-  "exp": "- 误用检测:维护**入侵特征库**，数据包和已知攻击特征匹配就报警，只能识别已知攻击;\n- 异常检测:建立正常行为基线，偏离基线即告警，可以发现未知攻击，随着模型精确，消耗更多系统资源。\nA、C、D 均为**异常检测**的特点;B 是误用检测(特征匹配)。\n-"
+  "exp": "- 误用检测:维护**入侵特征库**，数据包和已知攻击特征匹配就报警，只能识别已知攻击;\n- 异常检测:建立正常行为基线，偏离基线即告警，可以发现未知攻击，随着模型精确，消耗更多系统资源。\n**通过建立用户正常行为模型，发现偏离正常行为的操作就告警**、**可以检测从未出现过的新型未知攻击**、**系统资源消耗会随着模型不断优化持续增大** 均为**异常检测**的特点;**需要维护入侵特征库，和流量做模式匹配** 是误用检测(特征匹配)。\n-"
  },
  {
   "id": "C3-25",
@@ -2019,7 +2034,7 @@ const QUESTIONS = [
   "ans": [
    1
   ],
-  "exp": "A 错误:IPSec VPN 通常需要客户端;SSL VPN**不需要安装专用客户端**;\nB 正确，浏览器内置 TLS/SSL，远程用户网页即可接入内网资源;\nC 错误:SSL VPN 尤其适配 B/S 网页业务;\nD 错误，描述的是 IPSec、MPLS VPN 的场景，SSL VPN 多用于移动远程办公用户。"
+  "exp": "**需要在客户端安装专用软件才能接入** 错误:IPSec VPN 通常需要客户端;SSL VPN**不需要安装专用客户端**;\n**浏览器自带 SSL 协议支持，无需额外安装客户端** 正确，浏览器内置 TLS/SSL，远程用户网页即可接入内网资源;\n**完全不能访问 B/S 架构业务系统** 错误:SSL VPN 尤其适配 B/S 网页业务;\n**只能用于企业总部和分支机构站点对站点组网** 错误，描述的是 IPSec、MPLS VPN 的场景，SSL VPN 多用于移动远程办公用户。"
  },
  {
   "id": "C3-28",
@@ -2467,7 +2482,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "ACL 访问控制列表裁决三原则为多组权限累加、文件权限优先于目录权限、拒绝访问权限优先。只要任一访问控制项设置拒绝，累加原则立即失效，最终结果为无权访问。B、D 分别是另外两条规则或继承机制，但都不是最高优先级。"
+  "exp": "ACL 访问控制列表裁决三原则为多组权限累加、文件权限优先于目录权限、拒绝访问权限优先。只要任一访问控制项设置拒绝，累加原则立即失效，最终结果为无权访问。**文件权限优先于目录权限**、**子目录自动继承父目录权限** 分别是另外两条规则或继承机制，但都不是最高优先级。"
  },
  {
   "id": "C4-23",
@@ -2610,7 +2625,7 @@ const QUESTIONS = [
    1,
    2
   ],
-  "exp": "Kerberos 的优点包括支持相互身份认证、支持委派身份认证、简化信任管理。D 是它的缺点，AS、TGS 集中式管理容易形成单点瓶颈与攻击目标，需要通过高可用、访问控制和监控来弥补。"
+  "exp": "Kerberos 的优点包括支持相互身份认证、支持委派身份认证、简化信任管理。**完全消除了 AS、TGS 集中式服务带来的性能与安全瓶颈** 是它的缺点，AS、TGS 集中式管理容易形成单点瓶颈与攻击目标，需要通过高可用、访问控制和监控来弥补。"
  },
  {
   "id": "C4-31",
@@ -2801,7 +2816,7 @@ const QUESTIONS = [
   "ans": [
    0
   ],
-  "exp": "DELETE 属于 DML，删除表里面的行（元组），不带 WHERE 条件就清空全部行；DROP TABLE 才是删除整个表结构（C 错）；属性是列，不能用 DELETE 删除（B 错）；不会自动只删重复元组（D 错）。"
+  "exp": "DELETE 属于 DML，删除表里面的行（元组），不带 WHERE 条件就清空全部行；DROP TABLE 才是删除整个表结构（**从数据库中撤消这个基本表** 错）；属性是列，不能用 DELETE 删除（**从基本表中删除所有属性** 错）；不会自动只删重复元组（**从基本表中删除重复元组** 错）。"
  },
  {
   "id": "C5-10",
@@ -2852,7 +2867,7 @@ const QUESTIONS = [
   "ans": [
    1
   ],
-  "exp": "B\n解析Bigtable 是非关系型路线，面向 PB 级数据，可部署到上千台计算机，已用于 60 多个 Google 产品项目；A、D 描述的是微软 SQL Azure，C 也是 SQL Azure 的配套服务。"
+  "exp": "**非关系型、稀疏、分布式、持久化，可处理 PB 级海量数据**\n解析Bigtable 是非关系型路线，面向 PB 级数据，可部署到上千台计算机，已用于 60 多个 Google 产品项目；**以 SQL Server 技术为基础的云端关系型平台**、**是微软 Windows Azure 的一部分** 描述的是微软 SQL Azure，**仅提供报表服务与数据同步服务** 也是 SQL Azure 的配套服务。"
  },
  {
   "id": "C5-13",
@@ -3143,7 +3158,7 @@ const QUESTIONS = [
    1,
    2
   ],
-  "exp": "D 错误：等保是国家基本制度，评估是其技术支撑，二者密不可分；其余三项均符合教材 9.3 的关系表述。"
+  "exp": "**等级保护是纯技术标准，与风险评估没有关系** 错误：等保是国家基本制度，评估是其技术支撑，二者密不可分；其余三项均符合教材 9.3 的关系表述。"
  },
  {
   "id": "C5-29",
@@ -3246,7 +3261,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "教材指出实际现状是法律偏少，部门规章、司法解释、规范性文件偏多，法律规定篇幅偏小、行为规范较简单，C 选项描述与教材相反。其余三项是该体系客观取得的成绩以及待改进方向。"
+  "exp": "教材指出实际现状是法律偏少，部门规章、司法解释、规范性文件偏多，法律规定篇幅偏小、行为规范较简单，**法律数量多、部门规章少，行为规范详尽具体**描述与教材相反。其余三项是该体系客观取得的成绩以及待改进方向。"
  },
  {
   "id": "C6-06",
@@ -3263,7 +3278,7 @@ const QUESTIONS = [
   "ans": [
    2
   ],
-  "exp": "C 选项属于发展自身、维护荣誉的要求。A、B、D 全部属于诚实守信、遵纪守法项下的禁止性行为。"
+  "exp": "**通过持续学习保持并提升自身安全知识与实践能力** 属于发展自身、维护荣誉的要求。**不通过计算机网络造谣、欺诈、诽谤、弄虚作假**、**不利用安全技术能力实施或组织违法犯罪**、**不传播反动、暴力、黄色、低俗信息及非法软件** 全部属于诚实守信、遵纪守法项下的禁止性行为。"
  },
  {
   "id": "C6-07",
@@ -3501,6 +3516,7 @@ function norm(s){
     .replace(/[\s\u3000]/g,'')
     .replace(/[，。、；：！？,.;:!?"'“”‘’（）()【】\[\]{}<>《》·\-—_/\\|]/g,'');
 }
+function fmtExp(s){return esc(s).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');}
 function fillMatch(input,accept){
   const u=norm(input); if(!u) return false;
   const isAscii=v=>/^[a-z0-9]+$/i.test(v);
@@ -3694,7 +3710,7 @@ function render(){
           '<div class="fb-t">'+(ok?'✓ 回答正确':'✕ 回答错误')+'</div>'+
           '<div class="fb-line">你的答案：<b>'+mine+'</b></div>'+
           (ok?'':'<div class="fb-line">正确答案：<b>'+esc(answerText(q))+'</b></div>')+
-          (q.exp?'<div class="fb-exp">'+esc(q.exp)+'</div>':'')+
+          (q.exp?'<div class="fb-exp">'+fmtExp(q.exp)+'</div>':'')+
           '</div>';
   }
   if(answered&&q.sec==='essay'&&rec.ok===false){
@@ -3967,25 +3983,51 @@ document.getElementById('btn-theme').onclick=()=>{
 
 /* 抽屉：错题 / 收藏 */
 const mask=document.getElementById('mask'), drawer=document.getElementById('drawer');
+function currentWrongIds(){
+  return Object.keys(state.rec).filter(id=>{
+    const r=state.rec[id];
+    return r && (r.ok===false||r.review) && QMAP[id];
+  });
+}
+function wrongDetailHtml(id){
+  const q=QMAP[id], r=state.rec[id]||{};
+  if(q.sec==='fill'){
+    const mine=r.input?esc(r.input):'（未作答）';
+    const right=esc((q.accept||[])[0]||'');
+    return '<div class="wl bad"><b>你的答案：</b><span>'+mine+'</span></div>'+
+           '<div class="wl ok"><b>正确答案：</b><span>'+right+'</span></div>';
+  }
+  if(q.sec==='essay'){
+    return '<div class="wl mut"><span>主观简答题，已标记待复习；重刷时可先作答再对照参考答案自评。</span></div>';
+  }
+  const picked=r.picked||[];
+  const mine=picked.length
+    ? picked.map(i=>q.opts[i]?esc(q.opts[i]):'').filter(Boolean).join('；')
+    : '（未作答）';
+  const right=(q.ans||[]).map(i=>q.opts[i]?esc(q.opts[i]):'').filter(Boolean).join('；');
+  return '<div class="wl bad"><b>你的答案：</b><span>'+mine+'</span></div>'+
+         '<div class="wl ok"><b>正确答案：</b><span>'+right+'</span></div>';
+}
 function openDrawer(mode){
   const body=document.getElementById('d-body');
   const title=document.getElementById('d-title');
-  const ids=Object.keys(state.rec).filter(id=>{
-    const r=state.rec[id]; if(!r) return false;
-    return mode==='wrong'?(r.ok===false||r.review):!!state.fav[id];
-  }).filter(id=>QMAP[id]);
+  const ids=mode==='wrong'?currentWrongIds():Object.keys(state.rec).filter(id=>!!state.fav[id]&&QMAP[id]);
   title.textContent=(mode==='wrong'?'错题 / 待复习':'收藏夹')+'（'+ids.length+'）';
   if(!ids.length){
     body.innerHTML='<div class="empty">'+(mode==='wrong'?'还没有错题，继续保持 👍':'还没有收藏的题目<br>点题目卡片右上角 ★ 收藏')+'</div>';
   }else{
     body.innerHTML=ids.map(id=>{
       const q=QMAP[id];
+      const detail=mode==='wrong'?'<div class="wd">'+wrongDetailHtml(id)+'</div>':'';
+      const drill=mode==='wrong'?'<div class="wact"><button type="button" class="btn mini primary" data-wrong-drill="'+id+'">↻ 重刷此题</button></div>':'';
       return '<div class="witem" data-jump="'+id+'">'+
         '<div class="wt"><span>'+(PAPER_NAME[q.paper]||q.paper)+'</span><span>'+secLabel(q)+'</span><span>原卷第 '+q.no+' 题</span></div>'+
-        '<div class="ws">'+esc(q.stem)+'</div></div>';
+        '<div class="ws">'+esc(q.stem)+'</div>'+detail+drill+'</div>';
     }).join('')+
-    '<div class="actions"><button class="btn primary" id="btn-review">开始复习这 '+ids.length+' 题</button>'+
-    '<button class="btn ghost" id="btn-clear-recs">清空记录</button></div>';
+    (mode==='wrong'
+      ? '<div class="actions"><button class="btn primary" id="btn-review">🔁 重刷全部 '+ids.length+' 题（随机顺序 · 随机选项）</button>'+
+        '<button class="btn ghost" id="btn-clear-recs">清空记录</button></div>'
+      : '<div class="actions"><button class="btn ghost" id="btn-clear-recs">清空记录</button></div>');
   }
   mask.classList.add('show'); drawer.classList.add('show');
 }
@@ -3993,11 +4035,18 @@ document.getElementById('btn-wrong').onclick=()=>openDrawer('wrong');
 document.getElementById('d-close').onclick=()=>{mask.classList.remove('show');drawer.classList.remove('show');};
 mask.onclick=()=>{mask.classList.remove('show');drawer.classList.remove('show');};
 document.getElementById('d-body').addEventListener('click',e=>{
-  if(e.target.id==='btn-review'){
-    state.onlyWrong=true;
-    buildQueue(); render();
+  const drillBtn=e.target.closest('[data-wrong-drill]');
+  if(drillBtn){
+    e.stopPropagation();
+    const id=drillBtn.dataset.wrongDrill;
     mask.classList.remove('show');drawer.classList.remove('show');
-    toast('进入错题复习模式');
+    startWrongDrill([id]);
+    return;
+  }
+  if(e.target.id==='btn-review'){
+    const ids=currentWrongIds();
+    mask.classList.remove('show');drawer.classList.remove('show');
+    startWrongDrill(ids);
     return;
   }
   if(e.target.id==='btn-clear-recs'){
@@ -4266,14 +4315,15 @@ function openExamIntro(){
       '</div>'+
     '</div>';
   const ov=document.getElementById('exam-view');
-  ov.classList.add('show'); ov.scrollTop=0;
+  ov.classList.add('show'); ov.setAttribute('aria-hidden','false'); ov.scrollTop=0;
   document.getElementById('exam-start').onclick=startExam;
   document.getElementById('exam-cancel').onclick=closeExam;
 }
 function closeExam(){
   if(exam&&exam.timer){ clearInterval(exam.timer); exam.timer=null; }
   exam=null;
-  document.getElementById('exam-view').classList.remove('show');
+  const ov=document.getElementById('exam-view');
+  ov.classList.remove('show'); ov.setAttribute('aria-hidden','true');
   try{ renderChips(); buildQueue(); render(); }catch(e){}
 }
 function startExam(){
@@ -4285,7 +4335,7 @@ function startExam(){
     shuffle(p[k]);
     p[k].slice(0,EXAM_CFG[k]).forEach(q=>ids.push(q.id));
   });
-  exam={ids,i:0,ans:{},sel:{},ord:{},deadline:Date.now()+EXAM_CFG.minutes*60000,timer:null,finished:false};
+  exam={mode:'exam',ids,i:0,ans:{},sel:{},ord:{},deadline:Date.now()+EXAM_CFG.minutes*60000,startAt:Date.now(),timer:null,finished:false};
   exam.ids.forEach(id=>{
     const q=QMAP[id];
     if(q.opts&&q.opts.length) exam.ord[id]=shuffle(q.opts.map((_,i)=>i));
@@ -4293,10 +4343,25 @@ function startExam(){
   exam.timer=setInterval(examTick,1000);
   renderExam();
 }
+/* 错题重刷：跨章节/题型，题序与选项随机，不限时，逐题批阅 */
+function startWrongDrill(ids){
+  ids=(ids||[]).filter(id=>QMAP[id]);
+  if(!ids.length){ toast('没有需要重刷的错题'); return; }
+  shuffle(ids);
+  exam={mode:'wrong',ids,i:0,ans:{},sel:{},ord:{},deadline:null,startAt:Date.now(),timer:null,finished:false};
+  exam.ids.forEach(id=>{
+    const q=QMAP[id];
+    if(q.opts&&q.opts.length) exam.ord[id]=shuffle(q.opts.map((_,i)=>i));
+  });
+  const ov=document.getElementById('exam-view');
+  ov.classList.add('show'); ov.setAttribute('aria-hidden','false'); ov.scrollTop=0;
+  renderExam();
+}
 function examTick(){
   if(!exam||exam.finished) return;
-  const left=exam.deadline-Date.now();
   const el=document.getElementById('exam-timer');
+  if(exam.mode==='wrong'){ if(el) el.textContent='不限时'; return; }
+  const left=exam.deadline-Date.now();
   if(el){ el.textContent=examFmt(left); el.classList.toggle('warn',left<=5*60000); }
   if(left<=0) finishExam(true);
 }
@@ -4340,7 +4405,14 @@ function renderExam(){
   const panel=document.getElementById('exam-panel');
   const q=examCurrent(), a=exam.ans[q.id]||{};
   const total=exam.ids.length, idx=exam.i+1;
-  const left=exam.deadline-Date.now(), ord=examOrd(q);
+  const isWrong=exam.mode==='wrong';
+  const left=isWrong?0:exam.deadline-Date.now(), ord=examOrd(q);
+  const timerHtml=isWrong
+    ? '<div class="exam-timer static" id="exam-timer">不限时</div>'
+    : '<div class="exam-timer" id="exam-timer">'+examFmt(left)+'</div>';
+  const modeTitle=isWrong?'错题重刷':'模拟考试';
+  const modeTag=isWrong?'随机顺序 · 随机选项':'每题 2 分';
+  const scoreSuffix=isWrong?'':'（2 分）';
   let body='';
 
   if(!a.graded){
@@ -4384,31 +4456,31 @@ function renderExam(){
       const ok=a.ok;
       let mine;
       if(q.sec==='fill') mine=examMineText(q,null,a.input);
-      else if(q.sec==='essay') mine=a.essayText?esc(a.essayText):'（未作答）';
+      else if(q.sec==='essay') mine=a.essayText?esc(a.essayText):(a.selfRated?'（未输入文字，已对照参考答案自评）':'（未作答）');
       else mine=examMineText(q,a.picked);
       body+='<div class="fb '+(ok?'ok':'bad')+'">'+
-        '<div class="fb-t">'+(ok?'✓ 回答正确（2 分）':'✕ 回答错误（0 分）')+'</div>'+
+        '<div class="fb-t">'+(ok?'✓ 回答正确'+scoreSuffix:'✕ 回答错误'+(isWrong?'':'（0 分）'))+'</div>'+
         '<div class="fb-line">你的答案：<b>'+mine+'</b></div>'+
         (ok?'':'<div class="fb-line">正确答案：<b>'+esc(examAnswerText(q))+'</b></div>')+
-        (q.exp?'<div class="fb-exp">'+esc(q.exp)+'</div>':'')+'</div>';
+        (q.exp?'<div class="fb-exp">'+fmtExp(q.exp)+'</div>':'')+'</div>';
     }
     body+='<div class="exam-actions exam-next"><button class="btn primary big" data-eact="next">'+
-          (exam.i>=total-1?'完成考试并查看成绩':'下一题 →')+'</button></div>';
+          (exam.i>=total-1?(isWrong?'完成重刷并查看结果':'完成考试并查看成绩'):'下一题 →')+'</button></div>';
   }
 
   panel.innerHTML=
     '<div class="exam-top">'+
-      '<div class="exam-top-l"><button class="icon-btn" id="exam-quit" title="退出考试">✕</button>'+
-      '<div style="min-width:0"><div class="exam-title">模拟考试</div>'+
+      '<div class="exam-top-l"><button class="icon-btn" id="exam-quit" title="退出">✕</button>'+
+      '<div style="min-width:0"><div class="exam-title">'+modeTitle+'</div>'+
       '<div class="exam-sub">第 <b>'+idx+'</b> / '+total+' 题 · '+EXAM_TYPE_NAME[q.sec]+' · '+(PAPER_NAME[q.paper]||'')+'</div></div></div>'+
-      '<div class="exam-timer" id="exam-timer">'+examFmt(left)+'</div>'+
+      timerHtml+
       '<div class="exam-bar"><i style="width:'+(idx/total*100)+'%"></i></div>'+
     '</div>'+
     '<div class="card exam-card">'+
       '<div class="qhead"><div class="tags">'+
         '<span class="tag paper">'+(PAPER_NAME[q.paper]||'')+'</span>'+
         '<span class="tag sec">'+EXAM_TYPE_NAME[q.sec]+'</span>'+
-        '<span class="tag">每题 2 分</span></div></div>'+
+        '<span class="tag">'+modeTag+'</span></div></div>'+
       '<div class="stem">'+esc(q.stem)+'</div>'+body+
     '</div>';
 
@@ -4479,7 +4551,11 @@ function examCommit(q,ok,picked,input,extra){
   renderExam();
 }
 function examQuit(){
-  if(confirm('确定退出模拟考试吗？已批阅的题目会保留在错题本中，本次考试成绩不保存。')) closeExam();
+  if(exam&&exam.mode==='wrong'){
+    if(confirm('确定退出错题重刷吗？已批阅的结果会保留在错题本中。')) closeExam();
+  }else if(confirm('确定退出模拟考试吗？已批阅的题目会保留在错题本中，本次考试成绩不保存。')){
+    closeExam();
+  }
 }
 function finishExam(timeUp){
   if(!exam||exam.finished) return;
@@ -4499,7 +4575,7 @@ function examReviewItem(id){
   const q=QMAP[id], a=exam.ans[id]||{}, ok=!!a.ok;
   let mine;
   if(q.sec==='fill') mine=a.input?esc(a.input):'（未作答）';
-  else if(q.sec==='essay') mine=a.essayText?esc(a.essayText):'（未作答 / 未自评）';
+  else if(q.sec==='essay') mine=a.essayText?esc(a.essayText):(a.selfRated?'（未输入文字，已对照参考答案自评）':'（未作答 / 未自评）');
   else mine=examMineText(q,a.picked||[]);
   const right=q.sec==='essay'?'见下方参考答案':esc(examAnswerText(q));
   return '<div class="rv '+(ok?'ok':'bad')+'">'+
@@ -4509,7 +4585,7 @@ function examReviewItem(id){
     '<div class="rv-line">你的答案：'+mine+'</div>'+
     (ok?'':'<div class="rv-line">正确答案：<b>'+right+'</b></div>')+
     (q.sec==='essay'&&q.ref?'<div class="refbox" style="margin-top:8px">'+esc(q.ref)+'</div>':'')+
-    (q.exp?'<div class="fb-exp">'+esc(q.exp)+'</div>':'')+'</div>';
+    (q.exp?'<div class="fb-exp">'+fmtExp(q.exp)+'</div>':'')+'</div>';
 }
 function renderExamResult(timeUp){
   const panel=document.getElementById('exam-panel');
@@ -4523,6 +4599,35 @@ function renderExamResult(timeUp){
     if(a.ok){ stats[q.sec].ok++; correct++; score+=EXAM_CFG.scoreEach; }
   });
   const used=EXAM_CFG.minutes*60000-Math.max(0,exam.deadline-Date.now());
+  if(exam.mode==='wrong'){
+    const wrongIds=ids.filter(id=>!(exam.ans[id]&&exam.ans[id].ok));
+    const pct=Math.round(correct/ids.length*100);
+    const usedW=Date.now()-exam.startAt;
+    const titleW=wrongIds.length?('还有 '+wrongIds.length+' 题仍答错，继续加油'):'全部答对，错题已清零 🎉';
+    const cards=EXAM_TYPES.map(k=>
+      '<div class="exam-stat"><b>'+stats[k].ok+' / '+stats[k].n+'</b><span>'+EXAM_TYPE_NAME[k]+'</span></div>').join('');
+    panel.innerHTML=
+      '<div class="card exam-result">'+
+        '<div class="exam-badge">WRONG DRILL</div>'+
+        '<h2>'+titleW+'</h2>'+
+        '<div class="score-ring" style="--p:'+pct+'"><div class="score-inner"><b>'+pct+'</b><span>正确率</span></div></div>'+
+        '<div class="used">用时 '+examFmt(usedW)+'<br>答对 '+correct+' / '+ids.length+' 题；本次答对的题已移出错题本</div>'+
+        '<div class="exam-stats">'+cards+'</div>'+
+        '<div class="exam-actions" style="justify-content:center;flex-wrap:wrap">'+
+          '<button class="btn primary big" id="wrong-again">再刷一次（全部重新随机）</button>'+
+          (wrongIds.length?'<button class="btn ghost big" id="wrong-remain">只刷仍错的 '+wrongIds.length+' 题</button>':'')+
+          '<button class="btn ghost big" id="wrong-back">返回错题本</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="exam-review"><h3>重刷复盘（'+ids.length+' 题，题序与选项均已随机）</h3>'+
+        ids.map(examReviewItem).join('')+'</div>';
+    document.getElementById('wrong-again').onclick=()=>startWrongDrill(exam.ids.slice());
+    const rem=document.getElementById('wrong-remain');
+    if(rem) rem.onclick=()=>startWrongDrill(wrongIds.slice());
+    document.getElementById('wrong-back').onclick=()=>{ closeExam(); openDrawer('wrong'); };
+    document.getElementById('exam-view').scrollTop=0;
+    return;
+  }
   const title=score>=90?'优秀，保持状态！':score>=60?'及格，继续巩固错题':'别灰心，看完解析再来一次';
   const cards=EXAM_TYPES.map(k=>
     '<div class="exam-stat"><b>'+stats[k].ok+' / '+stats[k].n+'</b><span>'+EXAM_TYPE_NAME[k]+'</span></div>').join('');
