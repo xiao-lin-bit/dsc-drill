@@ -243,6 +243,8 @@ html,body{overscroll-behavior-x:none}
 .field.ok .vstate{background:var(--ok);border-radius:50%;box-shadow:0 0 0 3px rgba(46,125,91,.14);
   animation:xfTick .3s cubic-bezier(.34,1.5,.64,1) both}
 .field.ok input{border-color:rgba(44,122,97,.55);background:rgba(44,122,97,.06)}
+.field.bad input{border-color:rgba(200,70,60,.55);background:rgba(200,70,60,.05)}
+.field.bad .vstate{background:var(--bad);animation:xfTick .3s cubic-bezier(.34,1.5,.64,1) both}
 .field.spin input{border-color:rgba(44,122,97,.35)}
 .btn.busy{pointer-events:none;opacity:.92}
 .field span{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;letter-spacing:.6px}
@@ -4281,32 +4283,74 @@ function enterWithXfer(){
 function vState(el,state){
   if(!el) return;
   const v=el.querySelector('.vstate');
-  el.classList.remove('spin','ok');
+  el.classList.remove('spin','ok','bad');
   if(!v) return;
   if(state==='ok'){ el.classList.add('ok'); v.textContent='✓'; }
+  else if(state==='bad'){ el.classList.add('bad'); v.textContent='✕'; }
   else if(state==='spin'){ el.classList.add('spin'); v.textContent=''; }
   else{ v.textContent=''; }
 }
-function login(){
-  const n=normName(document.getElementById('in-name').value);
-  const s=normSid(document.getElementById('in-sid').value);
-  if(!n){ gateErr('请填写姓名'); return; }
-  if(!s){ gateErr('请填写学号'); return; }
-  const hit=ROSTER.find(r=>r.name===n && r.sid===s);
-  if(!hit){
-    const byName=ROSTER.some(r=>r.name===n);
-    const bySid=ROSTER.some(r=>r.sid===s);
-    if(byName&&!bySid) gateErr('姓名已识别，学号与登记不一致，请核对后重输');
-    else if(bySid&&!byName) gateErr('学号已识别，姓名与登记不一致，请核对后重输');
-    else gateErr('姓名或学号不正确，无权使用本软件');
-    const sid=document.getElementById('in-sid');
-    if(byName&&!bySid){ sid.focus(); sid.select(); }      // 保留内容并选中，方便直接覆盖输入
+let LOGIN_BUSY=false;
+function loginFailMessage(n,s){
+  if(!n&&!s) return '请填写姓名和学号';
+  if(!n) return '请填写姓名';
+  if(!s) return '请填写学号';
+  const byName=ROSTER.some(r=>r.name===n);
+  const bySid=ROSTER.some(r=>r.sid===s);
+  if(byName&&!bySid) return '姓名已识别，学号与登记不一致，请核对后重输';
+  if(bySid&&!byName) return '学号已识别，姓名与登记不一致，请核对后重输';
+  return '姓名或学号不正确，无权使用本软件';
+}
+/* 失败时播放与成功一致的“转圈→结果”动画：两项都打叉，结束后再显示错误文案 */
+function enterWithFail(n,s){
+  const fName=document.getElementById('f-name'), fSid=document.getElementById('f-sid');
+  const btn=document.querySelector('.gate-card button[type=submit]');
+  const box=document.getElementById('gate-err');
+  LOGIN_BUSY=true;
+  box.textContent='';
+  btn.classList.add('busy'); btn.textContent='核验身份…';
+  const finish=()=>{
+    gateErr(loginFailMessage(n,s));
+    btn.classList.remove('busy'); btn.textContent='进入刷题';
+    LOGIN_BUSY=false;
+    const nameEl=document.getElementById('in-name'), sidEl=document.getElementById('in-sid');
+    if(!n){ nameEl.focus(); }
+    else if(!s){ sidEl.focus(); }
+    else { sidEl.focus(); sidEl.select(); }   // 保留内容并选中，方便直接覆盖输入
+  };
+  if(XF_CALM){
+    vState(fName,'bad'); vState(fSid,'bad');
+    setTimeout(finish,260);
     return;
   }
+  setTimeout(()=>vState(fName,'spin'),240);
+  setTimeout(()=>vState(fSid,'spin'),840);
+  setTimeout(()=>vState(fName,'bad'),760);
+  setTimeout(()=>vState(fSid,'bad'),1360);
+  setTimeout(finish,1820);
+}
+function login(){
+  if(LOGIN_BUSY||XF_BUSY) return;
+  const n=normName(document.getElementById('in-name').value);
+  const s=normSid(document.getElementById('in-sid').value);
+  const fName=document.getElementById('f-name'), fSid=document.getElementById('f-sid');
+  document.getElementById('gate-err').textContent='';
+  vState(fName,null); vState(fSid,null);
+  const hit=(n&&s)?ROSTER.find(r=>r.name===n && r.sid===s):null;
+  if(!hit){ enterWithFail(n,s); return; }
   USER={name:hit.name,sid:hit.sid};
   try{ localStorage.setItem(ACCOUNT_KEY,JSON.stringify(USER)); }catch(e){}
   enterWithXfer();
 }
+/* 重新输入时清除该项的打叉/打勾状态与错误提示 */
+['in-name','in-sid'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{
+    const f=document.getElementById(id==='in-name'?'f-name':'f-sid');
+    vState(f,null);
+    const box=document.getElementById('gate-err');
+    if(box.textContent) box.textContent='';
+  });
+});
 function logout(){
   if(!confirm('切换账号后需重新验证姓名与学号才能使用（本机答题记录会保留）。确定切换？')) return;
   try{ localStorage.removeItem(ACCOUNT_KEY); }catch(e){}
@@ -4316,7 +4360,7 @@ document.getElementById('gate-form').addEventListener('submit',e=>{ e.preventDef
 document.getElementById('btn-switch').onclick=logout;
 
 /* 门禁页脚：名单人数 + 构建号（用来判断是否打开了旧缓存） */
-const BUILD='2026-12-27b';
+const BUILD='2026-12-27c';
 document.getElementById('gate-meta').textContent='名单 '+ROSTER.length+' 人 · 版本 '+BUILD;
 
 
