@@ -272,7 +272,6 @@ html,body{overscroll-behavior-x:none}
   text-decoration:underline;cursor:pointer;font-family:inherit;padding:0}
 .linkbtn:hover{color:var(--bad)}
 .gate-err{height:20px;line-height:20px;overflow:hidden;font-size:12.5px;color:var(--bad);margin:2px 0 6px;letter-spacing:.2px}
-.gate-meta{margin-top:10px;text-align:center;font-size:11.5px;letter-spacing:.4px;color:var(--muted,#9a8f80);opacity:.85}
 .gate-card .btn.primary{width:100%;padding:13px;font-size:15px;border-radius:12px}
 .shake{animation:shake .38s}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
@@ -618,7 +617,6 @@ button,.chip,.opt,.navbtn,.icon-btn,.btn,.userchip,.witem{touch-action:manipulat
       <input id="in-sid" type="text" placeholder="请输入本人学号" maxlength="16" inputmode="text"><i class="vstate" aria-hidden="true"></i></label>
     <div class="gate-err" id="gate-err"></div>
     <button class="btn primary" type="submit">进入刷题</button>
-    <div class="gate-meta" id="gate-meta"></div>
   </form>
 </div>
 
@@ -4359,9 +4357,6 @@ function logout(){
 document.getElementById('gate-form').addEventListener('submit',e=>{ e.preventDefault(); login(); });
 document.getElementById('btn-switch').onclick=logout;
 
-/* 门禁页脚：名单人数 + 构建号（用来判断是否打开了旧缓存） */
-const BUILD='2026-12-27c';
-document.getElementById('gate-meta').textContent='名单 '+ROSTER.length+' 人 · 版本 '+BUILD;
 
 
 /* =========================================================
