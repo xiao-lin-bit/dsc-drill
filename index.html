@@ -3877,9 +3877,13 @@ function chooseOpt(q,oi){
     }
   }else if(q.sec==='multi'){
     const cur=new Set(state.picks[q.id]||[]);
-    cur.has(oi)?cur.delete(oi):cur.add(oi);
+    const had=cur.has(oi);
+    had?cur.delete(oi):cur.add(oi);
     state.picks[q.id]=[...cur];
-    render();
+    /* 多选只原地切换该项选中态，避免整卡 innerHTML 重建导致闪烁 */
+    const box=document.getElementById('stage');
+    const btn=box&&box.querySelector('[data-opt="'+oi+'"]');
+    if(btn) btn.classList.toggle('sel',!had);
   }
 }
 
@@ -4569,6 +4573,10 @@ function renderExam(){
   if(exam.finished){ renderExamResult(); return; }
   const panel=document.getElementById('exam-panel');
   const q=examCurrent(), a=exam.ans[q.id]||{};
+  /* 同一题的重绘（如提交批阅）不重播入场动画、不跳回顶部；切题才播放/滚顶 */
+  const viewKey=exam.i+':'+q.id;
+  const sameView=exam._viewKey===viewKey;
+  exam._viewKey=viewKey;
   const total=exam.ids.length, idx=exam.i+1;
   const isDrill=exam.mode==='wrong'||exam.mode==='fav';
   const isFav=exam.mode==='fav';
@@ -4648,7 +4656,7 @@ function renderExam(){
       timerHtml+
       '<div class="exam-bar"><i style="width:'+(idx/total*100)+'%"></i></div>'+
     '</div>'+
-    '<div class="card exam-card">'+
+    '<div class="card exam-card'+(sameView?' static':'')+'">'+
       '<div class="qhead"><div class="tags">'+
         '<span class="tag paper">'+(PAPER_NAME[q.paper]||'')+'</span>'+
         '<span class="tag sec">'+EXAM_TYPE_NAME[q.sec]+'</span>'+
@@ -4664,9 +4672,12 @@ function renderExam(){
       if(q.sec==='single') examGradeChoice(q,[oi]);
       else{
         const cur=new Set(exam.sel[q.id]||[]);
-        cur.has(oi)?cur.delete(oi):cur.add(oi);
+        const had=cur.has(oi);
+        had?cur.delete(oi):cur.add(oi);
         exam.sel[q.id]=[...cur];
-        renderExam();
+        /* 原地切换选中态，不重绘面板，避免卡片动画重播与滚动跳顶 */
+        const btn=panel.querySelector('[data-eopt="'+oi+'"]');
+        if(btn) btn.classList.toggle('sel',!had);
       }
     };
   });
@@ -4681,7 +4692,7 @@ function renderExam(){
     btn.onclick=()=>examAction(btn.dataset.eact,q);
   });
   examTick();
-  document.getElementById('exam-view').scrollTop=0;
+  if(!sameView) document.getElementById('exam-view').scrollTop=0;
 }
 function examAction(act,q){
   if(act==='submit-multi'){
