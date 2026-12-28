@@ -493,7 +493,7 @@ button,.chip,.opt,.navbtn,.icon-btn,.btn,.userchip,.witem{touch-action:manipulat
   .panel.is-collapsed .row{display:none}
   .panel .row{margin-top:10px}
   .panel .row + .row{margin-top:8px;padding-top:8px}
-  #btn-reshuffle{display:none}
+  #btn-reshuffle,#btn-restart{display:none}
   .reshuffle-sm{width:38px;height:38px;padding:0;font-size:16px;flex:none;line-height:1}
 }
 
@@ -677,6 +677,7 @@ button,.chip,.opt,.navbtn,.icon-btn,.btn,.userchip,.witem{touch-action:manipulat
         <span class="caret">⌄</span>
       </button>
       <button type="button" class="chip reshuffle-sm" id="btn-reshuffle-sm" title="重新洗牌">↻</button>
+      <button type="button" class="chip reshuffle-sm" id="btn-restart-sm" title="重刷当前题目（清空本组作答记录）">↺</button>
         <button type="button" class="chip exam-entry" id="btn-exam">📝 模拟考试</button>
     </div>
     <div class="row">
@@ -687,6 +688,7 @@ button,.chip,.opt,.navbtn,.icon-btn,.btn,.userchip,.witem{touch-action:manipulat
       <span class="lab">题型</span>
       <div id="sec-chips" class="row" style="gap:8px"></div>
       <button class="chip" id="btn-reshuffle" style="margin-left:auto">↻ 重新洗牌</button>
+      <button class="chip" id="btn-restart" style="margin-left:8px">↺ 重刷</button>
     </div>
   </div>
 
@@ -4048,6 +4050,31 @@ document.getElementById('sec-chips').addEventListener('click',e=>{
 const reshuffleAll=()=>{ buildQueue(); render(); toast('已重新洗牌'); };
 document.getElementById('btn-reshuffle').onclick=reshuffleAll;
 document.getElementById('btn-reshuffle-sm').onclick=reshuffleAll;
+
+/* 重刷当前队列：清除本组题目的作答记录（含错题状态）后从头开始，收藏保留 */
+const restartQueue=()=>{
+  const ids=state.queue.slice();
+  if(!ids.length){ toast('当前筛选下没有题目'); return; }
+  const done=ids.filter(id=>state.rec[id]).length;
+  const msg=done
+    ? '确定重刷当前 '+ids.length+' 题吗？\n将清除这 '+ids.length+' 题的作答记录（含错题状态），收藏的题目保留，然后从第 1 题重新开始。'
+    : '当前 '+ids.length+' 题尚未作答，确定从第 1 题重新开始吗？';
+  if(!confirm(msg)) return;
+  state.onlyWrong=false;
+  ids.forEach(id=>{
+    delete state.rec[id];
+    delete state.picks[id];
+    delete state.inputs[id];
+    delete state.showRef[id];
+  });
+  state.optOrder={};
+  save();
+  buildQueue();
+  render();
+  toast('已重刷当前 '+ids.length+' 题');
+};
+document.getElementById('btn-restart').onclick=restartQueue;
+document.getElementById('btn-restart-sm').onclick=restartQueue;
 
 /* 手机端筛选条折叠 */
 const panelEl=document.querySelector('.panel');
